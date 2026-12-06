@@ -1,0 +1,273 @@
+{
+ "manifest": "Basant Kumar: public professional identity and evidence manifest",
+ "version": "2026-12-06",
+ "purpose": "Single source for the portfolio, GitHub profile, CV and LinkedIn. Public, sanitised facts only. Any channel that describes Basant's work should match this file; anything not in it is not approved for public use.",
+ "maintainers_note": "The portfolio is in dashboard-site/ on this repository. The GitHub profile README is maintained in a separate Claude Code conversation; it should read this file and apply the open actions below.",
+ "identity": {
+  "name": "Basant Kumar",
+  "positioning": "MSc Business Analytics graduate with an electronics engineering background: forecasting, client analytics and explainable machine learning",
+  "target_roles": [
+   "Business Analyst",
+   "Data Analyst",
+   "BI Analyst",
+   "AI / Product Analyst"
+  ],
+  "location": "Celbridge, Co. Kildare, Ireland",
+  "links": {
+   "portfolio": "https://basant-kumar.netlify.app/",
+   "linkedin": "https://www.linkedin.com/in/basantsingh-/",
+   "github": "https://github.com/basant-kumarr",
+   "cv_pdf": "https://basant-kumar.netlify.app/basant-kumar-cv.pdf"
+  }
+ },
+ "education": [
+  {
+   "award": "MSc Business Analytics",
+   "institution": "Maynooth University",
+   "years": "2024 – 2026",
+   "status": "Awarded 14 Oct 2026 · Second Class Honours, Grade I",
+   "wording_rules": [
+    "Say 'awarded'; do not say 'conferred' or 'graduated'.",
+    "The portfolio hero uses the user-approved form 'Grade 1'; the CV uses 'Grade I'."
+   ]
+  },
+  {
+   "award": "BEng Electronics & Telecommunication Engineering",
+   "institution": "Savitribai Phule Pune University",
+   "years": "Aug 2016 – Apr 2020"
+  }
+ ],
+ "experience": [
+  {
+   "role": "Graduate Research Assistant",
+   "org": "Maynooth University",
+   "dates": "Nov 2024 – Feb 2026",
+   "approved_bullets": [
+    "Built automated reporting dashboards using Python, R and Tableau.",
+    "Interviewed HR leads, CEOs and senior managers, then analysed the qualitative data to identify themes."
+   ],
+   "do_not_claim": [
+    "Power BI as a tool used in this role (the approved tools are Python, R and Tableau)"
+   ]
+  },
+  {
+   "role": "R&D Engineer, IoT & Analytics",
+   "org": "Bajaj Electricals Ltd",
+   "dates": "Oct 2022 – Dec 2023",
+   "approved_bullets": [
+    "Analysed IoT sensor data, built KPI reporting and applied forecasting.",
+    "Worked with cross-functional teams on requirements and technical deliverables."
+   ]
+  },
+  {
+   "role": "Junior Engineer, AI & IoT Solutions",
+   "org": "Bajaj Electricals Ltd",
+   "dates": "Jul 2021 – Oct 2022",
+   "approved_bullets": [
+    "Analysed existing processes and prepared gap-analysis reports.",
+    "Built KPI dashboards and supported performance benchmarking across AI and IoT solutions."
+   ]
+  },
+  {
+   "role": "E-commerce Founder",
+   "org": "Independent project, Delhi",
+   "dates": "Feb 2018 – Aug 2019",
+   "approved_bullets": [
+    "Ran a Shopify business across sales, inventory, suppliers and marketing."
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "id": "sales-forecasting",
+   "title": "Sales Demand Forecasting: ARIMA vs Prophet",
+   "classification": "Individual analysis in R",
+   "priority": 1,
+   "case_study": "https://basant-kumar.netlify.app/sales-demand-forecasting.html",
+   "repo": "https://github.com/basant-kumarr/sales-demand-forecasting",
+   "contribution": "Carried out the analysis in R: exploration, Auto ARIMA and Prophet models, rolling-window validation and comparison.",
+   "supported_findings": [
+    "Prophet performed better on strongly seasonal series with holiday effects; ARIMA on stationary, trend-driven series (qualitative)."
+   ],
+   "withheld": [
+    {
+     "claim": "Both models improved on a naive baseline",
+     "reason": "No error values, dataset or code are published; needs the R Markdown report before use."
+    }
+   ],
+   "labels": {
+    "homepage_chart": "illustrative, not project output",
+    "rolling_window_diagram": "schematic, not project data"
+   }
+  },
+  {
+   "id": "age-friendly-ireland",
+   "title": "Age Friendly Ireland: household stair accessibility to 2050",
+   "classification": "Client consultancy, four-person MSc team",
+   "priority": 2,
+   "case_study": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
+   "dashboard": "https://age-friendly-ireland.netlify.app/",
+   "repos": [
+    "https://github.com/basant-kumarr/housing-accessibility-ireland",
+    "https://github.com/basant-kumarr/ireland-stair-accessibility-dashboard"
+   ],
+   "contribution": "Business Analytics Consultant: chose the prevalence × projection method, built The Rising Step dashboard, wrote the individual consulting report (MI6274).",
+   "team_contribution": "International benchmarking, the five recommendations and the client presentation.",
+   "metrics": [
+    {
+     "value": "349,155",
+     "meaning": "People reporting Q15(c) difficulty, 2022",
+     "status": "Census count; age-and-sex bands sum exactly"
+    },
+    {
+     "value": "16.94%",
+     "meaning": "Share of households with an affected member, 2022",
+     "status": "Baseline derived from Census 2022 with the 2022 household-size mix. Not an observation: do not label 'observed'."
+    },
+    {
+     "value": "18.20% / 20.16% / 22.35%",
+     "meaning": "Projected household share, 2030 / 2040 / 2050",
+     "status": "Projected (CSO PEC19 Method M2). Show 22.35% exactly, not 22.3%."
+    },
+    {
+     "value": "579,817",
+     "meaning": "People affected, 2050",
+     "status": "Projected; +66% on 2022 while population grows 22%"
+    },
+    {
+     "value": "100,000+",
+     "meaning": "Additional affected households by 2050 without policy change",
+     "status": "Team's client-summary estimate"
+    },
+    {
+     "value": "5",
+     "meaning": "Policy recommendations delivered",
+     "status": "Team work"
+    }
+   ],
+   "restrictions": [
+    "No county-level map: CSO does not publish Q15(c) prevalence by county."
+   ]
+  },
+  {
+   "id": "fraud-detection",
+   "title": "Explainable fraud detection with XGBoost",
+   "classification": "Six-person MSc team project (MI6228)",
+   "priority": 3,
+   "case_study": "https://basant-kumar.netlify.app/fraud-detection.html",
+   "repo": "https://github.com/basant-kumarr/fraud-detections-xgboost",
+   "dashboard": "https://fraud-detection-xgboost.netlify.app/",
+   "contribution": "Feature engineering, XGBoost tuning (GridSearchCV, 0.7 threshold), SHAP analysis, Gradio demo.",
+   "team_contribution": "Data cleaning, logistic regression baseline, evaluation and report.",
+   "metrics": [
+    {
+     "value": "496 of 644",
+     "meaning": "Test-set frauds caught by tuned XGBoost",
+     "status": "Confusion-matrix count"
+    },
+    {
+     "value": "59 of 644",
+     "meaning": "Caught by the logistic regression baseline",
+     "status": "Confusion-matrix count"
+    },
+    {
+     "value": "11",
+     "meaning": "False alerts across 166,072 legitimate test transactions",
+     "status": "Confusion-matrix count"
+    },
+    {
+     "value": "166,716",
+     "meaning": "Test transactions",
+     "status": "Sum of the confusion matrix; equals ceil(0.3 × 555,719)"
+    },
+    {
+     "value": "555,719",
+     "meaning": "Synthetic transactions in the dataset",
+     "status": "Supported by the 70/30 split arithmetic; FD.pptx slide 3 states 111,144, which is smaller than the test set and treated as an error"
+    },
+    {
+     "value": "AUC-ROC 0.999",
+     "meaning": "Team-reported",
+     "status": "Team document (0.9992); mention only with attribution, never as a headline"
+    }
+   ],
+   "withheld": [
+    {
+     "claim": "Precision, recall or F1 percentages (e.g. 97.2% / 81.7%, or 95% / 92%)",
+     "reason": "Three sources disagree and none reconcile with the counts. Publish counts only until the evaluation is re-run."
+    },
+    {
+     "claim": "Card-not-present fraud rate 3.44% vs 0.02%",
+     "reason": "The stated sample sizes (29,046 + 209,593) do not match the dataset or either split; needs the notebook."
+    }
+   ]
+  },
+  {
+   "id": "bebeyond",
+   "title": "BeBeyond: AI fitness coach",
+   "classification": "Independent product, private, in development",
+   "priority": 4,
+   "case_study": "https://basant-kumar.netlify.app/bebeyond.html",
+   "status": {
+    "built_and_tested": "Exercise ontology; readiness and muscle load with confidence tiers; recommendation and nutrition engines; 3D exercise view",
+    "simulated": "Camera form analysis (scripted pose source)",
+    "scaffolded": "Wearable adapters",
+    "off_by_default": "Language-model explanations"
+   },
+   "restrictions": [
+    "Private repository: no code, architecture, screenshots or API details in public channels.",
+    "Never describe as released or production."
+   ]
+  },
+  {
+   "id": "swarm-drone",
+   "title": "Swarm Drone Coordination",
+   "classification": "Bachelor's final-year team project, two-drone prototype",
+   "priority": 5,
+   "case_study": "https://basant-kumar.netlify.app/swarm-drone-coordination.html",
+   "supported": "Qualifier, DST & Texas Instruments India Innovation Challenge Design Contest 2018 (certificate on the case page)",
+   "restrictions": [
+    "Return-to-origin is a design objective; implementation and testing are not documented.",
+    "Any formation animation is a concept illustration, not flight data."
+   ]
+  }
+ ],
+ "certifications": [
+  {
+   "name": "Google Project Management Professional Certificate",
+   "issuer": "Google",
+   "year": 2022,
+   "type": "professional certificate (six courses)"
+  },
+  {
+   "type": "courses",
+   "items": [
+    "AI For Everyone, DeepLearning.AI (2023)",
+    "Programming for Everybody, University of Michigan (2019)",
+    "Six Sigma Principles, University System of Georgia (2023)",
+    "Supply Chain Management Strategy, Rutgers (2022)"
+   ]
+  },
+  {
+   "type": "workshop",
+   "items": [
+    "Power BI, be10x one-day workshop (November 2023): never describe as a certification"
+   ]
+  },
+  {
+   "note": "No Tableau certification exists; Tableau is a skill used at Maynooth."
+  }
+ ],
+ "disclosure_restrictions": [
+  "Do not publish anything from BCOS, PICA or private job-search tooling.",
+  "Do not publish visa, immigration or right-to-work statements beyond what the candidate approves.",
+  "Concept renders must be labelled as concept renders.",
+  "Do not invent results, datasets, employers, dates or certifications."
+ ],
+ "open_actions_for_github_profile": [
+  "Profile README 'Alongside these' list: 'Power BI · Excel · Power Query · dashboard design — Used in: research dashboards, Age Friendly Ireland and fraud dashboards' is inaccurate. The Maynooth dashboards were Python, R and Tableau; both project dashboards are hand-built HTML/CSS/JS. Suggested: 'Used in: KPI dashboards at Bajaj Electricals; Power BI workshop (be10x, 2023)' only if the candidate confirms Power BI use at Bajaj, otherwise list Power BI as a skill without a 'Used in' line.",
+  "housing-accessibility-ireland README and the dashboard label 2022 household share as 'Census, observed'; relabel as '2022 baseline (derived from Census 2022)'.",
+  "Link each project card to its new case-study page.",
+  "fraud-detection-xgboost.netlify.app headline still leads with 97.2% precision and 'precision from 93% to 97.2%'; replace with counts. That site is not in the connected Netlify account, so the candidate must redeploy it."
+ ]
+}
