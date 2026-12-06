@@ -55,6 +55,9 @@
   /* ---------------- Hero: data in, insight out ---------------- */
   BK.scenes.flow = function (ctx, env, canvas) {
     env.fps = 30;
+    /* phones: play for the first 10 s in view, then hold a finished still,
+       so the hero costs nothing while someone reads (battery and CPU) */
+    var PHONE_SETTLE = env.small ? 10 : 0;
     env.settle = 0;
     var R = BK.rng(29), img = canvas.parentElement.querySelector('img');
     var A = null, ins = [], outs = [], mode = 'flow';
@@ -146,6 +149,8 @@
           ctx.drawImage(p.gold ? sG : sW, x - sz, y - sz, sz * 2, sz * 2);
         }
         if (env.reduced) { ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return false; }
+        var settle = PHONE_SETTLE && t > PHONE_SETTLE;
+        if (settle) t = PHONE_SETTLE;
 
         var C = { x: A.x, y: A.y };
         if (mode === 'flow') {
@@ -185,6 +190,7 @@
         }
         ctx.globalAlpha = 1;
         ctx.globalCompositeOperation = 'source-over';
+        if (settle) return false;
       }
     };
   };
