@@ -893,3 +893,6 @@ html:not(.js) .cs-toggle{display:none}
 @media (prefers-reduced-motion:reduce){
   .cs-bar,.cs-hbar{transition:none}
 }
+.cs-chart .n-p{display:none}
+.cs-chart[data-metric="p"] .n-h{display:none}
+.cs-chart[data-metric="p"] .n-p{display:block}

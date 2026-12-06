@@ -119,7 +119,7 @@
         <figcaption>Concept render, not project output.</figcaption>
       </figure>
     </section>
-    <dl class="panel cs-facts" aria-label="At a glance"><div><dt>My role</dt><dd>Feature engineering, XGBoost tuning, SHAP analysis, Gradio demo</dd></div><div><dt>Context</dt><dd>Six-person MSc team, Maynooth University (MI6228)</dd></div><div><dt>Data</dt><dd>555,719 synthetic card transactions (public Kaggle data, UK cities)</dd></div><div><dt>Test set</dt><dd>166,716 transactions: 644 fraud, 166,072 legitimate</dd></div><div><dt>Status</dt><dd>Academic project; no production deployment</dd></div></dl>
+    <dl class="panel cs-facts" aria-label="At a glance"><div><dt>My role</dt><dd>Feature engineering, XGBoost tuning, SHAP analysis, Gradio demo</dd></div><div><dt>Context</dt><dd>Six-person MSc team, Maynooth University (MI6228)</dd></div><div><dt>Data</dt><dd>Public synthetic Kaggle card transactions, filtered to UK cities</dd></div><div><dt>Test set</dt><dd>166,716 transactions: 644 fraud, 166,072 legitimate</dd></div><div><dt>Status</dt><dd>Academic project; no production deployment</dd></div></dl>
     <section class="sec pd-sec" aria-labelledby="h-who-did-what">
       <div class="sec-head"><div><p class="kicker">Who did what</p><h2 id="h-who-did-what" class="pd-h2">My part and the <b>team's</b></h2></div></div>
       <div class="cs-split">
@@ -133,7 +133,7 @@
     </section>
     <section class="sec pd-sec" aria-labelledby="h-how-it-works">
       <div class="sec-head"><div><p class="kicker">How it works</p><h2 id="h-how-it-works" class="pd-h2">From raw transactions to <b>an explained flag</b></h2></div></div>
-      <ol class="panel pd-panel pd-flow cs-steps" role="list"><li><span class="pd-step">01</span><h3>Prepare</h3><p>Clean raw fields and impute missing values.</p></li><li><span class="pd-step">02</span><h3>Engineer</h3><p>Build the behavioural features above.</p></li><li><span class="pd-step">03</span><h3>Model</h3><p>Logistic regression baseline, then XGBoost tuned with GridSearchCV.</p></li><li><span class="pd-step">04</span><h3>Evaluate</h3><p>Hold-out test set: a 70/30 split of 555,719 transactions leaves 166,716 for testing.</p></li><li><span class="pd-step">05</span><h3>Explain</h3><p>SHAP ranks the features behind each prediction; Gradio serves a demo.</p></li></ol>
+      <ol class="panel pd-panel pd-flow cs-steps" role="list"><li><span class="pd-step">01</span><h3>Prepare</h3><p>Clean raw fields and impute missing values.</p></li><li><span class="pd-step">02</span><h3>Engineer</h3><p>Build the behavioural features above.</p></li><li><span class="pd-step">03</span><h3>Model</h3><p>Logistic regression baseline, then XGBoost tuned with GridSearchCV.</p></li><li><span class="pd-step">04</span><h3>Evaluate</h3><p>Hold-out test set of 166,716 transactions, 644 of them fraud.</p></li><li><span class="pd-step">05</span><h3>Explain</h3><p>SHAP ranks the features behind each prediction; Gradio serves a demo.</p></li></ol>
     </section>
     <section class="sec pd-sec" id="results" aria-labelledby="h-results">
       <div class="sec-head"><div><p class="kicker">Results</p><h2 id="h-results" class="pd-h2">Eight times as many frauds <b>caught</b></h2></div></div>
@@ -162,7 +162,7 @@
               <tr><th scope="row">False alerts (of 166,072 legitimate)</th><td>not published</td><td><b>11</b></td></tr>
               <tr><th scope="row">Legitimate correctly passed</th><td>not published</td><td>166,061</td></tr>
             </tbody></table>
-          <p class="pd-note">These are the confusion-matrix counts from the team's evaluation, and they are internally consistent: 496 + 148 + 11 + 166,061 = 166,716. The team also reported an AUC-ROC of 0.999. Its precision, recall and F1 tables do not reconcile with these counts, so they are not repeated here until the evaluation is re-run.</p>
+          <p class="pd-note">These are the confusion-matrix counts from the team's evaluation, and they are internally consistent: 496 + 148 + 11 + 166,061 = 166,716. The team also reported an AUC-ROC of 0.999. Its precision, recall and F1 tables do not reconcile with these counts, and the original evaluation run has not been recovered, so no percentage metrics are published here.</p>
         </div>
       </div>
     </section>

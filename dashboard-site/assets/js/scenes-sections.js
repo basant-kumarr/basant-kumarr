@@ -151,6 +151,9 @@
         if (env.reduced) { ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return false; }
         var settle = PHONE_SETTLE && t > PHONE_SETTLE;
         if (settle) t = PHONE_SETTLE;
+        /* signals fade out over the last 1.6 s, so the resting frame is the
+           artwork and its depth particles, not a signal frozen mid-flight */
+        var sf = PHONE_SETTLE ? 1 - BK.ease((t - PHONE_SETTLE + 1.6) / 1.6) : 1;
 
         var C = { x: A.x, y: A.y };
         if (mode === 'flow') {
@@ -181,10 +184,10 @@
             for (var q = 6; q >= 0; q--) {
               var aq = ang - q * 0.05, qx = A.x + Math.cos(aq) * A.rx * 1.05, qy = A.y + (Math.sin(aq) * 0.28 + Math.cos(aq) * tilt) * A.ry;
               var sq = (front ? 4 : 2.5) * (1 - q / 8);
-              ctx.globalAlpha = fade * (front ? 0.9 : 0.35) * (1 - q / 7);
+              ctx.globalAlpha = sf * fade * (front ? 0.9 : 0.35) * (1 - q / 7);
               ctx.drawImage(j ? sG : sC, qx - sq * 2, qy - sq * 2, sq * 4, sq * 4);
             }
-            ctx.globalAlpha = fade * (front ? 1 : 0.4);
+            ctx.globalAlpha = sf * fade * (front ? 1 : 0.4);
             ctx.drawImage(j ? sG : sC, px - 10, py - 10, 20, 20);
           }
         }

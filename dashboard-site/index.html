@@ -173,10 +173,10 @@
           <p class="f-kicker">Featured project · Client consultancy · Team project</p>
           <h3 id="f-af" class="f-title">Age Friendly <b>Ireland</b></h3>
           <p class="f-kind">Data Analysis &amp; Visualisation</p>
-          <p class="f-desc">A real client engagement for Age Friendly Ireland: how ageing will change who struggles with stairs at home, and what national policy should do about it.</p>
+          <p class="f-desc">A real client engagement for Age Friendly Ireland: how ageing will change the number of households that include someone with difficulty walking, climbing stairs, reaching, lifting or carrying, and what national policy should do about it.</p>
           <ul class="f-stats" role="list">
-            <li><svg><use href="#i-team"/></svg><b>349,155</b><span>People reporting difficulty walking, climbing stairs, reaching, lifting or carrying (Census 2022)</span></li>
-            <li><svg><use href="#i-trend"/></svg><b>22.35%</b><span>Projected share of households affected by 2050 (16.94% in the 2022 baseline)</span></li>
+            <li><svg><use href="#i-team"/></svg><b>349,155</b><span>People with difficulty in basic physical activities such as walking or climbing stairs (Census 2022 count)</span></li>
+            <li><svg><use href="#i-trend"/></svg><b>22.35%</b><span>Projected share of households with an affected member by 2050 (modelled at 16.94% for 2022)</span></li>
             <li><svg><use href="#i-home"/></svg><b>100,000+</b><span>Additional households projected to be affected by 2050 without policy change</span></li>
             <li><svg><use href="#i-bulb"/></svg><b>5</b><span>Policy proposals delivered to the client</span></li>
           </ul>
@@ -186,18 +186,18 @@
           <img src="assets/img/age-scene.webp" width="790" height="373" alt="Concept render of an older couple on a riverside bench in an Irish town at sunset, beside signposts for health services, public transport, accessible cities and community inclusion." loading="lazy" decoding="async">
           <img class="age-map" src="assets/img/age-map.webp" width="346" height="306" alt="" loading="lazy" decoding="async">
           <div class="f-inset afi" data-animate>
-            <p class="in-title">Share of Irish households affected</p>
+            <p class="in-title">Households with an affected member</p>
             <ol class="afi-bars">
-              <li class="obs" style="--v:16.94"><span class="afi-bar" aria-hidden="true"></span><b>16.94%</b><span>2022<span class="sr-only">, baseline derived from Census 2022</span></span></li>
+              <li class="obs" style="--v:16.94"><span class="afi-bar" aria-hidden="true"></span><b>16.94%</b><span>2022<span class="sr-only">, modelled from Census 2022 counts</span></span></li>
               <li style="--v:18.20"><span class="afi-bar" aria-hidden="true"></span><b>18.20%</b><span>2030<span class="sr-only">, projected</span></span></li>
               <li style="--v:20.16"><span class="afi-bar" aria-hidden="true"></span><b>20.16%</b><span>2040<span class="sr-only">, projected</span></span></li>
               <li style="--v:22.35"><span class="afi-bar" aria-hidden="true"></span><b>22.35%</b><span>2050<span class="sr-only">, projected</span></span></li>
             </ol>
-            <p class="in-note" aria-hidden="true"><i class="sw sw-obs"></i>2022 baseline, from Census 2022 <i class="sw sw-proj"></i>Projected, CSO PEC19 (M2)</p>
+            <p class="in-note" aria-hidden="true"><i class="sw sw-obs"></i>2022 modelled from Census counts <i class="sw sw-proj"></i>Projected, CSO PEC19 (M2)</p>
           </div>
           <figcaption>Concept render.</figcaption>
         </figure>
-        <dl class="f-case" aria-label="Case study"><div><dt>Problem</dt><dd>Age Friendly Ireland needed a defensible estimate of how many Irish households face stair-related mobility barriers today and in future decades.</dd></div><div><dt>Approach</dt><dd>Census 2022 prevalence by age and sex, applied to CSO PEC19 population projections and converted to household level, then benchmarked against Australia, Sweden and Denmark.</dd></div><div><dt>Context</dt><dd>Four-person MSc Business Analytics team. I chose the projection method, built the dashboard and wrote the individual consulting report; five recommendations were delivered to the client in a team presentation.</dd></div></dl>
+        <dl class="f-case" aria-label="Case study"><div><dt>Problem</dt><dd>Age Friendly Ireland needed a defensible estimate of how many Irish households include someone with difficulty walking, climbing stairs or in other basic physical activities, today and in future decades.</dd></div><div><dt>Approach</dt><dd>Census 2022 prevalence by age and sex, applied to CSO PEC19 population projections and converted to household level, then benchmarked against Australia, Sweden and Denmark.</dd></div><div><dt>Context</dt><dd>Four-person MSc Business Analytics team. I chose the projection method, built the dashboard and wrote the individual consulting report; five recommendations were delivered to the client in a team presentation.</dd></div></dl>
       </article>
 
       <article class="panel feature f-fraud" aria-labelledby="f-fr">
@@ -210,7 +210,7 @@
             <li><svg><use href="#i-target"/></svg><b>59</b><span>Frauds caught by the logistic regression baseline, of the same 644</span></li>
             <li><svg><use href="#i-shield"/></svg><b>11</b><span>False alerts across 166,072 legitimate test transactions</span></li>
             <li><svg><use href="#i-trend"/></svg><b>496</b><span>Of 644 test-set frauds caught, 437 more than the baseline</span></li>
-            <li><svg><use href="#i-db"/></svg><b>555,719</b><span>Synthetic transactions; a 70/30 split leaves 166,716 for testing</span></li>
+            <li><svg><use href="#i-db"/></svg><b>166,716</b><span>Hold-out test transactions: 644 fraud, 166,072 legitimate</span></li>
           </ul>
           <p class="f-note">Results from the team's published hold-out evaluation (166,716 test transactions). Public synthetic Kaggle data, not real card-network data, so it is cleaner than production; the useful part is the explainable behavioural features, not the headline score. The team also reported an AUC-ROC of 0.999; its precision and recall tables do not reconcile with these counts, so only the counts are shown, and the team dashboard's percentage table predates that check.</p>
           <div class="f-actions"><a class="btn primary" href="fraud-detection.html">Case study <svg><use href="#i-arrow"/></svg></a><a class="btn ghost" href="https://fraud-detection-xgboost.netlify.app/" target="_blank" rel="noopener">Team dashboard</a><a class="btn ghost" href="https://github.com/basant-kumarr/fraud-detections-xgboost" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg> Repository</a></div>
@@ -310,7 +310,7 @@
             <div class="tl-body">
               <h3>Graduate Research Assistant <i>·</i> <em>Maynooth University</em></h3>
               <p class="where"><svg><use href="#i-pin"/></svg>Kildare, Ireland · Nov 2024 – Feb 2026</p>
-              <ul><li>Built automated reporting dashboards using Python, R and Tableau.</li><li>Interviewed HR leads, CEOs and senior managers, then analysed the qualitative data to identify themes.</li></ul>
+              <ul><li>Quality assurance of research interview transcripts.</li><li>Interviewed HR leads, CEOs and senior managers, then analysed the qualitative data to identify themes.</li></ul>
             </div>
             <span class="tl-tag"><svg><use href="#i-bars"/></svg>Data Analysis</span>
           </li>

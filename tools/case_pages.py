@@ -175,7 +175,7 @@ def afi_projection():
     rows = []
     for i, y in enumerate(d['years']):
         cls = ' class="obs"' if i == 0 else ''
-        kind = '2022 baseline, from Census 2022' if i == 0 else 'projected'
+        kind = '2022, households modelled from the Census count of people' if i == 0 else 'projected'
         rows.append(
             f'<li{cls} style="--h:{d["households"][i] / 25:.4f};--p:{d["people"][i] / 600000:.4f}">'
             f'<span class="cs-bar" aria-hidden="true"></span>'
@@ -190,7 +190,8 @@ def afi_projection():
           </div>
         </div>
         <ol class="cs-bars" aria-labelledby="afi-proj-h">{"".join(rows)}</ol>
-        <p class="in-note"><i class="sw sw-obs"></i>2022 baseline: Census 2022 counts, converted to households with the 2022 household-size mix <i class="sw sw-proj"></i>Projected: 2022 rates applied to CSO PEC19 (Method M2) population projections. Axes start at zero.</p>
+        <p class="in-note n-h"><i class="sw sw-obs"></i>2022: modelled from Census 2022 counts <i class="sw sw-proj"></i>Projected: 2022 rates applied to CSO PEC19 (Method M2) population projections. Household shares are modelled estimates. Axis starts at zero.</p>
+        <p class="in-note n-p"><i class="sw sw-obs"></i>2022: Census count (observed) <i class="sw sw-proj"></i>Projected: 2022 rates applied to CSO PEC19 (Method M2) population projections. Axis starts at zero.</p>
       </div>'''
 
 
@@ -226,12 +227,12 @@ def afi_bands():
 
 
 AFI = page(
-    'age-friendly-ireland.html', 'Age Friendly Ireland: household stair accessibility to 2050',
-    'Client project for Age Friendly Ireland by Basant Kumar: a prevalence × projection model of Irish households affected by stair-related mobility difficulty, 2022 to 2050, from CSO Census 2022 and PEC19 projections.',
-    'How many Irish households will include someone who struggles with stairs by 2050, and what should national policy do about it?',
+    'age-friendly-ireland.html', 'Age Friendly Ireland: households and physical-activity difficulty to 2050',
+    'Client project for Age Friendly Ireland by Basant Kumar: a prevalence × projection model of the share of Irish households with someone who has difficulty walking, climbing stairs, reaching, lifting or carrying, 2022 to 2050, from CSO Census 2022 and PEC19 projections.',
+    'How many Irish households will include someone with difficulty walking, climbing stairs, reaching, lifting or carrying by 2050, and what should national policy do about it?',
     hero('MSc Business Analytics · Client consultancy · Team of four',
-         'Age Friendly <b>Ireland</b>', 'Household stair accessibility, 2022 – 2050',
-         'Age Friendly Ireland needed a defensible estimate of how many Irish households include someone who struggles with stairs, today and in future decades, to inform housing policy and adaptation planning. I chose the projection method and built the dashboard that presents it.',
+         'Age Friendly <b>Ireland</b>', 'Households and physical-activity difficulty, 2022 – 2050',
+         'Age Friendly Ireland needed a defensible estimate of how many Irish households include someone with difficulty walking, climbing stairs or in other basic physical activities, today and in future decades, to inform housing policy and adaptation planning. I chose the projection method and built the dashboard that presents it.',
          ['CSO Census 2022', 'CSO PEC19 projections', 'Prevalence × projection', 'HTML · SVG dashboard'],
          art('assets/img/age-scene.webp', 790, 373,
              'Concept render of an older couple on a riverside bench in an Irish town at sunset, beside signposts for health services, public transport, accessible cities and community inclusion.',
@@ -243,7 +244,8 @@ AFI = page(
               ('Output', '<a class="text-link" href="https://age-friendly-ireland.netlify.app/" target="_blank" rel="noopener">The Rising Step dashboard</a> and five policy recommendations')])
     + section('The problem', 'Homes built around <b>stairs</b>', prose(
         'Homes that depend on stairs get harder to live in as their residents lose mobility. Age Friendly Ireland works with every local authority on housing and universal design, and needed an evidence-based view of the scale of the problem now and as the population ages.',
-        'The brief: estimate the share of households with at least one member reporting Census question Q15(c) difficulty (walking, climbing stairs, reaching, lifting or carrying), project it to 2030, 2040 and 2050, and benchmark Ireland\'s housing-adaptation policy internationally.'))
+        'The brief: estimate the share of households with at least one member reporting Census question Q15(c) difficulty (walking, climbing stairs, reaching, lifting or carrying), project it to 2030, 2040 and 2050, and benchmark Ireland\'s housing-adaptation policy internationally.',
+        'The client\'s concern was stairs, but the Census has no stairs-only question. Q15(c) is the closest published measure and also covers walking, reaching, lifting and carrying, so every figure here is broader than stairs alone.'))
     + section('Who did what', 'My part and the <b>team\'s</b>', split(
         ['Chose the projection method: prevalence × projection, rather than time-series forecasting or microsimulation (reasons below).',
          'Built <a class="text-link" href="https://age-friendly-ireland.netlify.app/" target="_blank" rel="noopener">The Rising Step</a>, the interactive dashboard that presents the projection, its assumptions and its limitations.',
@@ -255,20 +257,22 @@ AFI = page(
         ('Why not ARIMA or ETS forecasting?', 'Ireland\'s Q15(c) wording is too recent to give a reliable historical series. A time-series model would be fitting a trend that the data cannot show.'),
         ('Why not dynamic microsimulation?', 'It needs individual-level onset and recovery transitions matched to this Census question. That data does not exist for Ireland yet.'),
         ('Why prevalence × projection?', 'It uses only published CSO data, every number can be checked line by line, and it is the same family of approach used in disability and long-term-care planning across Europe.'),
+        ('Why Q15(c), not a stairs-only measure?', 'No stairs-only measure exists in Census 2022. Using the closest published question, and saying plainly that it is broader, is more defensible than presenting it as a stairs count.'),
         ('Why no county map?', 'CSO does not publish Q15(c) prevalence at county level. A county map would have meant inventing the geography, so the analysis stays national.')]))
     + section('How it works', 'From Census rates to <b>households</b>', steps([
         ('Prevalence', 'Q15(c) rates by sex and age band (0–3, 4–64, 65+) from Census 2022, CSO statistic F4006.'),
         ('Projection', 'The 2022 rates are held fixed and applied to official CSO population projections (PEC19, Method M2) for 2030, 2040 and 2050.'),
-        ('Households', 'Person-level estimates are converted to the share of households affected, using the 2022 household-size distribution.'),
+        ('Households', 'Person-level prevalence becomes the share of households with at least one affected member, treating each person as equally likely to be affected and using a fixed household-size mix.'),
         ('Benchmarking', 'Ireland\'s policy is compared with Australia, Sweden and Denmark (team work).'),
         ('Recommendations', 'Five proposals delivered to the client in a team presentation.')]))
     + section('Results', 'More than one in five households <b>by 2050</b>',
               '<div class="cs-two">' + afi_projection() + afi_bands() + '</div>', sid='results')
     + section('Quality checks', 'How the numbers were <b>checked</b>', '<div class="panel pd-panel">' + bullets([
-        'The 2022 age-and-sex counts add up exactly to the 349,155 total (151,487 male, 197,668 female).',
-        'People affected grow from 349,155 to 579,817, or 66%, while the population grows 22%: the rise comes from ageing, not just population growth.',
-        'Every input is a published CSO table, so each step can be reproduced from public data.',
-        'The 2022 household share (16.94%) is a modelled baseline, because the Census counts people, not households with an affected member. It is labelled as a baseline, not an observation.']) + '</div>')
+        '349,155 is CSO\'s published Census 2022 count of people with difficulty in basic physical activities, and the six age-and-sex counts used here sum to it exactly (151,487 male, 197,668 female).',
+        'The household shares are modelled, not observed: the Census counts people, not households with an affected member. All four published shares follow one formula (the chance that a household contains at least one affected person, weighted by a fixed household-size mix); fitted to 2022 alone, it reproduces 2030, 2040 and 2050 to within 0.01 percentage points.',
+        'That formula assumes every person is equally likely to be affected. In practice older people, who account for most of the difficulty, tend to live in smaller households, so the household figures are scenario estimates rather than precise counts.',
+        'The 2022 rate divides the Census count by 5,183,966, the projection series\' 2022 population, rather than the Census total of 5,149,139. Using the Census total would move the 2022 household share by about 0.1 percentage points.',
+        'People affected grow from 349,155 to 579,817, or 66%, while the projected population grows about 22%: the rise comes mainly from ageing.']) + '</div>')
     + section('Policy', 'What the team <b>recommended</b>', '''<div class="cs-two">
         <div class="panel pd-panel"><h3 class="pd-h3">Benchmarking</h3><table class="cs-table cs-policy"><thead><tr><th scope="col">Country</th><th scope="col">Model</th><th scope="col">Key feature</th></tr></thead><tbody>
           <tr><th scope="row">Ireland</th><td>Minimum standards</td><td>Part M and Part K building regulations; means-tested adaptation grants</td></tr>
@@ -310,7 +314,7 @@ FRAUD = page(
              'Concept render, not project output.'))
     + facts([('My role', 'Feature engineering, XGBoost tuning, SHAP analysis, Gradio demo'),
               ('Context', 'Six-person MSc team, Maynooth University (MI6228)'),
-              ('Data', '555,719 synthetic card transactions (public Kaggle data, UK cities)'),
+              ('Data', 'Public synthetic Kaggle card transactions, filtered to UK cities'),
               ('Test set', '166,716 transactions: 644 fraud, 166,072 legitimate'),
               ('Status', 'Academic project; no production deployment')])
     + section('Who did what', 'My part and the <b>team\'s</b>', split(
@@ -328,7 +332,7 @@ FRAUD = page(
         ('Prepare', 'Clean raw fields and impute missing values.'),
         ('Engineer', 'Build the behavioural features above.'),
         ('Model', 'Logistic regression baseline, then XGBoost tuned with GridSearchCV.'),
-        ('Evaluate', 'Hold-out test set: a 70/30 split of 555,719 transactions leaves 166,716 for testing.'),
+        ('Evaluate', 'Hold-out test set of 166,716 transactions, 644 of them fraud.'),
         ('Explain', 'SHAP ranks the features behind each prediction; Gradio serves a demo.')]))
     + section('Results', 'Eight times as many frauds <b>caught</b>', '''<div class="cs-two">
         <div class="panel pd-panel cs-grid-wrap">
@@ -355,7 +359,7 @@ FRAUD = page(
               <tr><th scope="row">False alerts (of 166,072 legitimate)</th><td>not published</td><td><b>11</b></td></tr>
               <tr><th scope="row">Legitimate correctly passed</th><td>not published</td><td>166,061</td></tr>
             </tbody></table>
-          <p class="pd-note">These are the confusion-matrix counts from the team\'s evaluation, and they are internally consistent: 496 + 148 + 11 + 166,061 = 166,716. The team also reported an AUC-ROC of 0.999. Its precision, recall and F1 tables do not reconcile with these counts, so they are not repeated here until the evaluation is re-run.</p>
+          <p class="pd-note">These are the confusion-matrix counts from the team\'s evaluation, and they are internally consistent: 496 + 148 + 11 + 166,061 = 166,716. The team also reported an AUC-ROC of 0.999. Its precision, recall and F1 tables do not reconcile with these counts, and the original evaluation run has not been recovered, so no percentage metrics are published here.</p>
         </div>
       </div>''', sid='results')
     + section('Explainability', 'Why a transaction was <b>flagged</b>', '''<div class="panel pd-panel">
