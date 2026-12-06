@@ -896,3 +896,7 @@ html:not(.js) .cs-toggle{display:none}
 .cs-chart .n-p{display:none}
 .cs-chart[data-metric="p"] .n-h{display:none}
 .cs-chart[data-metric="p"] .n-p{display:block}
+
+/* concept-render and data-status captions sit on bright artwork: a nearly
+   opaque pill and solid text keep them above 4.5:1 everywhere (measured) */
+.f-visual figcaption,.pd-hero-art figcaption,.pd-pair figcaption{background:rgba(2,7,18,.86);color:#e3ecfb}
