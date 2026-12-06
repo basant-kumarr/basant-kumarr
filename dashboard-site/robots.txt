@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://basant-kumar.netlify.app/sitemap.xml

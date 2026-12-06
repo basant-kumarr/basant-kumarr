@@ -1,0 +1,495 @@
+{
+ "manifest": "Basant Kumar: public claim manifest",
+ "version": "2026-12-06 v3",
+ "scope": "Every claim published on the portfolio, case studies, CV, GitHub profile and LinkedIn copy. Claims not listed here are not published.",
+ "rule": "A claim is published only if it is independently verified, recorded by the candidate in a contemporaneous record of the work, team-reported with attribution, or a stated reconstruction. Anything awaiting confirmation is not published. Private evidence (transcripts, letters, certificates, coursework, team materials) stays outside this repository; public_source names it without reproducing it.",
+ "classes": {
+  "independently_verified": "Supported by a primary document from an independent issuer (university, certificate issuer, faculty referee, statistics office) or by an independent reviewer's check of such records.",
+  "candidate_confirmed": "Stated by the candidate in a contemporaneous record of the work itself (coursework submission, own slide in a team deck, own repository) and contradicted by nothing. Published with \"my contribution\" framing; never described as independently verified.",
+  "team_reported": "Reported in team materials. Published only with team attribution.",
+  "mathematically_reconstructed": "Re-derived independently from published inputs; consistent with the source but not the original calculation. Published only with that caveat."
+ },
+ "claims": [
+  {
+   "id": "ID-HEADLINE",
+   "approved_wording": "Business & Data Analytics | Engineering Background",
+   "classification": "candidate_confirmed",
+   "public_source": "Positioning statement",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "ID-LINE",
+   "approved_wording": "I approach business problems through structured analytical thinking, defensible methodology, source-data validation and clear communication.",
+   "classification": "candidate_confirmed",
+   "public_source": "Positioning statement",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "ID-LOCATION",
+   "approved_wording": "Based in Celbridge, Co. Kildare, Ireland",
+   "classification": "candidate_confirmed",
+   "public_source": "Candidate statement",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "EDU-MSC",
+   "approved_wording": "MSc Business Analytics, Maynooth University, 2024 – 2026; awarded 14 October 2026",
+   "classification": "independently_verified",
+   "public_source": "University record (private)",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "Say \"awarded\"; never \"conferred\" or \"graduated\".",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "EDU-BENG",
+   "approved_wording": "BEng Electronics & Telecommunication Engineering, Savitribai Phule Pune University, 2016 – 2020",
+   "classification": "independently_verified",
+   "public_source": "Faculty references (private)",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "Published as years.",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "LEAD-EEA",
+   "approved_wording": "Head of the Electronics Engineering Association in the third year of the BEng",
+   "classification": "independently_verified",
+   "public_source": "Faculty reference (private)",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "EXP-MU-GRA",
+   "approved_wording": "Graduate Research Assistant, Maynooth University (research support, during the MSc)",
+   "classification": "independently_verified",
+   "public_source": "University record (private)",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "EXP-MU-QA",
+   "approved_wording": "Quality assurance of research interview transcripts: checked each transcript against its source for accuracy and completeness",
+   "classification": "independently_verified",
+   "public_source": "University record (private)",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "AFI-CONTRIB-COMP",
+   "approved_wording": "My contribution: the comparative evidence base (global and EU evidence, Australia, Sweden and Denmark, Ireland) and alignment of the Census Q15(c) definition with Eurostat measures",
+   "classification": "candidate_confirmed",
+   "public_source": "Team presentation (private)",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "AFI-REPORT",
+   "approved_wording": "Wrote the individual consulting report for the engagement (MI6274)",
+   "classification": "independently_verified",
+   "public_source": "Module submission (private)",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "AFI-DASH",
+   "approved_wording": "Published The Rising Step dashboard of the team's results",
+   "classification": "candidate_confirmed",
+   "public_source": "https://github.com/basant-kumarr/ireland-stair-accessibility-dashboard",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "Live site still shows pre-correction labels until PR #3 is deployed; link withheld.",
+   "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "AFI-METHOD",
+   "approved_wording": "Method: Census 2022 Q15(c) prevalence by age and sex applied to CSO PEC19 (M2) projections, converted to households using the 2022 household-size distribution",
+   "classification": "team_reported",
+   "public_source": "Case study; repository README",
+   "attribution": "team",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "AFI-PEOPLE",
+   "approved_wording": "349,155 people with difficulty in basic physical activities (Census 2022)",
+   "classification": "independently_verified",
+   "public_source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpp4/censusofpopulation2022profile4-disabilityhealthandcarers/typeofdisability/",
+   "attribution": "external source",
+   "publication": "publish",
+   "limitations": "People, not households; covers walking, climbing stairs, reaching, lifting or carrying, not stairs alone.",
+   "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "AFI-SHARES",
+   "approved_wording": "Households with an affected member: 16.94% (2022, modelled), 18.20% / 20.16% / 22.35% (2030 / 2040 / 2050, projected)",
+   "classification": "team_reported",
+   "public_source": "Case study; dashboard source",
+   "attribution": "team",
+   "publication": "publish",
+   "limitations": "2022 is modelled from Census counts, not observed.",
+   "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "AFI-RECON",
+   "approved_wording": "An independent reconstruction (equal individual risk, fitted household-size mix) reproduces all four shares within 0.01 pp",
+   "classification": "mathematically_reconstructed",
+   "public_source": "Case study, quality checks",
+   "attribution": "reviewer",
+   "publication": "publish",
+   "limitations": "Reconstruction, not the team's original calculation (workbook not available).",
+   "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
+   "channels": [
+    "portfolio"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "AFI-DENOM",
+   "approved_wording": "2022 rate uses the projection base 5,183,966, not the Census 5,149,139 (about 0.1 pp effect)",
+   "classification": "mathematically_reconstructed",
+   "public_source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpsr/censusofpopulation2022-summaryresults/populationchanges/",
+   "attribution": "reviewer",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
+   "channels": [
+    "portfolio",
+    "github"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "AFI-100K",
+   "approved_wording": "More than 100,000 additional affected households by 2050 without policy change",
+   "classification": "team_reported",
+   "public_source": "Case study",
+   "attribution": "team",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
+   "channels": [
+    "portfolio"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "AFI-RECS",
+   "approved_wording": "Five policy recommendations presented to the client",
+   "classification": "team_reported",
+   "public_source": "Case study",
+   "attribution": "team",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "FR-CONTRIB",
+   "approved_wording": "My contribution: behavioural features, XGBoost tuning with a precision-first threshold, SHAP analysis and a Gradio demo",
+   "classification": "candidate_confirmed",
+   "public_source": "Coursework (private)",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/fraud-detection.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "FR-COUNTS",
+   "approved_wording": "Hold-out 166,716 transactions: tuned XGBoost caught 496 of 644 frauds (148 missed, 11 false alerts, 166,061 true negatives); baseline caught 59",
+   "classification": "team_reported",
+   "public_source": "Case study; repository README",
+   "attribution": "team",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/fraud-detection.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "FR-AUC",
+   "approved_wording": "AUC-ROC 0.999",
+   "classification": "team_reported",
+   "public_source": "Case study",
+   "attribution": "team",
+   "publication": "publish",
+   "limitations": "Mention only with team attribution, never as a headline.",
+   "canonical_url": "https://basant-kumar.netlify.app/fraud-detection.html",
+   "channels": [
+    "portfolio"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "SALES",
+   "approved_wording": "Compared Auto ARIMA and Prophet with rolling-window validation (RMSE, MAE, MAPE); Prophet suited strongly seasonal series with holidays, ARIMA stationary trend-driven series",
+   "classification": "candidate_confirmed",
+   "public_source": "https://github.com/basant-kumarr/sales-demand-forecasting",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "Documentation only: data, code and error tables are not published; findings are qualitative and no accuracy figures are claimed.",
+   "canonical_url": "https://basant-kumar.netlify.app/sales-demand-forecasting.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "BEB",
+   "approved_wording": "BeBeyond: personal product in development, not released; rule-based engines calculate every training and nutrition target and each recommendation carries its explanation",
+   "classification": "candidate_confirmed",
+   "public_source": "Case study",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "Private code and architecture are not published.",
+   "canonical_url": "https://basant-kumar.netlify.app/bebeyond.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "SWARM-IIC",
+   "approved_wording": "Qualifier, DST & Texas Instruments India Innovation Challenge Design Contest 2018 (anchored by IIM Bangalore)",
+   "classification": "independently_verified",
+   "public_source": "https://basant-kumar.netlify.app/swarm-drone-coordination.html#certificate",
+   "attribution": "team",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/swarm-drone-coordination.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "SWARM-FYP",
+   "approved_wording": "Swarm drone coordination: BEng final-year team project, 2019 – 2020; Arduino, GPS, gyroscope, RF",
+   "classification": "independently_verified",
+   "public_source": "Faculty reference (private)",
+   "attribution": "team",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/swarm-drone-coordination.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "CERT-GDA",
+   "approved_wording": "Google Data Analytics Professional Certificate (eight courses), January 2024",
+   "classification": "independently_verified",
+   "public_source": "Issuer certificate",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "CERT-GPM",
+   "approved_wording": "Google Project Management Professional Certificate (six courses), June 2022",
+   "classification": "independently_verified",
+   "public_source": "Issuer certificate",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "CERT-COURSES",
+   "approved_wording": "AI For Everyone (Sep 2023); Six Sigma Principles, University System of Georgia (Feb 2023); Supply Chain Management Strategy, Rutgers (Aug 2022); Programming for Everybody, University of Michigan via edX (Jul 2019)",
+   "classification": "independently_verified",
+   "public_source": "Issuer certificates",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "SK-EVIDENCED",
+   "approved_wording": "Skills: Python, R (projects); SQL, Tableau, spreadsheets (Google Data Analytics certificate); XGBoost, SHAP, forecasting (projects); FastAPI, PostgreSQL, React Native, TypeScript (BeBeyond); Arduino (BEng project)",
+   "classification": "candidate_confirmed",
+   "public_source": "Projects and certificates",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  }
+ ]
+}
