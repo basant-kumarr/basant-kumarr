@@ -10,7 +10,11 @@
      - every scene stops when the tab is hidden
      - device pixel ratio is capped, lower on small screens
      - reduced motion draws one still frame and never starts a loop
-     - glow sprites are rendered once and reused with drawImage */
+     - glow sprites are rendered once and reused with drawImage
+     - ambient scenes ask for a lower frame rate with env.fps
+     - a scene whose frame() returns false has settled: its loop stops
+       until it scrolls back into view or is woken by an interaction
+     - a scene that throws is hidden and stopped; the page carries on */
 (function () {
   'use strict';
 
@@ -120,11 +124,20 @@
     if (!canvas || !canvas.getContext) return null;
     var ctx = canvas.getContext('2d');
     if (!ctx) return null;
-    var env = { reduced: reduced, small: small, fine: fine, px: 0, py: 0, tx: 0, ty: 0 };
+    /* fps: frame-rate ceiling. settle: the time at which the scene shows its
+       finished composition, used for reduced motion. gate: share of the
+       canvas that must be on screen before the scene clock starts, so an
+       entrance plays where it can be seen rather than at the viewport edge. */
+    var env = { reduced: reduced, small: small, fine: fine, px: 0, py: 0, tx: 0, ty: 0, fps: 60, settle: 6, gate: 0 };
+    var host = canvas.closest('[data-scene-host]');
+    function fail() {
+      canvas.classList.add('scene-failed');
+      if (host) host.classList.add('scene-failed');
+    }
     var scene;
-    try { scene = factory(ctx, env, canvas); } catch (e) { canvas.classList.add('scene-failed'); return null; }
+    try { scene = factory(ctx, env, canvas); } catch (e) { fail(); return null; }
     var size = fit(canvas, ctx);
-    var visible = false, raf = 0, last = 0, t = 0;
+    var visible = false, raf = 0, last = 0, t = 0, dead = false, settled = false, armed = !env.gate, waited = 0;
     /* adaptive rate: if the device cannot hold ~40 fps with this scene
        running, it drops to every other frame and stays there */
     var prev = 0, ema = 16, frames = 0, half = false;
@@ -136,40 +149,60 @@
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, size.w, size.h);
-      scene.frame(t, dt, size);
+      try {
+        settled = scene.frame(t, dt, size) === false;
+      } catch (e) {
+        dead = true; cancelAnimationFrame(raf); raf = 0; fail();
+      }
     }
 
     function loop(now) {
       raf = 0;
-      if (!visible || hidden) return;
+      if (!visible || hidden || dead) return;
       if (prev) { ema = ema * 0.94 + (now - prev) * 0.06; frames++; }
       prev = now;
       if (!half && frames > 90 && ema > 25) half = true;
-      if (half && (frames & 1)) { raf = requestAnimationFrame(loop); return; }
+      /* frame-rate ceiling, with a little slack for timer jitter */
+      var gap = Math.max(half ? 30 : 0, 1000 / env.fps - 4);
+      if (last && now - last < gap) { raf = requestAnimationFrame(loop); return; }
       var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
-      t += dt;
+      /* a canvas that can never reach the gate (taller than the screen
+         allows) still starts after a short wait in view */
+      if (!armed && (waited += dt) > 1.2) armed = true;
+      if (armed) t += dt;
       draw(dt);
+      if (settled || dead) return;
       raf = requestAnimationFrame(loop);
     }
 
     var m = {
       kick: function () {
-        if (reduced || raf || !visible || hidden) return;
+        if (reduced || dead || raf || !visible || hidden) return;
         last = 0; prev = 0;
         raf = requestAnimationFrame(loop);
+      },
+      /* an interaction changed the scene's state: draw again */
+      wake: function () {
+        settled = false;
+        if (reduced || !visible || hidden) { draw(0); return; }
+        m.kick();
       }
     };
     running.push(m);
+    env.wake = m.wake;
 
     function resize() {
       size = fit(canvas, ctx);
       if (scene.resize) scene.resize(size);
-      if (reduced || !visible) { t = 6; draw(0); }
+      /* when not animating, redraw where the scene already is, so a resize
+         before the scene is first seen cannot skip its entrance */
+      if (reduced || !raf) draw(0);
     }
     if (scene.resize) scene.resize(size);
-    t = reduced ? 6 : 0;
+    t = reduced ? env.settle : 0;
     draw(0);
+    if (dead) return null;
 
     if ('ResizeObserver' in window) {
       var pending = 0;
@@ -181,23 +214,27 @@
       window.addEventListener('resize', resize);
     }
 
+    /* no pre-start margin: the loop starts the moment the canvas enters
+       the viewport and stops the moment it leaves */
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
+        var e = entries[0];
+        visible = e.isIntersecting;
+        if (visible && e.intersectionRatio >= env.gate) armed = true;
         if (visible) m.kick();
-      }, { rootMargin: '120px 0px' }).observe(canvas);
+      }, { threshold: env.gate ? [0, env.gate] : 0 }).observe(canvas);
     } else {
-      visible = true; m.kick();
+      visible = true; armed = true; m.kick();
     }
 
     if (fine && !reduced) {
-      var host = canvas.parentElement;
-      host.addEventListener('pointermove', function (e) {
-        var r = host.getBoundingClientRect();
+      var pt = canvas.parentElement;
+      pt.addEventListener('pointermove', function (e) {
+        var r = pt.getBoundingClientRect();
         env.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
         env.ty = ((e.clientY - r.top) / r.height) * 2 - 1;
       });
-      host.addEventListener('pointerleave', function () { env.tx = 0; env.ty = 0; });
+      pt.addEventListener('pointerleave', function () { env.tx = 0; env.ty = 0; });
     }
     return m;
   }
@@ -208,10 +245,44 @@
     return { x: a.left + a.width / 2 - c.left, y: a.top + a.height / 2 - c.top, w: a.width, h: a.height };
   }
 
+  /* Where an image is actually drawn inside its own box, honouring
+     object-fit: cover and object-position, in CSS pixels relative to the
+     canvas. Lets an overlay lock onto a feature of the artwork (given in
+     0..1 image coordinates) at every crop and breakpoint. */
+  function pos(v, free) {
+    v = String(v || '50%');
+    if (v.slice(-1) === '%') return free * parseFloat(v) / 100;
+    return parseFloat(v) || 0;
+  }
+  function imageBox(img, canvas) {
+    if (!img || !img.naturalWidth) return null;
+    var b = img.getBoundingClientRect(), c = canvas.getBoundingClientRect();
+    var nw = img.naturalWidth, nh = img.naturalHeight, cs = getComputedStyle(img);
+    var s = cs.objectFit === 'cover' ? Math.max(b.width / nw, b.height / nh) : 0;
+    var dw = s ? nw * s : b.width, dh = s ? nh * s : b.height;
+    var op = (cs.objectPosition || '50% 50%').split(' ');
+    return {
+      x: b.left - c.left + (s ? pos(op[0], b.width - dw) : 0),
+      y: b.top - c.top + (s ? pos(op[1], b.height - dh) : 0),
+      w: dw, h: dh
+    };
+  }
+  /* data-anchor="u,v,ru,rv" (or data-anchor-sm for the small artwork):
+     centre and half-extent of the feature, in image coordinates */
+  function anchor(canvas, img) {
+    var sm = img && /-sm\./.test(img.currentSrc || img.src);
+    var a = ((sm && canvas.getAttribute('data-anchor-sm')) || canvas.getAttribute('data-anchor') || '0.5,0.5,0.3,0.3').split(',').map(parseFloat);
+    var box = imageBox(img, canvas);
+    if (!box) { var r = canvas.getBoundingClientRect(); box = { x: 0, y: 0, w: r.width, h: r.height }; }
+    return { x: box.x + a[0] * box.w, y: box.y + a[1] * box.h, rx: a[2] * box.w, ry: a[3] * box.h, box: box };
+  }
+
   window.BK = {
     TAU: TAU, reduced: reduced, small: small, fine: fine,
     rng: rng, sprite: sprite, rotate: rotate, camera: camera,
     fibonacciSphere: fibonacciSphere, mount: mount, anchorOf: anchorOf,
+    imageBox: imageBox, anchor: anchor,
+    ease: function (x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); },
     scenes: {}
   };
 })();
