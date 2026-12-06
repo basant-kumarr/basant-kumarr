@@ -769,3 +769,28 @@ html:not(.js) .nav-progress{display:none}
 }
 
 @media (max-width:760px){.timeline::after{left:8px}}
+
+/* ---------- 2026-12 release: mobile rhythm ----------
+   On a phone the hero artwork becomes a band, so name, role and the main
+   actions sit in the first screen. Project panels keep the contribution
+   line (the full problem and approach live on each case-study page),
+   milestones become a swipeable row, and tall images are capped. */
+@media (max-width:760px){
+  .hero-visual img{max-height:230px;object-position:50% 42%}
+  .hero .eyebrow{margin-bottom:10px}
+  .hero h1{margin-bottom:12px}
+  .lede{margin-bottom:20px}
+  .f-case>div:not(:last-child){display:none}
+  .f-case>div:last-child{border-top:0}
+  .f-case>div:last-child::before{display:none}
+  .exp-visual img{max-height:280px}
+  .sk-art{width:min(100%,320px)}
+  .milestones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 2px 12px;margin-right:-16px;scrollbar-width:thin}
+  .milestones>li{flex:0 0 84%;scroll-snap-align:start}
+  .milestones:focus-visible{outline-offset:6px}
+}
+@media (max-width:760px){
+  /* the employer is already named in each role's heading */
+  .timeline .wm{display:none}
+  .timeline>li{grid-template-areas:"date" "body" "tag"}
+}
