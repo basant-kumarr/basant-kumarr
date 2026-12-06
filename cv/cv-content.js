@@ -1,6 +1,7 @@
 // Single source of truth for the CV. Both the Word file and the PDF are
 // generated from this list, so the two can never drift apart.
-// Every fact here was verified during the portfolio release audit.
+// The evidence status of every claim (verified, owner-confirmed, withheld)
+// is recorded in identity/manifest.json; change both together.
 const B = (s) => ({ b: s });     // bold run
 const L = (text, href) => ({ text, href }); // link run
 
@@ -11,7 +12,7 @@ module.exports = [
   { type: 'contact', runs: [L('Portfolio', 'https://basant-kumar.netlify.app/'), '  ·  ', L('LinkedIn', 'https://www.linkedin.com/in/basantsingh-/'), '  ·  ', L('GitHub', 'https://github.com/basant-kumarr')] },
 
   { type: 'heading', text: 'Profile' },
-  { type: 'para', runs: ['Business analytics graduate with an electronics engineering background, working across business problems, data and AI. I hold an MSc in Business Analytics from Maynooth University, awarded in 2026, after R&D work in IoT and analytics and research reporting at Maynooth. I like framing the problem with stakeholders first, getting the data into a state worth trusting, modelling it, and turning the result into something people can use. Seeking Business Analyst, Data Analyst, BI Analyst and AI/Product Analyst roles in Ireland.'] },
+  { type: 'para', runs: ['Business analytics graduate with an electronics engineering background, working across business problems, data and AI. I hold an MSc in Business Analytics from Maynooth University, awarded in 2026, after R&D work in IoT and analytics and research support at Maynooth. I like framing the problem with stakeholders first, getting the data into a state worth trusting, modelling it, and turning the result into something people can use. Seeking Business Analyst, Data Analyst, BI Analyst and AI/Product Analyst roles in Ireland.'] },
 
   { type: 'heading', text: 'Education' },
   { type: 'entry', title: 'MSc Business Analytics, Maynooth University, Ireland', right: '2024 – 2026', sub: 'Awarded October 2026 · Second Class Honours, Grade I' },
@@ -19,7 +20,7 @@ module.exports = [
 
   { type: 'heading', text: 'Professional Experience' },
   { type: 'entry', title: 'Graduate Research Assistant, Maynooth University', right: 'Nov 2024 – Feb 2026', sub: 'Kildare, Ireland' },
-  { type: 'bullet', runs: ['Built automated reporting dashboards using Python, R and Tableau.'] },
+  { type: 'bullet', runs: ['Quality assurance of research interview transcripts.'] },
   { type: 'bullet', runs: ['Interviewed HR leads, CEOs and senior managers, then analysed the qualitative data to identify themes.'] },
   { type: 'entry', title: 'R&D Engineer, IoT & Analytics, Bajaj Electricals Ltd', right: 'Oct 2022 – Dec 2023', sub: 'India' },
   { type: 'bullet', runs: ['Analysed IoT sensor data, built KPI reporting and applied forecasting.'] },
@@ -39,10 +40,11 @@ module.exports = [
   { type: 'entry', title: 'Fraud Detection: explainable XGBoost model', right: 'MSc team project', sub: 'Coursework MI6228, Maynooth University · Python, XGBoost, GridSearchCV, SHAP, scikit-learn, Gradio' },
   { type: 'bullet', runs: [B('My contribution: '), 'feature engineering, XGBoost tuning, SHAP analysis and Gradio deployment.'] },
   { type: 'bullet', runs: ['Engineered behavioural features (spend deviation from the cardholder average, distance to merchant, card-not-present proxy) and tuned XGBoost with a precision-first threshold.'] },
-  { type: 'bullet', runs: ['On a 166,716-transaction hold-out from 555,719 synthetic Kaggle transactions, the tuned model caught 496 of 644 frauds versus 59 for a logistic regression baseline, with 11 false alerts; AUC\u2011ROC 99.9%.'] },
+  { type: 'bullet', runs: ['On a 166,716-transaction hold-out set of public synthetic Kaggle data, the tuned model caught 496 of 644 frauds versus 59 for a logistic regression baseline, with 11 false alerts.'] },
   { type: 'entry', title: 'Housing Accessibility: client project for Age Friendly Ireland', right: 'MSc team project', sub: 'Four-person consultancy team · CSO Census 2022, CSO PEC19 population projections' },
-  { type: 'bullet', runs: ['Applied Census 2022 prevalence by age and sex to population projections and converted it to household level: an estimated 16.9% of households in 2022, projected to reach 22.3% by 2050 (100,000+ additional households).'] },
-  { type: 'bullet', runs: ['Benchmarked housing-adaptation policy in Australia, Sweden and Denmark; five recommendations delivered to the client in an executive presentation.'] },
+  { type: 'bullet', runs: [B('My contribution: '), 'chose the prevalence × projection method, built the project dashboard and wrote the individual consulting report.'] },
+  { type: 'bullet', runs: ['Modelled the share of households with someone reporting difficulty in basic physical activities (Census 2022): 16.94% in 2022, projected to reach 22.35% by 2050 under CSO population projections.'] },
+  { type: 'bullet', runs: ['Team benchmarking of housing-adaptation policy in Australia, Sweden and Denmark; five recommendations delivered to the client in an executive presentation.'] },
   { type: 'entry', title: 'Sales Demand Forecasting: ARIMA vs Prophet', right: '', sub: 'R, forecast, prophet, dplyr, ggplot2' },
   { type: 'bullet', runs: ['Compared Auto ARIMA and Prophet on product sales data with rolling-window validation on RMSE, MAE and MAPE.'] },
   { type: 'bullet', runs: ['Prophet performed better on strongly seasonal series with holiday effects; ARIMA on stationary, trend-driven series.'] },
