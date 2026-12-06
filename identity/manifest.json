@@ -130,7 +130,7 @@
   },
   {
    "id": "EXP-MU-QA",
-   "approved_wording": "Quality assurance of research interview transcripts",
+   "approved_wording": "Quality assurance of research interview transcripts: checked each transcript against its source for accuracy and completeness",
    "classification": "independently_verified",
    "public_source": "University record (private)",
    "attribution": "individual",
@@ -362,7 +362,7 @@
    "public_source": "https://github.com/basant-kumarr/sales-demand-forecasting",
    "attribution": "individual",
    "publication": "publish",
-   "limitations": "Documentation only: data, code and error tables are not published.",
+   "limitations": "Documentation only: data, code and error tables are not published; findings are qualitative and no accuracy figures are claimed.",
    "canonical_url": "https://basant-kumar.netlify.app/sales-demand-forecasting.html",
    "channels": [
     "portfolio",
@@ -374,7 +374,7 @@
   },
   {
    "id": "BEB",
-   "approved_wording": "BeBeyond: personal product in development; deterministic engines own every number; camera form analysis on a simulated pose source; wearable adapters without live data",
+   "approved_wording": "BeBeyond: personal product in development, not released; rule-based engines calculate every training and nutrition target and each recommendation carries its explanation",
    "classification": "candidate_confirmed",
    "public_source": "Case study",
    "attribution": "individual",
