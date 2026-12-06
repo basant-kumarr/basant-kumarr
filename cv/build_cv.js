@@ -1,5 +1,9 @@
 // Builds the CV as Word (docx) and as print-ready HTML (for the PDF) from
-// cv-content.js. A4, Arial 11pt body, 0.7in margins in both outputs.
+// cv-content.js. PHOENIX ELITE standard: A4, single column, serif type,
+// 26pt name masthead, 11pt body, 12pt section headings, navy and charcoal,
+// right-aligned dates. The PDF embeds Caladea; the Word file names Cambria,
+// which has identical metrics and ships with Microsoft Office, so both files
+// break lines in the same places.
 // usage: node build_cv.js <out.docx> <out.html>
 const fs = require('fs');
 const path = require('path');
@@ -9,15 +13,16 @@ const {
   LevelFormat, BorderStyle, TabStopType, convertInchesToTwip,
 } = require('docx');
 
-const ACCENT = '1F4E79', MUTED = '444444';
-const PT = { body: 11, heading: 12, name: 20, tagline: 12 };
-const MARGIN_IN = 0.7;
+const ACCENT = '1B2F52', MUTED = '3A3A3A', TEXT = '222222';
+const PT = { body: 11, heading: 12, name: 26, tagline: 12.5 };
+const MARGIN_IN = 0.75;
+const WORD_FONT = 'Cambria';
 
 /* ---------------- Word ---------------- */
 const MARGIN = convertInchesToTwip(MARGIN_IN);
 const PAGE_W = 11906;
 const RIGHT_TAB = PAGE_W - 2 * MARGIN;
-const run = (text, o = {}) => new TextRun({ text, font: 'Arial', size: PT.body * 2, ...o });
+const run = (text, o = {}) => new TextRun({ text, font: WORD_FONT, size: PT.body * 2, color: TEXT, ...o });
 const runs = (list) => list.map((r) =>
   typeof r === 'string' ? run(r)
   : r.b ? run(r.b, { bold: true })
@@ -25,14 +30,15 @@ const runs = (list) => list.map((r) =>
 
 function docxBlock(x) {
   switch (x.type) {
-    case 'name': return [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 },
-      children: [run(x.text, { bold: true, size: PT.name * 2, color: ACCENT, characterSpacing: 40 })] })];
-    case 'tagline': return [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 },
+    case 'name': return [new Paragraph({ spacing: { after: 30 },
+      children: [run(x.text, { bold: true, size: PT.name * 2, color: ACCENT, characterSpacing: 10 })] })];
+    case 'tagline': return [new Paragraph({ spacing: { after: 60 },
       children: [run(x.text, { size: PT.tagline * 2, color: MUTED })] })];
-    case 'contact': return [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: runs(x.runs) })];
-    case 'heading': return [new Paragraph({ keepNext: true, spacing: { before: 200, after: 80 },
-      border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: ACCENT, space: 2 } },
-      children: [run(x.text.toUpperCase(), { bold: true, size: PT.heading * 2, color: ACCENT, characterSpacing: 20 })] })];
+    case 'contact': return [new Paragraph({ spacing: { after: 60 },
+      border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: ACCENT, space: 6 } }, children: runs(x.runs) })];
+    case 'heading': return [new Paragraph({ keepNext: true, spacing: { before: 220, after: 80 },
+      border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'A9B4C6', space: 2 } },
+      children: [run(x.text.toUpperCase(), { bold: true, size: PT.heading * 2, color: ACCENT, characterSpacing: 24 })] })];
     case 'entry': {
       const out = [new Paragraph({ keepNext: true, spacing: { before: 120, after: x.sub ? 0 : 40 },
         tabStops: [{ type: TabStopType.RIGHT, position: RIGHT_TAB }],
@@ -50,8 +56,8 @@ function docxBlock(x) {
 }
 
 const doc = new Document({
-  creator: 'Basant Kumar', title: 'Basant Kumar - CV', description: 'Curriculum vitae of Basant Kumar, AI & Business Analyst',
-  styles: { default: { document: { run: { font: 'Arial', size: PT.body * 2 } } } },
+  creator: 'Basant Kumar', title: 'Basant Kumar - CV', description: 'Curriculum vitae of Basant Kumar, Business & Data Analytics',
+  styles: { default: { document: { run: { font: WORD_FONT, size: PT.body * 2, color: TEXT } } } },
   numbering: { config: [{ reference: 'bullets', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•',
     alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 340, hanging: 220 } } } }] }] },
   sections: [{ properties: { page: { size: { width: PAGE_W, height: 16838 },
@@ -67,13 +73,13 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 <style>
 @page{size:A4;margin:${MARGIN_IN}in}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,'Liberation Sans',Helvetica,sans-serif;font-size:${PT.body}pt;line-height:1.15;color:#111}
+body{margin:0;font-family:Caladea,Cambria,Georgia,serif;font-size:${PT.body}pt;line-height:1.22;color:#${TEXT}}
 p{margin:0}
 a{color:#${ACCENT};text-decoration:none}
-.name{text-align:center;font-weight:700;font-size:${PT.name}pt;color:#${ACCENT};letter-spacing:2pt;margin-bottom:1pt}
-.tagline{text-align:center;font-size:${PT.tagline}pt;color:#${MUTED};margin-bottom:3pt}
-.contact{text-align:center;margin-bottom:2pt}
-h2{font-size:${PT.heading}pt;color:#${ACCENT};letter-spacing:1pt;text-transform:uppercase;margin:10pt 0 4pt;padding-bottom:2pt;border-bottom:.75pt solid #${ACCENT};break-after:avoid}
+.name{font-weight:700;font-size:${PT.name}pt;line-height:1.05;color:#${ACCENT};letter-spacing:.5pt;margin-bottom:1.5pt}
+.tagline{font-size:${PT.tagline}pt;color:#${MUTED};margin-bottom:3pt}
+.contact{padding-bottom:6pt;border-bottom:1pt solid #${ACCENT};margin-bottom:2pt}
+h2{font-size:${PT.heading}pt;color:#${ACCENT};letter-spacing:1.2pt;text-transform:uppercase;margin:11pt 0 4pt;padding-bottom:1.5pt;border-bottom:.5pt solid #A9B4C6;break-after:avoid}
 .entry{display:flex;justify-content:space-between;gap:12pt;font-weight:700;margin-top:6pt;break-after:avoid}
 .entry span{font-weight:400;color:#${MUTED};white-space:nowrap}
 .sub{font-style:italic;color:#${MUTED};margin-bottom:2pt;break-after:avoid}
@@ -81,9 +87,9 @@ ul{margin:0;padding-left:17pt}
 li{margin-bottom:1.5pt;padding-left:2pt}
 .para{margin-bottom:3pt}
 .lab{margin-bottom:2pt}
-.cert{display:flex;justify-content:space-between;margin-bottom:1.5pt}
-.cert span{color:#${MUTED}}
-.keep{}
+.cert{display:flex;justify-content:space-between;gap:12pt;margin-bottom:1.5pt}
+.cert span{color:#${MUTED};white-space:nowrap}
+.keep{break-inside:avoid}
 </style></head><body>
 ${(() => {
   let out = '', list = null, group = null;

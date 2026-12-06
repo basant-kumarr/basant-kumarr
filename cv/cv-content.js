@@ -1,71 +1,58 @@
-// Single source of truth for the CV. Both the Word file and the PDF are
-// generated from this list, so the two can never drift apart.
-// The evidence status of every claim (verified, owner-confirmed, withheld)
-// is recorded in identity/manifest.json; change both together.
+// Single source of truth for the public CV. The Word file, the PDF and the
+// copy on the website are all generated from this list, so they cannot drift.
+// Every line here is a published claim in identity/manifest.json (claim IDs in
+// the trailing comments); add or change a claim there first.
 const B = (s) => ({ b: s });     // bold run
 const L = (text, href) => ({ text, href }); // link run
 
 module.exports = [
-  { type: 'name', text: 'BASANT KUMAR' },
-  { type: 'tagline', text: 'AI & Business Analyst  |  Business Analytics · Data · AI' },
-  { type: 'contact', runs: ['Celbridge, Co. Kildare, Ireland  ·  ', L('basantsingh607@gmail.com', 'mailto:basantsingh607@gmail.com')] },
-  { type: 'contact', runs: [L('Portfolio', 'https://basant-kumar.netlify.app/'), '  ·  ', L('LinkedIn', 'https://www.linkedin.com/in/basantsingh-/'), '  ·  ', L('GitHub', 'https://github.com/basant-kumarr')] },
+  { type: 'name', text: 'Basant Kumar' },
+  { type: 'tagline', text: 'Business & Data Analytics  |  Engineering Background' },
+  { type: 'contact', runs: ['Celbridge, Co. Kildare, Ireland  ·  ', L('basantsingh607@gmail.com', 'mailto:basantsingh607@gmail.com'), '  ·  ',
+    L('Portfolio', 'https://basant-kumar.netlify.app/'), '  ·  ', L('LinkedIn', 'https://www.linkedin.com/in/basantsingh-/'), '  ·  ', L('GitHub', 'https://github.com/basant-kumarr')] },
 
   { type: 'heading', text: 'Profile' },
-  { type: 'para', runs: ['Business analytics graduate with an electronics engineering background, working across business problems, data and AI. I hold an MSc in Business Analytics from Maynooth University, awarded in 2026, after R&D work in IoT and analytics and research support at Maynooth. I like framing the problem with stakeholders first, getting the data into a state worth trusting, modelling it, and turning the result into something people can use. Seeking Business Analyst, Data Analyst, BI Analyst and AI/Product Analyst roles in Ireland.'] },
+  { type: 'para', runs: ['Business and data analytics graduate with an electronics and telecommunication engineering degree. I approach business problems through structured analytical thinking, defensible methodology, source-data validation and clear communication. My project work covers demand forecasting in R, an explainable fraud-detection model in Python, and the comparative policy evidence for a client engagement with Age Friendly Ireland.'] }, // ID-POSITIONING
 
   { type: 'heading', text: 'Education' },
-  { type: 'entry', title: 'MSc Business Analytics, Maynooth University, Ireland', right: '2024 – 2026', sub: 'Awarded October 2026 · Second Class Honours, Grade I' },
-  { type: 'entry', title: 'BEng Electronics & Telecommunication Engineering', right: 'Aug 2016 – Apr 2020', sub: 'Savitribai Phule Pune University, India' },
+  { type: 'entry', title: 'MSc Business Analytics', right: '2024 – 2026', sub: 'Maynooth University, Ireland  ·  Awarded 14 October 2026' }, // EDU-MSC
+  { type: 'entry', title: 'BEng Electronics & Telecommunication Engineering', right: '2016 – 2020', sub: 'Savitribai Phule Pune University, India' }, // EDU-BENG
+  { type: 'bullet', runs: ['Final-year team project: Swarm Drone Coordination (see Projects).'] }, // PRJ-SWARM
+  { type: 'bullet', runs: ['Head of the Electronics Engineering Association in the third year.'] }, // LEAD-EEA
 
-  { type: 'heading', text: 'Professional Experience' },
-  { type: 'entry', title: 'Graduate Research Assistant, Maynooth University', right: 'Nov 2024 – Feb 2026', sub: 'Kildare, Ireland' },
-  { type: 'bullet', runs: ['Quality assurance of research interview transcripts.'] },
-  { type: 'bullet', runs: ['Interviewed HR leads, CEOs and senior managers, then analysed the qualitative data to identify themes.'] },
-  { type: 'entry', title: 'R&D Engineer, IoT & Analytics, Bajaj Electricals Ltd', right: 'Oct 2022 – Dec 2023', sub: 'India' },
-  { type: 'bullet', runs: ['Analysed IoT sensor data, built KPI reporting and applied forecasting.'] },
-  { type: 'bullet', runs: ['Worked with cross-functional teams on requirements and technical deliverables.'] },
-  { type: 'entry', title: 'Junior Engineer, AI & IoT Solutions, Bajaj Electricals Ltd', right: 'Jul 2021 – Oct 2022', sub: 'India' },
-  { type: 'bullet', runs: ['Analysed existing processes and prepared gap-analysis reports.'] },
-  { type: 'bullet', runs: ['Built KPI dashboards and supported performance benchmarking across AI and IoT solutions.'] },
-  { type: 'entry', title: 'E-commerce Founder (independent business)', right: 'Feb 2018 – Aug 2019', sub: 'Delhi, India' },
-  { type: 'bullet', runs: ['Ran a Shopify business across sales, inventory, suppliers and marketing.'] },
-  { type: 'bullet', runs: ['Used commercial data to understand demand, conversion and stock requirements.'] },
+  { type: 'heading', text: 'Research Experience' },
+  { type: 'entry', title: 'Graduate Research Assistant, Maynooth University', right: 'During MSc', sub: 'Kildare, Ireland  ·  Research support' }, // EXP-MU-GRA
+  { type: 'bullet', runs: ['Quality assurance of research interview transcripts.'] }, // EXP-MU-QA
 
   { type: 'heading', text: 'Selected Projects' },
-  { type: 'entry', title: 'BeBeyond: AI fitness and nutrition platform', right: 'Personal product', sub: 'Private build, in development · React Native, Expo, TypeScript, FastAPI, PostgreSQL, Three.js' },
-  { type: 'bullet', runs: ['Designed and built end to end: exercise ontology, muscle load and readiness with confidence tiers, recommendation and nutrition engines, and a 3D exercise view.'] },
-  { type: 'bullet', runs: ['Deterministic engines own every number; a rule-based coach explains each recommendation. Language-model explanations are written but switched off by default.'] },
-  { type: 'bullet', runs: ['Camera form analysis runs on a simulated pose source; wearable adapters are scaffolded with no live data.'] },
-  { type: 'entry', title: 'Fraud Detection: explainable XGBoost model', right: 'MSc team project', sub: 'Coursework MI6228, Maynooth University · Python, XGBoost, GridSearchCV, SHAP, scikit-learn, Gradio' },
-  { type: 'bullet', runs: [B('My contribution: '), 'feature engineering, XGBoost tuning, SHAP analysis and Gradio deployment.'] },
-  { type: 'bullet', runs: ['Engineered behavioural features (spend deviation from the cardholder average, distance to merchant, card-not-present proxy) and tuned XGBoost with a precision-first threshold.'] },
-  { type: 'bullet', runs: ['On a 166,716-transaction hold-out set of public synthetic Kaggle data, the tuned model caught 496 of 644 frauds versus 59 for a logistic regression baseline, with 11 false alerts.'] },
-  { type: 'entry', title: 'Housing Accessibility: client project for Age Friendly Ireland', right: 'MSc team project', sub: 'Four-person consultancy team · CSO Census 2022, CSO PEC19 population projections' },
-  { type: 'bullet', runs: [B('My contribution: '), 'chose the prevalence × projection method, built the project dashboard and wrote the individual consulting report.'] },
-  { type: 'bullet', runs: ['Modelled the share of households with someone reporting difficulty in basic physical activities (Census 2022): 16.94% in 2022, projected to reach 22.35% by 2050 under CSO population projections.'] },
-  { type: 'bullet', runs: ['Team benchmarking of housing-adaptation policy in Australia, Sweden and Denmark; five recommendations delivered to the client in an executive presentation.'] },
-  { type: 'entry', title: 'Sales Demand Forecasting: ARIMA vs Prophet', right: '', sub: 'R, forecast, prophet, dplyr, ggplot2' },
-  { type: 'bullet', runs: ['Compared Auto ARIMA and Prophet on product sales data with rolling-window validation on RMSE, MAE and MAPE.'] },
-  { type: 'bullet', runs: ['Prophet performed better on strongly seasonal series with holiday effects; ARIMA on stationary, trend-driven series.'] },
-  { type: 'entry', title: 'Swarm Drone Coordination System', right: '2019 – 2020', sub: "Bachelor's final-year team project · Arduino, GPS, gyroscope, RF modules" },
-  { type: 'bullet', runs: [B('Achievement (2018): '), 'Qualified in the DST & Texas Instruments India Innovation Challenge Design Contest 2018, anchored by IIM Bangalore.'] },
-  { type: 'bullet', runs: ['Developed a two-drone coordination prototype for disaster-response applications, exploring coordinated operations for supply delivery and search-and-rescue support.'] },
-  { type: 'bullet', runs: ['Integrated Arduino-based control hardware with GPS, gyroscope and RF modules as part of the engineering system.'] },
-  { type: 'bullet', runs: ['Explored navigation, drone coordination and operational safety considerations for a practical disaster-response application.'] },
+  { type: 'entry', title: 'Sales Demand Forecasting: ARIMA vs Prophet', right: '', sub: 'R  ·  forecast, prophet, dplyr, ggplot2' }, // PRJ-SALES
+  { type: 'bullet', runs: ['Compared Auto ARIMA and Prophet on product sales data, with stationarity testing and rolling-window validation scored on RMSE, MAE and MAPE.'] },
+  { type: 'bullet', runs: ['Finding: Prophet suited strongly seasonal series with holiday effects; ARIMA suited stationary, trend-driven series.'] },
+  { type: 'entry', title: 'Housing Accessibility: client project for Age Friendly Ireland', right: '', sub: 'MSc team of four  ·  CSO Census 2022 (F4006), CSO population projections (PEC19, M2), Eurostat' }, // PRJ-AFI
+  { type: 'bullet', runs: [B('My contribution: '), 'the comparative evidence base, from global and EU evidence through Australia, Sweden and Denmark to Ireland, and the alignment of the Census Q15(c) definition with Eurostat measures so the countries were compared on a consistent basis.'] }, // AFI-CONTRIB-COMP
+  { type: 'bullet', runs: ['Wrote my individual consulting report (MI6274) and published the project dashboard, The Rising Step.'] }, // AFI-REPORT, AFI-DASH
+  { type: 'bullet', runs: ['Team result: households with a member reporting difficulty in basic physical activities, modelled at 16.94% in 2022 and projected at 22.35% by 2050; five policy recommendations presented to the client.'] }, // AFI-SHARES, AFI-RECS
+  { type: 'entry', title: 'Fraud Detection: explainable XGBoost model', right: '', sub: 'MSc team project, module MI6228  ·  Python, XGBoost, GridSearchCV, SHAP, scikit-learn, Gradio' }, // PRJ-FRAUD
+  { type: 'bullet', runs: [B('My contribution: '), 'behavioural features (spend deviation from the cardholder average, distance to merchant, a card-not-present proxy), XGBoost tuning with a precision-first threshold, SHAP analysis and a Gradio demo.'] }, // FR-CONTRIB
+  { type: 'bullet', runs: ['Team evaluation on a 166,716-transaction hold-out set of public synthetic data: 496 of 644 frauds caught, against 59 for a logistic regression baseline, with 11 false alerts.'] }, // FR-COUNTS
+  { type: 'entry', title: 'BeBeyond: AI fitness and nutrition platform', right: '', sub: 'Personal product, private build, in development  ·  React Native, Expo, TypeScript, FastAPI, PostgreSQL, Three.js' }, // PRJ-BEB
+  { type: 'bullet', runs: ['Deterministic engines calculate readiness, muscle load and nutrition targets; a rule-based coach explains each recommendation, and language-model explanations are off by default.'] },
+  { type: 'bullet', runs: ['Not yet released: camera form analysis runs on a simulated pose source, and wearable adapters have no live data.'] },
+  { type: 'entry', title: 'Swarm Drone Coordination System', right: '2018 – 2020', sub: 'BEng final-year team project  ·  Arduino, GPS, gyroscope, RF modules' }, // PRJ-SWARM
+  { type: 'bullet', runs: ['Qualifier in the DST & Texas Instruments India Innovation Challenge Design Contest 2018, anchored by IIM Bangalore.'] }, // PRJ-SWARM-IIC
+  { type: 'bullet', runs: ['Two-drone coordination prototype for disaster response, exploring supply delivery and search-and-rescue support.'] },
 
   { type: 'heading', text: 'Skills' },
-  { type: 'labelled', label: 'Business analysis', text: 'requirements, process improvement, stakeholder management, KPI definition, As-Is / To-Be, gap analysis, supply chain analytics, project management' },
-  { type: 'labelled', label: 'Data & analytics', text: 'Python (analysis, feature engineering, ML), SQL (querying, data extraction), R (statistics, visualisation, forecasting), Tableau (dashboards, reporting), Power BI, Excel, Power Query, MySQL' },
-  { type: 'labelled', label: 'Machine learning', text: 'XGBoost, SHAP, scikit-learn, model evaluation, forecasting (ARIMA, Prophet)' },
-  { type: 'labelled', label: 'Product & engineering', text: 'FastAPI, PostgreSQL, React Native, TypeScript, APIs, IoT, Git and GitHub' },
-  { type: 'labelled', label: 'Engineering tools', text: 'MATLAB, CAD' },
+  { type: 'labelled', label: 'Analysis', text: 'Python (pandas, scikit-learn) and R (forecast, prophet, ggplot2), used in the projects above; SQL, Tableau and spreadsheets through the Google Data Analytics certificate' }, // SK-*
+  { type: 'labelled', label: 'Modelling', text: 'XGBoost, SHAP, model evaluation, time-series forecasting (ARIMA, Prophet)' },
+  { type: 'labelled', label: 'Business analysis', text: 'problem framing, stakeholder communication, policy benchmarking, process improvement, project management' },
+  { type: 'labelled', label: 'Engineering', text: 'FastAPI, PostgreSQL, React Native, TypeScript, Git and GitHub, Arduino' },
 
   { type: 'heading', text: 'Certifications' },
-  { type: 'cert', title: 'Google Project Management Professional Certificate (six courses)', right: 'Google, 2022' },
-  { type: 'labelled', label: 'Courses', text: 'AI For Everyone, DeepLearning.AI (2023) \u00b7 Programming for Everybody, University of Michigan (2019) \u00b7 Six Sigma Principles, University System of Georgia (2023) \u00b7 Supply Chain Management Strategy, Rutgers (2022) \u00b7 Power BI, be10x one-day workshop (2023)' },
+  { type: 'cert', title: 'Google Data Analytics Professional Certificate (eight courses)', right: 'Google, January 2024' }, // CERT-GDA
+  { type: 'cert', title: 'Google Project Management Professional Certificate (six courses)', right: 'Google, June 2022' }, // CERT-GPM
+  { type: 'labelled', label: 'Courses', text: 'AI For Everyone, DeepLearning.AI (2023) · Six Sigma Principles, University System of Georgia (2023) · Supply Chain Management Strategy, Rutgers (2022) · Programming for Everybody (Python), University of Michigan (2019)' }, // CERT-COURSES
 
-  { type: 'heading', text: 'Leadership & Volunteering' },
-  { type: 'bullet', runs: [B('Save the Children, Pune: '), 'weekend volunteer raising awareness of girls’ education, teaching mathematics to children and fundraising in the community.'] },
-  { type: 'bullet', runs: [B('Head Boy '), 'at higher secondary school; ', B('Fashion Show Head '), 'at college, mentoring team members competing at events around Pune; college cricket team.'] },
+  { type: 'heading', text: 'Volunteering' },
+  { type: 'bullet', runs: [B('Save the Children, Pune: '), 'weekend volunteer, teaching mathematics to children and raising awareness of girls’ education.'] }, // VOL-STC
 ];
