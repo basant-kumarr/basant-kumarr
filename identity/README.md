@@ -1,14 +1,25 @@
-# Identity and evidence manifest
+# Public claim manifest
 
-`manifest.json` is the shared, public-safe record of what Basant Kumar's
-portfolio, GitHub profile, CV and LinkedIn may say: approved descriptions,
-individual versus team contributions, supported figures with their status,
-withheld claims and why, canonical links and disclosure restrictions.
+`manifest.json` lists every claim that Basant Kumar's portfolio, case studies,
+CV, GitHub profile and LinkedIn copy may make: claim ID, approved wording,
+evidence class, individual or team attribution, limitations, canonical URL,
+channels and the date it was last verified. A claim that is not listed is not
+published.
 
-- Nothing private belongs here (no BCOS, PICA, job-search or immigration data).
-- A figure not listed here, or listed under `withheld`, is not approved for
-  public use.
-- `open_actions_for_github_profile` lists corrections for the GitHub profile
-  conversation to apply.
+Evidence classes used for published claims:
 
-This folder is outside `dashboard-site/`, so it is not published with the site.
+- `independently_verified`: a primary document from an independent issuer, or
+  an independent auditor's check of one.
+- `candidate_confirmed`: recorded by the candidate in a contemporaneous record
+  of the work itself, contradicted by nothing; published with "my
+  contribution" framing.
+- `team_reported`: from team materials; always attributed to the team.
+- `mathematically_reconstructed`: re-derived from published inputs; always
+  described as a reconstruction.
+
+Claims awaiting confirmation, unresolved claims, corrected forms and withheld
+information are tracked in a private register outside this repository, with
+the evidence itself. `tools/claim_lint.py` checks the public channels against
+that register's denylist before each release.
+
+This folder sits outside `dashboard-site/`, so it is not published with the site.

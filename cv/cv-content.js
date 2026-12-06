@@ -53,6 +53,4 @@ module.exports = [
   { type: 'cert', title: 'Google Project Management Professional Certificate (six courses)', right: 'Google, June 2022' }, // CERT-GPM
   { type: 'labelled', label: 'Courses', text: 'AI For Everyone, DeepLearning.AI (2023) · Six Sigma Principles, University System of Georgia (2023) · Supply Chain Management Strategy, Rutgers (2022) · Programming for Everybody (Python), University of Michigan (2019)' }, // CERT-COURSES
 
-  { type: 'heading', text: 'Volunteering' },
-  { type: 'bullet', runs: [B('Save the Children, Pune: '), 'weekend volunteer, teaching mathematics to children and raising awareness of girls’ education.'] }, // VOL-STC
 ];
