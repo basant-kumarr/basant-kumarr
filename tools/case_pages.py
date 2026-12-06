@@ -110,6 +110,55 @@ def split(mine, team, mine_h='My contribution', team_h='Team work'):
       </div>'''
 
 
+def guide(recruiter, manager, specialist):
+    """Three ways in: the same page read at three depths."""
+    col = lambda who, t, links: ('<div><p class="cs-guide-k">' + who + '<span>' + t + '</span></p><p>'
+                                 + ' · '.join(f'<a class="text-link" href="#{a}">{l}</a>' for l, a in links) + '</p></div>')
+    return ('\n    <nav class="panel cs-guide" aria-label="Reading guide">'
+            + col('Recruiter', 'one minute', recruiter) + col('Hiring manager', 'five minutes', manager)
+            + col('Technical reviewer', 'full detail', specialist) + '</nav>')
+
+
+def threshold_schematic():
+    """Static schematic of a score threshold. Curve shapes are illustrative;
+    only the counts in the table beside it come from the team's evaluation."""
+    import math
+    X = lambda v: 40 + v * 540
+    base, n = 176, 160
+    xs = [i / n for i in range(n + 1)]
+    legit = [138 / (1 + ((v - 0.12) / 0.07) ** 2) for v in xs]
+    fraud = [92 * math.exp(-0.5 * ((v - 0.83) / 0.1) ** 2) for v in xs]
+    def area(ys, lo, hi):
+        pts = [(X(v), base - y) for v, y in zip(xs, ys) if lo <= v <= hi]
+        d = f'M{pts[0][0]:.1f},{base} ' + ' '.join(f'L{x:.1f},{y:.1f}' for x, y in pts) + f' L{pts[-1][0]:.1f},{base} Z'
+        return d
+    def line(ys):
+        return 'M' + ' L'.join(f'{X(v):.1f},{base - y:.1f}' for v, y in zip(xs, ys))
+    t = X(0.7)
+    return f'''<figure class="panel pd-panel cs-thr">
+          <svg viewBox="0 0 620 230" role="img" aria-labelledby="thr-t thr-d">
+            <title id="thr-t">Schematic of a decision threshold</title>
+            <desc id="thr-d">Two illustrative score curves: legitimate transactions cluster at low scores, frauds at high scores. Transactions scoring above the threshold line are alerted. Frauds below it are missed; legitimate transactions above it are false alerts.</desc>
+            <path class="thr-legit" d="{area(legit, 0, 1)}"/>
+            <path class="thr-fa" d="{area(legit, 0.7, 1)}"/>
+            <path class="thr-miss" d="{area(fraud, 0, 0.7)}"/>
+            <path class="thr-hit" d="{area(fraud, 0.7, 1)}"/>
+            <path class="thr-edge" d="{line(legit)}"/><path class="thr-edge" d="{line(fraud)}"/>
+            <line class="thr-axis" x1="40" y1="{base}" x2="584" y2="{base}"/>
+            <line class="thr-line" x1="{t:.1f}" y1="18" x2="{t:.1f}" y2="{base}"/>
+            <text class="thr-lab" x="{t + 6:.1f}" y="28">Threshold 0.7</text>
+            <text class="thr-lab" x="{t + 6:.1f}" y="44">alert above this line</text>
+            <text class="thr-k" x="{X(0.12) + 46:.1f}" y="70">Legitimate</text>
+            <text class="thr-k" x="{X(0.83) - 24:.1f}" y="66">Fraud</text>
+            <text class="thr-s thr-s-miss" x="{X(0.47):.1f}" y="166">missed</text>
+            <text class="thr-s thr-s-hit" x="{X(0.86) - 10:.1f}" y="140">caught</text>
+            <text class="thr-ax" x="40" y="198">score 0</text><text class="thr-ax" x="584" y="198" text-anchor="end">score 1</text>
+            <text class="thr-ax" x="312" y="220" text-anchor="middle">Model score: how likely the model thinks a transaction is fraud</text>
+          </svg>
+          <figcaption>Schematic. The curve shapes are illustrative, not the model's score distribution, and not to scale: in the test set legitimate transactions outnumber frauds by about 258 to 1.</figcaption>
+        </figure>'''
+
+
 def steps(items):
     li = ''.join(f'<li><span class="pd-step">{i+1:02d}</span><h3>{h}</h3><p>{p}</p></li>' for i, (h, p) in enumerate(items))
     return f'<ol class="panel pd-panel pd-flow cs-steps" role="list">{li}</ol>'
@@ -228,32 +277,37 @@ def afi_bands():
 
 AFI = page(
     'age-friendly-ireland.html', 'Age Friendly Ireland: households and physical-activity difficulty to 2050',
-    'Client project for Age Friendly Ireland by Basant Kumar: a prevalence × projection model of the share of Irish households with someone who has difficulty walking, climbing stairs, reaching, lifting or carrying, 2022 to 2050, from CSO Census 2022 and PEC19 projections.',
+    'MSc team client project for Age Friendly Ireland, with Basant Kumar\'s comparative policy evidence: the share of Irish households with someone who has difficulty walking, climbing stairs, reaching, lifting or carrying, 2022 to 2050, from CSO Census 2022 and PEC19 projections.',
     'How many Irish households will include someone with difficulty walking, climbing stairs, reaching, lifting or carrying by 2050, and what should national policy do about it?',
     hero('MSc Business Analytics · Client consultancy · Team of four',
          'Age Friendly <b>Ireland</b>', 'Households and physical-activity difficulty, 2022 – 2050',
-         'Age Friendly Ireland needed a defensible estimate of how many Irish households include someone with difficulty walking, climbing stairs or in other basic physical activities, today and in future decades, to inform housing policy and adaptation planning. I chose the projection method and built the dashboard that presents it.',
+         'Age Friendly Ireland needed a defensible estimate of how many Irish households include someone with difficulty walking, climbing stairs or in other basic physical activities, today and in future decades, to inform housing policy and adaptation planning. My part was the comparative evidence base that set Ireland against other countries like for like.',
          ['CSO Census 2022', 'CSO PEC19 projections', 'Prevalence × projection', 'HTML · SVG dashboard'],
          art('assets/img/age-scene.webp', 790, 373,
              'Concept render of an older couple on a riverside bench in an Irish town at sunset, beside signposts for health services, public transport, accessible cities and community inclusion.',
              'Concept render, not project output.'))
-    + facts([('My role', 'Business Analytics Consultant: method choice, dashboard, individual consulting report'),
+    + facts([('My role', 'Comparative evidence and definitions; individual consulting report; project dashboard'),
               ('Client', 'Age Friendly Ireland'),
               ('Data', 'CSO Census 2022 (F4006) and population projections (PEC19, Method M2)'),
               ('Method', 'Prevalence × projection, converted to household level'),
-              ('Output', '<a class="text-link" href="https://age-friendly-ireland.netlify.app/" target="_blank" rel="noopener">The Rising Step dashboard</a> and five policy recommendations')])
+              ('Output', 'Household projections to 2050, The Rising Step dashboard and five policy recommendations')])
+    + guide([('At a glance', 'pd-title'), ('My contribution', 'h-who-did-what')],
+            [('Method decisions', 'h-method-decisions'), ('Results', 'results'), ('Recommendations', 'h-policy')],
+            [('Quality checks', 'h-quality-checks'), ('Limitations', 'h-limitations'), ('Evidence', 'h-evidence')])
     + section('The problem', 'Homes built around <b>stairs</b>', prose(
         'Homes that depend on stairs get harder to live in as their residents lose mobility. Age Friendly Ireland works with every local authority on housing and universal design, and needed an evidence-based view of the scale of the problem now and as the population ages.',
         'The brief: estimate the share of households with at least one member reporting Census question Q15(c) difficulty (walking, climbing stairs, reaching, lifting or carrying), project it to 2030, 2040 and 2050, and benchmark Ireland\'s housing-adaptation policy internationally.',
         'The client\'s concern was stairs, but the Census has no stairs-only question. Q15(c) is the closest published measure and also covers walking, reaching, lifting and carrying, so every figure here is broader than stairs alone.'))
     + section('Who did what', 'My part and the <b>team\'s</b>', split(
-        ['Chose the projection method: prevalence × projection, rather than time-series forecasting or microsimulation (reasons below).',
-         'Built <a class="text-link" href="https://age-friendly-ireland.netlify.app/" target="_blank" rel="noopener">The Rising Step</a>, the interactive dashboard that presents the projection, its assumptions and its limitations.',
-         'Wrote my individual consulting report for the engagement (module MI6274).'],
-        ['International policy benchmarking: Australia, Sweden and Denmark against Ireland.',
+        ['<b>Comparative evidence base:</b> structured the evidence from global studies, through the EU context (Eurostat and EU policy reports) and three comparator countries, Australia, Sweden and Denmark, to Ireland.',
+         '<b>Definitions:</b> identified where the Census Q15(c) question and Eurostat measures differ, and aligned them so the countries were compared on a consistent basis, presented as scenarios rather than forced exact matches.',
+         '<b>Individual consulting report</b> for the engagement (module MI6274).',
+         '<b>The Rising Step:</b> published the public dashboard of the team\'s results, with method and limitations sections (<a class="text-link" href="https://github.com/basant-kumarr/ireland-stair-accessibility-dashboard" target="_blank" rel="noopener">source</a>).'],
+        ['Problem framing, data preparation and the projection model: Census prevalence applied to CSO projections and converted to households.',
+         'The literature review and a separate Power BI dashboard.',
          'The five recommendations and the executive presentation to the client.',
          'Four-person MSc Business Analytics team at Maynooth University.']))
-    + section('Method decisions', 'Why this method, not <b>the obvious one</b>', decisions([
+    + section('Method decisions', 'Why the team\'s method fits, not <b>the obvious one</b>', decisions([
         ('Why not ARIMA or ETS forecasting?', 'Ireland\'s Q15(c) wording is too recent to give a reliable historical series. A time-series model would be fitting a trend that the data cannot show.'),
         ('Why not dynamic microsimulation?', 'It needs individual-level onset and recovery transitions matched to this Census question. That data does not exist for Ireland yet.'),
         ('Why prevalence × projection?', 'It uses only published CSO data, every number can be checked line by line, and it is the same family of approach used in disability and long-term-care planning across Europe.'),
@@ -263,14 +317,15 @@ AFI = page(
         ('Prevalence', 'Q15(c) rates by sex and age band (0–3, 4–64, 65+) from Census 2022, CSO statistic F4006.'),
         ('Projection', 'The 2022 rates are held fixed and applied to official CSO population projections (PEC19, Method M2) for 2030, 2040 and 2050.'),
         ('Households', 'Person-level prevalence becomes the share of households with at least one affected member, treating each person as equally likely to be affected and using a fixed household-size mix.'),
-        ('Benchmarking', 'Ireland\'s policy is compared with Australia, Sweden and Denmark (team work).'),
+        ('Benchmarking', 'Ireland\'s policy is compared with Australia, Sweden and Denmark on a consistent definition (my part).'),
         ('Recommendations', 'Five proposals delivered to the client in a team presentation.')]))
     + section('Results', 'More than one in five households <b>by 2050</b>',
               '<div class="cs-two">' + afi_projection() + afi_bands() + '</div>', sid='results')
     + section('Quality checks', 'How the numbers were <b>checked</b>', '<div class="panel pd-panel">' + bullets([
         '349,155 is CSO\'s published Census 2022 count of people with difficulty in basic physical activities, and the six age-and-sex counts used here sum to it exactly (151,487 male, 197,668 female).',
-        'The household shares are modelled, not observed: the Census counts people, not households with an affected member. All four published shares follow one formula (the chance that a household contains at least one affected person, weighted by a fixed household-size mix); fitted to 2022 alone, it reproduces 2030, 2040 and 2050 to within 0.01 percentage points.',
-        'That formula assumes every person is equally likely to be affected. In practice older people, who account for most of the difficulty, tend to live in smaller households, so the household figures are scenario estimates rather than precise counts.',
+        'The household shares are modelled, not observed: the Census counts people, not households with an affected member. The team converted person-level prevalence to households using the 2022 household-size distribution; their calculation workbook was not available for this review.',
+        'As an independent check, I reconstructed the conversion: the chance that a household contains at least one affected person, weighted by a household-size mix fitted to the 2022 share alone. It reproduces the published 2030, 2040 and 2050 shares to within 0.01 percentage points. That is consistent with the team\'s method, but it is a reconstruction, not their original calculation.',
+        'This kind of conversion assumes every person is equally likely to be affected. In practice older people, who account for most of the difficulty, tend to live in smaller households, so the household figures are scenario estimates rather than precise counts.',
         'The 2022 rate divides the Census count by 5,183,966, the projection series\' 2022 population, rather than the Census total of 5,149,139. Using the Census total would move the 2022 household share by about 0.1 percentage points.',
         'People affected grow from 349,155 to 579,817, or 66%, while the projected population grows about 22%: the rise comes mainly from ageing.']) + '</div>')
     + section('Policy', 'What the team <b>recommended</b>', '''<div class="cs-two">
@@ -293,9 +348,8 @@ AFI = page(
         'Household composition is fixed at the 2022 distribution.',
         'These are scenario projections, not forecasts of certain outcomes.']) + '</div>')
     + section('Evidence', 'Inspect the <b>work</b>', evidence([
-        ('The Rising Step dashboard', 'https://age-friendly-ireland.netlify.app/', 'The live dashboard I built, with method and limitations sections'),
         ('Project write-up', 'https://github.com/basant-kumarr/housing-accessibility-ireland', 'Client brief, method, benchmarking and recommendations'),
-        ('Dashboard source', 'https://github.com/basant-kumarr/ireland-stair-accessibility-dashboard', 'Single-file HTML, CSS and JavaScript; the data on this page comes from it'),
+        ('The Rising Step dashboard: source', 'https://github.com/basant-kumarr/ireland-stair-accessibility-dashboard', 'Single-file HTML, CSS and JavaScript; the data on this page comes from it. The live dashboard is being updated with the corrections described here'),
         ('CSO Census 2022, type of disability', 'https://www.cso.ie/en/releasesandpublications/ep/p-cpp4/censusofpopulation2022profile4-disabilityhealthandcarers/typeofdisability/', 'Source of the 349,155 count: people with difficulty in basic physical activities'),
         ('CSO Census 2022, population', 'https://www.cso.ie/en/releasesandpublications/ep/p-cpsr/censusofpopulation2022-summaryresults/populationchanges/', 'Census population of 5,149,139')]))
     + end('fraud-detection.html', 'Explainable fraud detection'),
@@ -318,6 +372,9 @@ FRAUD = page(
               ('Data', 'Public synthetic Kaggle card transactions, filtered to UK cities'),
               ('Test set', '166,716 transactions: 644 fraud, 166,072 legitimate'),
               ('Status', 'Academic project; no production deployment')])
+    + guide([('At a glance', 'pd-title'), ('My contribution', 'h-who-did-what')],
+            [('Method decisions', 'h-method-decisions'), ('Results', 'results'), ('The threshold trade-off', 'h-trade-off')],
+            [('Explainability', 'h-explainability'), ('Limitations', 'h-limitations'), ('Evidence', 'h-evidence')])
     + section('Who did what', 'My part and the <b>team\'s</b>', split(
         ['<b>Behavioural features:</b> spend deviation from the cardholder\'s average, distance to merchant, a card-not-present proxy and time-of-day flags.',
          '<b>XGBoost tuning:</b> GridSearchCV over hyperparameters, and a precision-first decision threshold of 0.7.',
@@ -363,6 +420,23 @@ FRAUD = page(
           <p class="pd-note">These are the confusion-matrix counts from the team\'s evaluation, and they are internally consistent: 496 + 148 + 11 + 166,061 = 166,716. The team also reported an AUC-ROC of 0.999. Its precision, recall and F1 tables do not reconcile with these counts, and the original evaluation run has not been recovered, so no percentage metrics are published here.</p>
         </div>
       </div>''', sid='results')
+    + section('Trade-off', 'Where to draw <b>the line</b>', '<div class="cs-two">' + threshold_schematic() + '''
+        <div class="panel pd-panel">
+          <table class="cs-table cs-cm"><caption>At the 0.7 threshold (team evaluation)</caption>
+            <tbody>
+              <tr><th scope="row">Alerts raised</th><td><b>507</b></td></tr>
+              <tr><th scope="row">Alerts that were fraud</th><td>496</td></tr>
+              <tr><th scope="row">Alerts that were legitimate</th><td>11</td></tr>
+              <tr><th scope="row">Frauds not alerted</th><td>148</td></tr>
+            </tbody></table>
+          <ul class="cs-list">
+            <li>Every transaction gets a score. Above the threshold it is sent to an investigator; below it, it passes.</li>
+            <li>Lowering the threshold would catch some of the 148 missed frauds, but send more legitimate customers to review. Raising it does the reverse.</li>
+            <li>A fraud operations team sets the line by weighing two costs: a missed fraud, and an investigator's time plus a blocked genuine customer. At 0.7, 11 of 507 alerts were false.</li>
+          </ul>
+          <p class="pd-note">Only the counts at 0.7 were published, so the size of the trade at other thresholds is not estimated here.</p>
+        </div>
+      </div>''', sid='trade-off')
     + section('Explainability', 'Why a transaction was <b>flagged</b>', '''<div class="panel pd-panel">
         <ol class="cs-rank" aria-label="Most influential features in the team's SHAP analysis">
           <li><b>amt_diff_from_avg</b><span>How far the amount is from this cardholder\'s average spend</span></li>
@@ -377,8 +451,7 @@ FRAUD = page(
         'One static threshold; it does not adapt by merchant category or in real time.',
         'Batch evaluation only, with no streaming or production deployment.']) + '</div>')
     + section('Evidence', 'Inspect the <b>work</b>', evidence([
-        ('Project write-up', 'https://github.com/basant-kumarr/fraud-detections-xgboost', 'Pipeline, results, explainability and limitations'),
-        ('Team dashboard', 'https://fraud-detection-xgboost.netlify.app/', 'Built for the project; its percentage table predates the reconciliation above')],
+        ('Project write-up', 'https://github.com/basant-kumarr/fraud-detections-xgboost', 'Pipeline, results, explainability and limitations')],
         'The training notebook and the Gradio app are not published.'))
     + end('sales-demand-forecasting.html', 'Sales demand forecasting'),
     ['engine.js', 'scenes-projects.js', 'main.js'])
@@ -409,6 +482,9 @@ SALES = page(
               ('Models', 'Auto ARIMA (forecast) and Prophet'),
               ('Validation', 'Rolling-window, scored on RMSE, MAE and MAPE'),
               ('Published', 'Method and qualitative findings; data, code and error tables are not public')])
+    + guide([('At a glance', 'pd-title'), ('Findings', 'h-findings')],
+            [('Method decisions', 'h-method-decisions'), ('How it works', 'h-how-it-works')],
+            [('Validation', 'h-validation'), ('Evidence', 'h-evidence')])
     + section('Method decisions', 'Choices that make the comparison <b>fair</b>', decisions([
         ('Why test for stationarity first?', 'ARIMA assumes a stationary series after differencing. Decomposition, the Augmented Dickey-Fuller test and ACF and PACF plots show what the data needs before any model is fitted.'),
         ('Why two different models?', 'Auto ARIMA searches the AR order, differencing and MA order for trend-driven series. Prophet models several seasonalities and holiday effects, and gives uncertainty intervals that are useful for planning scenarios.'),
@@ -452,6 +528,9 @@ BEB = page(
               ('Status', 'Private build, in development; not released'),
               ('Approach', 'Deterministic engines own the numbers; a language model may only explain'),
               ('Stack', 'React Native, Expo, TypeScript, FastAPI, PostgreSQL, Three.js')])
+    + guide([('At a glance', 'pd-title'), ('Status', 'h-status')],
+            [('Design principle', 'h-design-principle'), ('Why it is here', 'h-why-it-is-here')],
+            [('What is built, and what is not', 'h-status')])
     + section('Design principle', 'Engines own <b>every number</b>', prose(
         'Fitness apps that let a language model generate training loads or calorie targets can produce confident numbers with nothing behind them. BeBeyond separates the two jobs.',
         'Deterministic engines calculate readiness, muscle load and nutrition targets, with confidence tiers where the inputs are thin. An optional language model may explain a recommendation in plain words, but it never sets or changes a figure. When it is switched off, a rule-based coach answers instead.'))
