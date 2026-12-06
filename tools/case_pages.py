@@ -296,7 +296,8 @@ AFI = page(
         ('The Rising Step dashboard', 'https://age-friendly-ireland.netlify.app/', 'The live dashboard I built, with method and limitations sections'),
         ('Project write-up', 'https://github.com/basant-kumarr/housing-accessibility-ireland', 'Client brief, method, benchmarking and recommendations'),
         ('Dashboard source', 'https://github.com/basant-kumarr/ireland-stair-accessibility-dashboard', 'Single-file HTML, CSS and JavaScript; the data on this page comes from it'),
-        ('CSO Census 2022 summary results', 'https://www.cso.ie/en/releasesandpublications/ep/p-cpsr/censusofpopulation2022-summaryresults/healthdisabilitycaringandvolunteering/', 'Health, disability, caring and volunteering')]))
+        ('CSO Census 2022, type of disability', 'https://www.cso.ie/en/releasesandpublications/ep/p-cpp4/censusofpopulation2022profile4-disabilityhealthandcarers/typeofdisability/', 'Source of the 349,155 count: people with difficulty in basic physical activities'),
+        ('CSO Census 2022, population', 'https://www.cso.ie/en/releasesandpublications/ep/p-cpsr/censusofpopulation2022-summaryresults/populationchanges/', 'Census population of 5,149,139')]))
     + end('fraud-detection.html', 'Explainable fraud detection'),
     ['engine.js', 'case.js', 'main.js'])
 
