@@ -186,7 +186,7 @@ def end(next_slug, next_title):
     return f'''
     <section class="sec pd-sec" aria-label="Next steps">
       <div class="panel pd-panel cs-end">
-        <p class="cs-end-lead">Hiring for analytics, BI or applied AI in Ireland? I would be glad to walk through this work.</p>
+        <p class="cs-end-lead">Hiring for engineering, analytics or technology roles in Ireland? I would be glad to walk through this work.</p>
         <div class="actions">
           <a class="btn primary" href="mailto:basantsingh607@gmail.com?subject=Role%20enquiry%20for%20Basant%20Kumar"><svg><use href="#i-mail"/></svg> Email me</a>
           <a class="btn ghost" href="basant-kumar-cv.pdf" download><svg><use href="#i-doc"/></svg> Download CV</a>
@@ -220,58 +220,46 @@ AFI_DATA = {  # dashboard source: ireland-stair-accessibility-dashboard/index.ht
 
 
 def afi_projection():
+    """Household shares only. Projected counts of people are quarantined
+    (master record, 12 Dec 2026) until reconciled with the coursework data."""
     d = AFI_DATA
     rows = []
     for i, y in enumerate(d['years']):
         cls = ' class="obs"' if i == 0 else ''
         kind = '2022, households modelled from the Census count of people' if i == 0 else 'projected'
         rows.append(
-            f'<li{cls} style="--h:{d["households"][i] / 25:.4f};--p:{d["people"][i] / 600000:.4f}">'
+            f'<li{cls} style="--h:{d["households"][i] / 25:.4f}">'
             f'<span class="cs-bar" aria-hidden="true"></span>'
-            f'<b class="v-h">{d["households"][i]:.2f}%</b><b class="v-p">{d["people"][i]:,}</b>'
+            f'<b class="v-h">{d["households"][i]:.2f}%</b>'
             f'<span class="cs-yr">{y}<span class="sr-only">, {kind}</span></span></li>')
     return f'''<div class="panel pd-panel cs-chart" data-metric="h">
         <div class="cs-chart-head">
-          <h3 class="pd-h3" id="afi-proj-h">Projection, 2022 to 2050</h3>
-          <div class="cs-toggle" role="group" aria-label="Measure">
-            <button type="button" data-set="h" aria-pressed="true">Share of households</button>
-            <button type="button" data-set="p" aria-pressed="false">People affected</button>
-          </div>
+          <h3 class="pd-h3" id="afi-proj-h">Share of households, 2022 to 2050</h3>
         </div>
         <ol class="cs-bars" aria-labelledby="afi-proj-h">{"".join(rows)}</ol>
-        <p class="in-note n-h"><i class="sw sw-obs"></i>2022: modelled from Census 2022 counts <i class="sw sw-proj"></i>Projected: 2022 rates applied to CSO PEC19 (Method M2) population projections. Household shares are modelled estimates. Axis starts at zero.</p>
-        <p class="in-note n-p"><i class="sw sw-obs"></i>2022: Census count (observed) <i class="sw sw-proj"></i>Projected: 2022 rates applied to CSO PEC19 (Method M2) population projections. Axis starts at zero.</p>
+        <p class="in-note n-h"><i class="sw sw-obs"></i>2022: modelled from Census 2022 counts <i class="sw sw-proj"></i>Projected: 2022 rates applied to CSO PEC19 (Method M2) population projections. Household shares are the team's modelled estimates. Axis starts at zero.</p>
       </div>'''
 
 
 def afi_bands():
-    d = AFI_DATA
+    """Census 2022 counts only; projected age-band counts are quarantined."""
+    v = AFI_DATA['bands'][2022]
     bands = ['0–3', '4–64', '65+']
-    peak = max(max(v['male'] + v['female']) for v in d['bands'].values())
-    tabs = ''.join(
-        f'<button type="button" data-year="{y}" aria-pressed="{"true" if y == 2022 else "false"}">{y}</button>'
-        for y in d['years'])
-    panels = []
-    for y in d['years']:
-        v = d['bands'][y]
-        trs = ''.join(
-            f'<tr><th scope="row">{b}</th>'
-            f'<td><span class="cs-hbar m" style="--w:{v["male"][i] / peak:.4f}" aria-hidden="true"></span>{v["male"][i]:,}</td>'
-            f'<td><span class="cs-hbar f" style="--w:{v["female"][i] / peak:.4f}" aria-hidden="true"></span>{v["female"][i]:,}</td></tr>'
-            for i, b in enumerate(bands))
-        tot = sum(v['male']) + sum(v['female'])
-        label = 'Census 2022' if y == 2022 else 'projected'
-        panels.append(
-            f'<table class="cs-table" data-year="{y}"><caption>{y} ({label}): {tot:,} people</caption>'
-            f'<thead><tr><th scope="col">Age band</th><th scope="col">Male</th><th scope="col">Female</th></tr></thead>'
-            f'<tbody>{trs}</tbody></table>')
-    return f'''<div class="panel pd-panel cs-chart cs-years">
+    peak = max(v['male'] + v['female'])
+    trs = ''.join(
+        f'<tr><th scope="row">{b}</th>'
+        f'<td><span class="cs-hbar m" style="--w:{v["male"][i] / peak:.4f}" aria-hidden="true"></span>{v["male"][i]:,}</td>'
+        f'<td><span class="cs-hbar f" style="--w:{v["female"][i] / peak:.4f}" aria-hidden="true"></span>{v["female"][i]:,}</td></tr>'
+        for i, b in enumerate(bands))
+    tot = sum(v['male']) + sum(v['female'])
+    return f'''<div class="panel pd-panel cs-chart">
         <div class="cs-chart-head">
-          <h3 class="pd-h3">Who is affected, by age band and sex</h3>
-          <div class="cs-toggle" role="group" aria-label="Year">{tabs}</div>
+          <h3 class="pd-h3">Who reported the difficulty in Census 2022</h3>
         </div>
-        {"".join(panels)}
-        <p class="in-note">People reporting Census question Q15(c) difficulty. 2022 is the Census count; later years hold the 2022 rates fixed. The growth is almost entirely among adults aged 65 and over, and older women report higher prevalence than older men in every year.</p>
+        <table class="cs-table"><caption>Census 2022: {tot:,} people, by age band and sex</caption>
+          <thead><tr><th scope="col">Age band</th><th scope="col">Male</th><th scope="col">Female</th></tr></thead>
+          <tbody>{trs}</tbody></table>
+        <p class="in-note">People reporting Census question Q15(c) difficulty (CSO). Most are adults aged 65 and over, and older women report higher prevalence than older men. Projected counts of people for 2030 to 2050 are held back until they are reconciled with the original coursework data.</p>
       </div>'''
 
 
@@ -327,7 +315,7 @@ AFI = page(
         'As an independent check, I reconstructed the conversion: the chance that a household contains at least one affected person, weighted by a household-size mix fitted to the 2022 share alone. It reproduces the published 2030, 2040 and 2050 shares to within 0.01 percentage points. That is consistent with the team\'s method, but it is a reconstruction, not their original calculation.',
         'This kind of conversion assumes every person is equally likely to be affected. In practice older people, who account for most of the difficulty, tend to live in smaller households, so the household figures are scenario estimates rather than precise counts.',
         'The 2022 rate divides the Census count by 5,183,966, the projection series\' 2022 population, rather than the Census total of 5,149,139. Using the Census total would move the 2022 household share by about 0.1 percentage points.',
-        'People affected grow from 349,155 to 579,817, or 66%, while the projected population grows about 22%: the rise comes mainly from ageing.']) + '</div>')
+        'Projected counts of people (2030 to 2050) are not published here until they are reconciled with the original coursework data; the household shares above are the team\'s published result.']) + '</div>')
     + section('Policy', 'What the team <b>recommended</b>', '''<div class="cs-two">
         <div class="panel pd-panel"><h3 class="pd-h3">Benchmarking</h3><table class="cs-table cs-policy"><thead><tr><th scope="col">Country</th><th scope="col">Model</th><th scope="col">Key feature</th></tr></thead><tbody>
           <tr><th scope="row">Ireland</th><td>Minimum standards</td><td>Part M and Part K building regulations; means-tested adaptation grants</td></tr>
@@ -512,12 +500,12 @@ SALES = SALES.replace('<script src="assets/js/main.js" defer></script>\n<script 
 
 # ============================================================ BEBEYOND
 BEB = page(
-    'bebeyond.html', 'BeBeyond: AI fitness coach (in development)',
-    'BeBeyond, an AI fitness coach Basant Kumar is designing and building: deterministic engines for readiness, muscle load and nutrition, with an optional language model that only explains. Private build, in development.',
-    'Personalised training, nutrition and 3D exercise visualisation, with a coaching layer that explains each recommendation.',
+    'bebeyond.html', 'BeBeyond: fitness and nutrition app (in development)',
+    'BeBeyond, a fitness and nutrition app Basant Kumar is designing and building: rule-based engines for readiness, muscle load and nutrition, with no language model. Private build, in development.',
+    'Personalised training, nutrition and 3D exercise visualisation, with rule-based coaching that explains each recommendation.',
     hero('Independent product · In development',
-         'Be<b>Beyond</b>', 'AI fitness coach',
-         'How does personalised fitness guidance become an intelligent product rather than another workout tracker? BeBeyond is my answer in progress: engines that own every number, and a coaching layer that explains them.',
+         'Be<b>Beyond</b>', 'Fitness and nutrition app',
+         'How does personalised fitness guidance become a useful product rather than another workout tracker? BeBeyond is my answer in progress: rule-based engines that own every number, and a coaching layer that explains them.',
          ['React Native', 'Expo', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Three.js'],
          art('assets/img/bebeyond-app.webp', 1120, 941,
              'Concept render of the BeBeyond app on a phone beside an anatomical muscle model, with panels for AI coaching, workout plans, nutrition, 3D exercise visualisation and muscle load.',
@@ -526,20 +514,19 @@ BEB = page(
              srcset='assets/img/bebeyond-app-700.webp 700w, assets/img/bebeyond-app.webp 1120w'))
     + facts([('My role', 'Designed and built end to end'),
               ('Status', 'Private build, in development; not released'),
-              ('Approach', 'Deterministic engines own the numbers; a language model may only explain'),
+              ('Approach', 'Rule-based engines own every number; no language model'),
               ('Stack', 'React Native, Expo, TypeScript, FastAPI, PostgreSQL, Three.js')])
     + guide([('At a glance', 'pd-title'), ('Status', 'h-status')],
             [('Design principle', 'h-design-principle'), ('Why it is here', 'h-why-it-is-here')],
             [('What is built, and what is not', 'h-status')])
     + section('Design principle', 'Engines own <b>every number</b>', prose(
-        'Fitness apps that let a language model generate training loads or calorie targets can produce confident numbers with nothing behind them. BeBeyond separates the two jobs.',
-        'Deterministic engines calculate readiness, muscle load and nutrition targets, with confidence tiers where the inputs are thin. An optional language model may explain a recommendation in plain words, but it never sets or changes a figure. When it is switched off, a rule-based coach answers instead.'))
+        'Fitness apps that let a language model generate training loads or calorie targets can produce confident numbers with nothing behind them. BeBeyond takes the opposite approach.',
+        'Rule-based engines calculate readiness, muscle load and nutrition targets, with confidence tiers where the inputs are thin, and a rule-based coach explains each recommendation from the same calculated values. No language model is used.'))
     + section('Status', 'What is built, and <b>what is not</b>', '''<div class="panel pd-panel">
         <dl class="cs-status">
           <div class="st-built"><dt>Built and tested</dt><dd>Exercise ontology; readiness and muscle load with confidence tiers; recommendation and nutrition engines; 3D exercise view.</dd></div>
           <div class="st-sim"><dt>Simulated</dt><dd>Camera form analysis runs on a scripted pose source, not live inference.</dd></div>
           <div class="st-scaf"><dt>Scaffolded</dt><dd>Wearable adapters exist; no live data flows yet.</dd></div>
-          <div class="st-off"><dt>Off by default</dt><dd>Language-model explanations are written but switched off; the rule-based coach answers without them.</dd></div>
         </dl>
         <p class="pd-note">The repository is private and the product is unreleased, so this page shows no screenshots, architecture or code. The render above is a concept, not the current app.</p>
       </div>''')
