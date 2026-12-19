@@ -508,7 +508,7 @@ BEB = page(
          'How does personalised fitness guidance become a useful product rather than another workout tracker? BeBeyond is my answer in progress: rule-based engines that own every number, and a coaching layer that explains them.',
          ['React Native', 'Expo', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Three.js'],
          art('assets/img/bebeyond-app.webp', 1120, 941,
-             'Concept render of the BeBeyond app on a phone beside an anatomical muscle model, with panels for AI coaching, workout plans, nutrition, 3D exercise visualisation and muscle load.',
+             'Concept render of the BeBeyond app on a phone beside an anatomical muscle model, with panels for coaching, workout plans, nutrition, 3D exercise visualisation and muscle load.',
              'Concept render. Screen values are illustrative.',
              extra='<canvas class="sparks" data-scene="anatomy" data-dpr="1.5" data-anchor="0.631,0.486,0.1,0.388" data-points="0.631,0.309;0.567,0.279;0.697,0.279;0.631,0.422;0.593,0.603;0.671,0.603" aria-hidden="true"></canvas>\n        ',
              srcset='assets/img/bebeyond-app-700.webp 700w, assets/img/bebeyond-app.webp 1120w'))
