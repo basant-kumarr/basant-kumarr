@@ -18,7 +18,7 @@ I started in electronics R&amp;D, testing and debugging hardware at Bajaj Electr
 </p>
 
 <p align="center">
-  <sub>Celbridge, Co. Kildare, Ireland · open to engineering, analytics and technology roles</sub>
+  <sub>Celbridge, Co. Kildare, Ireland · open to engineering, analytics, business intelligence, technology, research, operations and project coordination roles</sub>
 </p>
 
 ---
@@ -38,18 +38,6 @@ Each project below has a case study written for three readers: a one-minute summ
 
 ## Featured projects
 
-### Sales Demand Forecasting · ARIMA vs Prophet
-
-<a href="https://basant-kumar.netlify.app/sales-demand-forecasting.html"><img src="assets/profile/card-sales.webp" width="100%" alt="Sales Demand Forecasting project card: Auto ARIMA and Prophet compared with rolling-window validation on RMSE, MAE and MAPE, in R. Portfolio artwork of a logistics scene, a concept illustration."></a>
-
-Two time-series models built in R and compared like for like, to show which suits which kind of product demand.
-
-- **Method:** decomposition, ADF and ACF/PACF diagnostics; Auto ARIMA and Prophet; rolling-window validation on RMSE, MAE and MAPE.
-- **Finding:** Prophet did better on strongly seasonal series with holiday effects; ARIMA on stationary, trend-driven series.
-- **Published:** method and findings. The data, code and error tables are not public.
-
-**[Case study →](https://basant-kumar.netlify.app/sales-demand-forecasting.html)** &nbsp;·&nbsp; [Repository](https://github.com/basant-kumarr/sales-demand-forecasting)
-
 ### Housing Accessibility · client project for Age Friendly Ireland
 
 <a href="https://basant-kumar.netlify.app/age-friendly-ireland.html"><img src="assets/profile/card-housing.webp" width="100%" alt="Housing Accessibility project card: share of Irish households with an affected member, 16.94 percent in 2022 (modelled) to 22.35 percent in 2050 (projected); 349,155 people reported the difficulty in Census 2022. Portfolio artwork: an older couple on a bench by a river beside accessibility signposts."></a>
@@ -64,19 +52,19 @@ A four-person MSc consultancy project: how many Irish households include someone
 
 ### Fraud Detection · explainable XGBoost classifier
 
-<a href="https://basant-kumar.netlify.app/fraud-detection.html"><img src="assets/profile/card-fraud.webp" width="100%" alt="Fraud Detection project card: the tuned XGBoost model caught 496 of 644 fraud cases against 59 for the baseline, with 11 false alerts across 166,072 legitimate test transactions. Portfolio artwork, a concept illustration."></a>
+<a href="https://basant-kumar.netlify.app/fraud-detection.html"><img src="assets/profile/card-fraud.webp" width="100%" alt="Fraud Detection project card: the tuned XGBoost model detected 496 of 644 fraud cases against 59 for the baseline, with 11 false positives across 166,072 legitimate test transactions. Portfolio artwork, a concept illustration."></a>
 
 An MSc team project comparing a logistic regression baseline with a tuned XGBoost model on imbalanced synthetic data (0.4% fraud), with SHAP explanations an investigator can read.
 
 - **My contribution:** behavioural features, XGBoost tuning with a precision-first threshold, SHAP analysis and a Gradio demo.
-- **Team evaluation:** on a 166,716-transaction hold-out set, 496 of 644 frauds caught against 59 for the baseline, with 11 false alerts.
+- **Team evaluation:** on a 166,716-transaction hold-out set, 496 of 644 fraud cases detected against 59 for the baseline, with 11 false positives.
 - **Stack:** Python · XGBoost · scikit-learn · SHAP · Gradio
 
 **[Case study →](https://basant-kumar.netlify.app/fraud-detection.html)** &nbsp;·&nbsp; [Project write-up](https://github.com/basant-kumarr/fraud-detections-xgboost)
 
-### BeBeyond · AI fitness and nutrition platform
+### BeBeyond · fitness and nutrition app (in development)
 
-<a href="https://basant-kumar.netlify.app/bebeyond.html"><img src="assets/profile/card-bebeyond.webp" width="100%" alt="BeBeyond project card: AI fitness and nutrition platform in development, with 17 database tables and 35 backend plus 71 mobile test files. Built with React Native, FastAPI, PostgreSQL and Three.js. The image is a concept render with illustrative screen values."></a>
+<a href="https://basant-kumar.netlify.app/bebeyond.html"><img src="assets/profile/card-bebeyond.webp" width="100%" alt="BeBeyond project card: fitness and nutrition app in development, with rule-based engines and no language model, with 17 database tables and 35 backend plus 71 mobile test files. Built with React Native, FastAPI, PostgreSQL and Three.js. The image is a concept render with illustrative screen values."></a>
 
 A personal product in development, in which rule-based engines own every number and explain each recommendation. No language model is used.
 
@@ -95,6 +83,18 @@ A personal product in development, in which rule-based engines own every number 
 
 **[Case study →](https://basant-kumar.netlify.app/swarm-drone-coordination.html)** &nbsp;·&nbsp; [Showcase](projects/swarm-drone-coordination/README.md)
 
+### Sales Demand Forecasting · ARIMA vs Prophet
+
+<a href="https://basant-kumar.netlify.app/sales-demand-forecasting.html"><img src="assets/profile/card-sales.webp" width="100%" alt="Sales Demand Forecasting project card: Auto ARIMA and Prophet compared with rolling-window validation on RMSE, MAE and MAPE, in R. Portfolio artwork of a logistics scene, a concept illustration."></a>
+
+Two time-series models built in R and compared like for like, to show which suits which kind of product demand.
+
+- **Method:** decomposition, ADF and ACF/PACF diagnostics; Auto ARIMA and Prophet; rolling-window validation on RMSE, MAE and MAPE.
+- **Finding:** Prophet did better on strongly seasonal series with holiday effects; ARIMA on stationary, trend-driven series.
+- **Published:** method and findings. The data, code and error tables are not public.
+
+**[Case study →](https://basant-kumar.netlify.app/sales-demand-forecasting.html)** &nbsp;·&nbsp; [Repository](https://github.com/basant-kumarr/sales-demand-forecasting)
+
 ---
 
 ## Skills
@@ -104,7 +104,7 @@ A personal product in development, in which rule-based engines own every number 
 | Skill | Where it was used or learned |
 |---|---|
 | **Hardware testing, validation and fault diagnosis** | Professional: Bajaj Electricals (schematic-led diagnostics, bench instruments, BOM and engineering change control) |
-| **Excel and Power BI** | Professional: structured test logs and defect dashboards at Bajaj |
+| **Excel (including Power Query) and Power BI** | Professional: structured test logs and defect dashboards at Bajaj |
 | **Tableau and Jira** | Professional: research presentation and task coordination at Maynooth |
 | **Python, R and SQL** | MSc projects (fraud detection, sales forecasting); Google Data Analytics certificate |
 | **Machine learning and forecasting** | XGBoost, scikit-learn, SHAP, ARIMA, Prophet (MSc projects) |

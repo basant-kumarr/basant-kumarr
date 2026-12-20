@@ -36,7 +36,7 @@ function docxBlock(x) {
       children: [run(x.text, { size: PT.tagline * 2, color: MUTED })] })];
     case 'contact': return [new Paragraph({ spacing: { after: 60 },
       border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: ACCENT, space: 6 } }, children: runs(x.runs) })];
-    case 'heading': return [new Paragraph({ keepNext: true, spacing: { before: 220, after: 80 },
+    case 'heading': return [new Paragraph({ keepNext: true, pageBreakBefore: !!x.pageBreak, spacing: { before: 220, after: 80 },
       border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'A9B4C6', space: 2 } },
       children: [run(x.text.toUpperCase(), { bold: true, size: PT.heading * 2, color: ACCENT, characterSpacing: 24 })] })];
     case 'entry': {
@@ -56,7 +56,10 @@ function docxBlock(x) {
 }
 
 const doc = new Document({
-  creator: 'Basant Kumar', title: 'Basant Kumar - CV', description: 'Curriculum vitae of Basant Kumar, Business & Data Analytics',
+  creator: 'Basant Kumar', lastModifiedBy: 'Basant Kumar', title: 'Basant Kumar - CV',
+  subject: 'Curriculum vitae: Engineering & Analytics (public portfolio version)',
+  description: 'Curriculum vitae of Basant Kumar: electronics and telecommunication engineer with hardware testing, validation and R&D experience, MSc Business Analytics (Maynooth University).',
+  keywords: 'Basant Kumar; CV; electronics engineering; hardware testing; validation; R&D; business analytics; Excel; Power BI; Ireland',
   styles: { default: { document: { run: { font: WORD_FONT, size: PT.body * 2, color: TEXT } } } },
   numbering: { config: [{ reference: 'bullets', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•',
     alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 340, hanging: 220 } } } }] }] },
@@ -102,7 +105,7 @@ ${(() => {
       case 'name': out += `<p class="name">${esc(x.text)}</p>`; break;
       case 'tagline': out += `<p class="tagline">${esc(x.text)}</p>`; break;
       case 'contact': out += `<p class="contact">${hruns(x.runs)}</p>`; break;
-      case 'heading': out += `<h2>${esc(x.text)}</h2>`; break;
+      case 'heading': out += `<h2${x.pageBreak ? ' style="break-before:page;margin-top:0"' : ''}>${esc(x.text)}</h2>`; break;
       case 'entry': out += `<div class="keep"><p class="entry">${esc(x.title)}${x.right ? `<span>${esc(x.right)}</span>` : ''}</p>${x.sub ? `<p class="sub">${esc(x.sub)}</p>` : ''}`; group = true; break;
       case 'bullet': if (!list) { out += '<ul>'; list = true; } out += `<li>${hruns(x.runs)}</li>`; break;
       case 'para': out += `<p class="para">${hruns(x.runs)}</p>`; break;

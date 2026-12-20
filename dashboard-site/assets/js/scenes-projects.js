@@ -2,7 +2,7 @@
    forecast    Sales: perspective bars, a demand line and a forecast fan.
                The values are decorative, not project results.
    fraudgrid   Fraud: the 644 fraud cases in the hold-out test set, one
-               square each, filled as caught by the baseline (59) or the
+               square each, filled as detected by the baseline (59) or the
                tuned XGBoost model (496). Counts are the published confusion
                matrix; which square is which is illustrative.
    swarm       Swarm drones: a concept loop of centralised coordination
@@ -129,7 +129,7 @@
     };
   };
 
-  /* ---------------- Fraud: 644 cases, caught or missed ---------------- */
+  /* ---------------- Fraud: 644 cases, detected or missed ---------------- */
   BK.scenes.fraudgrid = function (ctx, env, canvas) {
     env.gate = 0.5;
     env.settle = 10;

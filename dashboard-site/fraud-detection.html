@@ -4,21 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Explainable fraud detection with XGBoost | Basant Kumar</title>
-<meta name="description" content="MSc team project by Basant Kumar: an explainable XGBoost classifier that caught 496 of 644 test-set frauds against 59 for a logistic regression baseline, with 11 false alerts across 166,072 legitimate transactions.">
+<meta name="description" content="MSc team project by Basant Kumar: an explainable XGBoost classifier that detected 496 of 644 fraudulent test transactions against 59 for a logistic regression baseline, with 11 false positives across 166,072 legitimate transactions.">
 <link rel="canonical" href="https://basant-kumar.netlify.app/fraud-detection.html">
 <meta name="theme-color" content="#030814">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Basant Kumar">
 <meta property="og:title" content="Explainable fraud detection with XGBoost | Basant Kumar">
-<meta property="og:description" content="Catching the fraud a baseline misses, and showing an analyst why each transaction was flagged.">
+<meta property="og:description" content="Detecting fraud a baseline misses, and explaining to an analyst why each transaction was flagged.">
 <meta property="og:url" content="https://basant-kumar.netlify.app/fraud-detection.html">
 <meta property="og:image" content="https://basant-kumar.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Basant Kumar, Engineering &amp; Analytics: electronics R&amp;D at Bajaj Electricals, MSc Business Analytics from Maynooth University (2:1) and a Bachelor of Engineering in Electronics &amp; Telecommunication.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Explainable fraud detection with XGBoost", "url": "https://basant-kumar.netlify.app/fraud-detection.html", "description": "MSc team project by Basant Kumar: an explainable XGBoost classifier that caught 496 of 644 test-set frauds against 59 for a logistic regression baseline, with 11 false alerts across 166,072 legitimate transactions.", "inLanguage": "en-IE", "author": {"@type": "Person", "name": "Basant Kumar", "url": "https://basant-kumar.netlify.app/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Explainable fraud detection with XGBoost", "url": "https://basant-kumar.netlify.app/fraud-detection.html", "description": "MSc team project by Basant Kumar: an explainable XGBoost classifier that detected 496 of 644 fraudulent test transactions against 59 for a logistic regression baseline, with 11 false positives across 166,072 legitimate transactions.", "inLanguage": "en-IE", "author": {"@type": "Person", "name": "Basant Kumar", "url": "https://basant-kumar.netlify.app/"}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -111,7 +114,7 @@
         <p class="kicker">MSc Business Analytics · Module MI6228 · Team project</p>
         <h1 id="pd-title" class="big-title">Fraud <b>detection</b></h1>
         <p class="pd-sub">Explainable XGBoost on imbalanced data</p>
-        <p class="pd-lede">Fraud is rare, 0.4% of transactions here, so a model can look accurate while missing most of it, or catch more by burying investigators in false alerts. The aim was a model that catches more fraud, keeps alerts precise and can explain each decision.</p>
+        <p class="pd-lede">Fraud is rare, 0.4% of transactions here, so a model can look accurate while missing most of it, or flag more of it at the cost of overwhelming investigators with false positives. The aim was a model that detects more fraud, keeps alerts precise and can explain each decision.</p>
         <ul class="cs-tags" role="list"><li>Python</li><li>XGBoost</li><li>GridSearchCV</li><li>SHAP</li><li>Gradio</li></ul>
       </div>
       <figure class="pd-hero-art">
@@ -130,37 +133,37 @@
     </section>
     <section class="sec pd-sec" aria-labelledby="h-method-decisions">
       <div class="sec-head"><div><p class="kicker">Method decisions</p><h2 id="h-method-decisions" class="pd-h2">Choices that shaped <b>the model</b></h2></div></div>
-      <dl class="panel pd-panel pd-design cs-decisions"><div><dt>Why behavioural features?</dt><dd>Features such as "how far is this from the cardholder's normal spend" describe behaviour an analyst recognises, so the model stays explainable rather than a black box.</dd></div><div><dt>Why a 0.7 threshold?</dt><dd>Every false alert costs an investigator time and can block a genuine customer. A higher threshold trades some recall for precise alerts.</dd></div><div><dt>Why a logistic regression baseline?</dt><dd>It is a standard, interpretable benchmark. XGBoost had to clearly beat it to justify its complexity.</dd></div><div><dt>Why SHAP?</dt><dd>To show which features push a given prediction towards fraud, so a flag can be explained to the person reviewing it.</dd></div></dl>
+      <dl class="panel pd-panel pd-design cs-decisions"><div><dt>Why behavioural features?</dt><dd>Features such as "how far is this from the cardholder's normal spend" describe behaviour an analyst recognises, so the model stays explainable rather than a black box.</dd></div><div><dt>Why a 0.7 threshold?</dt><dd>Every false positive costs an investigator time and can block a genuine customer. A higher threshold trades some recall for precise alerts.</dd></div><div><dt>Why a logistic regression baseline?</dt><dd>It is a standard, interpretable benchmark. XGBoost had to clearly beat it to justify its complexity.</dd></div><div><dt>Why SHAP?</dt><dd>To show which features push a given prediction towards fraud, so a flag can be explained to the person reviewing it.</dd></div></dl>
     </section>
     <section class="sec pd-sec" aria-labelledby="h-how-it-works">
       <div class="sec-head"><div><p class="kicker">How it works</p><h2 id="h-how-it-works" class="pd-h2">From raw transactions to <b>an explained flag</b></h2></div></div>
       <ol class="panel pd-panel pd-flow cs-steps" role="list"><li><span class="pd-step">01</span><h3>Prepare</h3><p>Clean raw fields and impute missing values.</p></li><li><span class="pd-step">02</span><h3>Engineer</h3><p>Build the behavioural features above.</p></li><li><span class="pd-step">03</span><h3>Model</h3><p>Logistic regression baseline, then XGBoost tuned with GridSearchCV.</p></li><li><span class="pd-step">04</span><h3>Evaluate</h3><p>Hold-out test set of 166,716 transactions, 644 of them fraud.</p></li><li><span class="pd-step">05</span><h3>Explain</h3><p>SHAP ranks the features behind each prediction; Gradio serves a demo.</p></li></ol>
     </section>
     <section class="sec pd-sec" id="results" aria-labelledby="h-results">
-      <div class="sec-head"><div><p class="kicker">Results</p><h2 id="h-results" class="pd-h2">Eight times as many frauds <b>caught</b></h2></div></div>
+      <div class="sec-head"><div><p class="kicker">Results</p><h2 id="h-results" class="pd-h2">Eight times as many fraud cases <b>detected</b></h2></div></div>
       <div class="cs-two">
         <div class="panel pd-panel cs-grid-wrap">
           <div class="f-inset fg cs-inline" data-scene-host data-mode="base">
             <div class="in-head">
               <p class="in-title">644 fraud cases in the test set</p>
-              <div class="fg-toggle" role="group" aria-label="Show cases caught by">
+              <div class="fg-toggle" role="group" aria-label="Show cases detected by">
                 <button type="button" data-mode="base" aria-pressed="true">Baseline</button>
                 <button type="button" data-mode="xgb" aria-pressed="false">Tuned XGBoost</button>
               </div>
             </div>
             <canvas data-scene="fraudgrid" data-dpr="2" aria-hidden="true"></canvas>
-            <p class="fg-read" aria-hidden="true"><span><i class="sw sw-hit"></i><b data-fg-count>0</b> caught</span><span><i class="sw sw-miss"></i><b data-fg-missed>644</b> missed</span></p>
+            <p class="fg-read" aria-hidden="true"><span><i class="sw sw-hit"></i><b data-fg-count>0</b> detected</span><span><i class="sw sw-miss"></i><b data-fg-missed>644</b> missed</span></p>
             <p class="in-note">One square per case; the order of squares is illustrative.</p>
           </div>
-          <p class="cs-nojs">Of the 644 fraud cases in the test set, the tuned XGBoost model caught 496 and the logistic regression baseline caught 59.</p>
+          <p class="cs-nojs">Of the 644 fraud cases in the test set, the tuned XGBoost model detected 496 and the logistic regression baseline detected 59.</p>
         </div>
         <div class="panel pd-panel">
           <table class="cs-table cs-cm"><caption>Hold-out results (n = 166,716)</caption>
             <thead><tr><th scope="col"></th><th scope="col">Baseline</th><th scope="col">Tuned XGBoost</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Frauds caught (of 644)</th><td>59</td><td><b>496</b></td></tr>
-              <tr><th scope="row">Frauds missed</th><td>585</td><td>148</td></tr>
-              <tr><th scope="row">False alerts (of 166,072 legitimate)</th><td>not published</td><td><b>11</b></td></tr>
+              <tr><th scope="row">Fraud detected (true positives, of 644)</th><td>59</td><td><b>496</b></td></tr>
+              <tr><th scope="row">Fraud missed (false negatives)</th><td>585</td><td>148</td></tr>
+              <tr><th scope="row">False positives (of 166,072 legitimate)</th><td>not published</td><td><b>11</b></td></tr>
               <tr><th scope="row">Legitimate correctly passed</th><td>not published</td><td>166,061</td></tr>
             </tbody></table>
           <p class="pd-note">These are the confusion-matrix counts from the team's evaluation, and they are internally consistent: 496 + 148 + 11 + 166,061 = 166,716. The team also reported an AUC-ROC of 0.999. Its precision, recall and F1 tables do not reconcile with these counts, and the original evaluation run has not been recovered, so no percentage metrics are published here.</p>
@@ -172,7 +175,7 @@
       <div class="cs-two"><figure class="panel pd-panel cs-thr">
           <svg viewBox="0 0 620 230" role="img" aria-labelledby="thr-t thr-d">
             <title id="thr-t">Schematic of a decision threshold</title>
-            <desc id="thr-d">Two illustrative score curves: legitimate transactions cluster at low scores, frauds at high scores. Transactions scoring above the threshold line are alerted. Frauds below it are missed; legitimate transactions above it are false alerts.</desc>
+            <desc id="thr-d">Two illustrative score curves: legitimate transactions cluster at low scores, frauds at high scores. Transactions scoring above the threshold line are alerted. Frauds below it are missed (false negatives); legitimate transactions above it are false positives.</desc>
             <path class="thr-legit" d="M40.0,176 L40.0,141.0 L43.4,138.1 L46.8,134.9 L50.1,131.4 L53.5,127.4 L56.9,123.1 L60.2,118.2 L63.6,112.9 L67.0,107.0 L70.4,100.6 L73.8,93.6 L77.1,86.2 L80.5,78.4 L83.9,70.4 L87.2,62.5 L90.6,55.0 L94.0,48.4 L97.4,43.1 L100.8,39.6 L104.1,38.0 L107.5,38.7 L110.9,41.5 L114.2,46.1 L117.6,52.2 L121.0,59.4 L124.4,67.2 L127.8,75.2 L131.1,83.1 L134.5,90.7 L137.9,97.8 L141.2,104.5 L144.6,110.6 L148.0,116.2 L151.4,121.2 L154.8,125.7 L158.1,129.8 L161.5,133.5 L164.9,136.9 L168.2,139.9 L171.6,142.5 L175.0,145.0 L178.4,147.2 L181.8,149.2 L185.1,151.0 L188.5,152.6 L191.9,154.1 L195.2,155.5 L198.6,156.7 L202.0,157.9 L205.4,158.9 L208.8,159.9 L212.1,160.8 L215.5,161.6 L218.9,162.3 L222.2,163.0 L225.6,163.7 L229.0,164.3 L232.4,164.9 L235.8,165.4 L239.1,165.9 L242.5,166.3 L245.9,166.8 L249.2,167.2 L252.6,167.5 L256.0,167.9 L259.4,168.2 L262.8,168.5 L266.1,168.8 L269.5,169.1 L272.9,169.4 L276.2,169.6 L279.6,169.8 L283.0,170.1 L286.4,170.3 L289.8,170.5 L293.1,170.7 L296.5,170.8 L299.9,171.0 L303.2,171.2 L306.6,171.3 L310.0,171.5 L313.4,171.6 L316.8,171.7 L320.1,171.9 L323.5,172.0 L326.9,172.1 L330.2,172.2 L333.6,172.3 L337.0,172.4 L340.4,172.5 L343.8,172.6 L347.1,172.7 L350.5,172.8 L353.9,172.9 L357.2,173.0 L360.6,173.1 L364.0,173.1 L367.4,173.2 L370.8,173.3 L374.1,173.3 L377.5,173.4 L380.9,173.5 L384.2,173.5 L387.6,173.6 L391.0,173.6 L394.4,173.7 L397.8,173.7 L401.1,173.8 L404.5,173.8 L407.9,173.9 L411.2,173.9 L414.6,174.0 L418.0,174.0 L421.4,174.1 L424.8,174.1 L428.1,174.1 L431.5,174.2 L434.9,174.2 L438.2,174.2 L441.6,174.3 L445.0,174.3 L448.4,174.3 L451.8,174.4 L455.1,174.4 L458.5,174.4 L461.9,174.5 L465.2,174.5 L468.6,174.5 L472.0,174.6 L475.4,174.6 L478.8,174.6 L482.1,174.6 L485.5,174.7 L488.9,174.7 L492.2,174.7 L495.6,174.7 L499.0,174.7 L502.4,174.8 L505.8,174.8 L509.1,174.8 L512.5,174.8 L515.9,174.8 L519.2,174.9 L522.6,174.9 L526.0,174.9 L529.4,174.9 L532.8,174.9 L536.1,174.9 L539.5,175.0 L542.9,175.0 L546.2,175.0 L549.6,175.0 L553.0,175.0 L556.4,175.0 L559.8,175.1 L563.1,175.1 L566.5,175.1 L569.9,175.1 L573.2,175.1 L576.6,175.1 L580.0,175.1 L580.0,176 Z"/>
             <path class="thr-fa" d="M418.0,176 L418.0,174.0 L421.4,174.1 L424.8,174.1 L428.1,174.1 L431.5,174.2 L434.9,174.2 L438.2,174.2 L441.6,174.3 L445.0,174.3 L448.4,174.3 L451.8,174.4 L455.1,174.4 L458.5,174.4 L461.9,174.5 L465.2,174.5 L468.6,174.5 L472.0,174.6 L475.4,174.6 L478.8,174.6 L482.1,174.6 L485.5,174.7 L488.9,174.7 L492.2,174.7 L495.6,174.7 L499.0,174.7 L502.4,174.8 L505.8,174.8 L509.1,174.8 L512.5,174.8 L515.9,174.8 L519.2,174.9 L522.6,174.9 L526.0,174.9 L529.4,174.9 L532.8,174.9 L536.1,174.9 L539.5,175.0 L542.9,175.0 L546.2,175.0 L549.6,175.0 L553.0,175.0 L556.4,175.0 L559.8,175.1 L563.1,175.1 L566.5,175.1 L569.9,175.1 L573.2,175.1 L576.6,175.1 L580.0,175.1 L580.0,176 Z"/>
             <path class="thr-miss" d="M40.0,176 L40.0,176.0 L43.4,176.0 L46.8,176.0 L50.1,176.0 L53.5,176.0 L56.9,176.0 L60.2,176.0 L63.6,176.0 L67.0,176.0 L70.4,176.0 L73.8,176.0 L77.1,176.0 L80.5,176.0 L83.9,176.0 L87.2,176.0 L90.6,176.0 L94.0,176.0 L97.4,176.0 L100.8,176.0 L104.1,176.0 L107.5,176.0 L110.9,176.0 L114.2,176.0 L117.6,176.0 L121.0,176.0 L124.4,176.0 L127.8,176.0 L131.1,176.0 L134.5,176.0 L137.9,176.0 L141.2,176.0 L144.6,176.0 L148.0,176.0 L151.4,176.0 L154.8,176.0 L158.1,176.0 L161.5,176.0 L164.9,176.0 L168.2,176.0 L171.6,176.0 L175.0,176.0 L178.4,176.0 L181.8,176.0 L185.1,176.0 L188.5,176.0 L191.9,176.0 L195.2,176.0 L198.6,176.0 L202.0,176.0 L205.4,176.0 L208.8,176.0 L212.1,176.0 L215.5,176.0 L218.9,176.0 L222.2,176.0 L225.6,176.0 L229.0,176.0 L232.4,176.0 L235.8,176.0 L239.1,176.0 L242.5,176.0 L245.9,176.0 L249.2,176.0 L252.6,176.0 L256.0,176.0 L259.4,176.0 L262.8,176.0 L266.1,176.0 L269.5,176.0 L272.9,176.0 L276.2,176.0 L279.6,175.9 L283.0,175.9 L286.4,175.9 L289.8,175.9 L293.1,175.9 L296.5,175.8 L299.9,175.8 L303.2,175.7 L306.6,175.7 L310.0,175.6 L313.4,175.5 L316.8,175.4 L320.1,175.3 L323.5,175.1 L326.9,174.9 L330.2,174.7 L333.6,174.5 L337.0,174.2 L340.4,173.8 L343.8,173.4 L347.1,173.0 L350.5,172.4 L353.9,171.8 L357.2,171.1 L360.6,170.4 L364.0,169.5 L367.4,168.5 L370.8,167.4 L374.1,166.1 L377.5,164.7 L380.9,163.2 L384.2,161.6 L387.6,159.8 L391.0,157.8 L394.4,155.7 L397.8,153.4 L401.1,150.9 L404.5,148.3 L407.9,145.6 L411.2,142.7 L414.6,139.6 L418.0,136.5 L418.0,176 Z"/>
@@ -185,7 +188,7 @@
             <text class="thr-k" x="150.8" y="70">Legitimate</text>
             <text class="thr-k" x="464.2" y="66">Fraud</text>
             <text class="thr-s thr-s-miss" x="293.8" y="166">missed</text>
-            <text class="thr-s thr-s-hit" x="494.4" y="140">caught</text>
+            <text class="thr-s thr-s-hit" x="494.4" y="140">detected</text>
             <text class="thr-ax" x="40" y="198">score 0</text><text class="thr-ax" x="584" y="198" text-anchor="end">score 1</text>
             <text class="thr-ax" x="312" y="220" text-anchor="middle">Model score: how likely the model thinks a transaction is fraud</text>
           </svg>
@@ -197,12 +200,12 @@
               <tr><th scope="row">Alerts raised</th><td><b>507</b></td></tr>
               <tr><th scope="row">Alerts that were fraud</th><td>496</td></tr>
               <tr><th scope="row">Alerts that were legitimate</th><td>11</td></tr>
-              <tr><th scope="row">Frauds not alerted</th><td>148</td></tr>
+              <tr><th scope="row">Fraud not alerted (false negatives)</th><td>148</td></tr>
             </tbody></table>
           <ul class="cs-list">
             <li>Every transaction gets a score. Above the threshold it is sent to an investigator; below it, it passes.</li>
-            <li>Lowering the threshold would catch some of the 148 missed frauds, but send more legitimate customers to review. Raising it does the reverse.</li>
-            <li>A fraud operations team sets the line by weighing two costs: a missed fraud, and an investigator's time plus a blocked genuine customer. At 0.7, 11 of 507 alerts were false.</li>
+            <li>Lowering the threshold would detect some of the 148 missed fraud cases, but send more legitimate customers to review. Raising it does the reverse.</li>
+            <li>A fraud operations team sets the line by weighing two costs: a missed fraud, and an investigator's time plus a blocked genuine customer. At 0.7, 11 of 507 alerts were false positives.</li>
           </ul>
           <p class="pd-note">Only the counts at 0.7 were published, so the size of the trade at other thresholds is not estimated here.</p>
         </div>
@@ -233,14 +236,14 @@
         <div class="actions">
           <a class="btn primary" href="mailto:basantsingh607@gmail.com?subject=Role%20enquiry%20for%20Basant%20Kumar"><svg><use href="#i-mail"/></svg> Email me</a>
           <a class="btn ghost" href="basant-kumar-cv.pdf" download><svg><use href="#i-doc"/></svg> Download CV</a>
-          <a class="btn ghost" href="sales-demand-forecasting.html">Next: Sales demand forecasting <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn ghost" href="bebeyond.html">Next: BeBeyond <svg><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
   </div>
 </main>
 
-<footer class="wrap foot"><span>© 2026 Basant Kumar · Ireland</span><a href="index.html">Back to portfolio ↑</a></footer>
+<footer class="wrap foot"><span>© 2026 Basant Kumar · Open to engineering, analytics, business intelligence, technology, research, operations and project coordination roles across Ireland</span><a href="index.html">Back to portfolio ↑</a></footer>
 
 <script src="assets/js/engine.js" defer></script>
 <script src="assets/js/scenes-projects.js" defer></script>

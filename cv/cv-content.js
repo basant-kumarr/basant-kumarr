@@ -14,7 +14,7 @@ module.exports = [
     L('Portfolio', 'https://basant-kumar.netlify.app/'), '  ·  ', L('LinkedIn', 'https://www.linkedin.com/in/basantsingh-/'), '  ·  ', L('GitHub', 'https://github.com/basant-kumarr')] },
 
   { type: 'heading', text: 'Profile' },
-  { type: 'para', runs: ['Electronics and telecommunication engineer with two and a half years of hardware testing and R&D at Bajaj Electricals, an MSc in Business Analytics from Maynooth University and part-time research experience. I bring an engineer\u2019s habit of testing before trusting to analytics and software: I check the source data, keep measured and modelled results apart, and explain findings plainly to the people who act on them.'] }, // ID-POSITIONING
+  { type: 'para', runs: ['Electronics and telecommunication engineer with 2.5 years of experience in hardware testing, validation and R&D at Bajaj Electricals, complemented by an MSc in Business Analytics from Maynooth University and part-time academic research experience. Skilled in technical problem-solving, failure analysis, data validation, Excel, Power BI and analytical modelling, with hands-on software product development experience. Brings a structured, evidence-led approach to engineering, analytics and technology-driven business challenges.'] }, // ID-PROFILE (exact text, owner acceptance brief 20 Dec 2026)
 
   { type: 'heading', text: 'Professional Experience' },
   { type: 'entry', title: 'Deli Assistant & Retail Operations Support, Nally\u2019s SuperValu', right: 'Sep 2025 – Present', sub: 'Co. Kildare, Ireland' }, // EXP-RETAIL
@@ -35,22 +35,22 @@ module.exports = [
   { type: 'entry', title: 'Bachelor of Engineering, Electronics & Telecommunication Engineering', right: '2016 – 2020', sub: 'Savitribai Phule Pune University, India' }, // EDU-BENG
   { type: 'bullet', runs: ['Final-year team project: Swarm Drone Coordination (see Projects). Head of the Electronics Engineering Association in the third year.'] }, // LEAD-EEA
 
-  { type: 'heading', text: 'Selected Projects' },
-  { type: 'entry', title: 'Sales Demand Forecasting: ARIMA vs Prophet', right: '', sub: 'Individual MSc project  ·  R, forecast, prophet, dplyr, ggplot2' }, // PRJ-SALES
-  { type: 'bullet', runs: ['Compared Auto ARIMA and Prophet with stationarity testing and rolling-window validation on RMSE, MAE and MAPE. Qualitative finding: Prophet suited strongly seasonal series with holiday effects, ARIMA stationary trend-driven series; no accuracy figures are claimed, as the error tables are not published.'] },
+  { type: 'heading', text: 'Selected Projects', pageBreak: true }, // keeps all projects together on page 2
   { type: 'entry', title: 'Housing Accessibility: client project for Age Friendly Ireland', right: '', sub: 'MSc team of four  ·  CSO Census 2022, CSO PEC19 projections, Eurostat' }, // PRJ-AFI
   { type: 'bullet', runs: [B('My contribution: '), 'the comparative evidence base (global and EU evidence, Australia, Sweden and Denmark, Ireland) and alignment of the Census Q15(c) definition with Eurostat measures; my individual consulting report (MI6274); publishing the project dashboard.'] }, // AFI-CONTRIB-COMP
   { type: 'bullet', runs: ['Team result: households with a member reporting difficulty in basic physical activities, modelled at 16.94% in 2022 and projected at 22.35% by 2050; five recommendations to the client.'] }, // AFI-SHARES
   { type: 'entry', title: 'Fraud Detection: explainable XGBoost model', right: '', sub: 'MSc team coursework (MI6228), public synthetic data  ·  Python, XGBoost, SHAP, scikit-learn, Gradio' }, // PRJ-FRAUD
-  { type: 'bullet', runs: [B('My contribution: '), 'behavioural features, XGBoost tuning with a precision-first threshold, SHAP analysis and a Gradio demo. Team evaluation on a 166,716-transaction hold-out set: 496 of 644 frauds caught, against 59 for the baseline, with 11 false alerts.'] }, // FR-CONTRIB, FR-COUNTS
-  { type: 'entry', title: 'BeBeyond: fitness and nutrition app', right: '', sub: 'Personal product, in development, not released  ·  React Native, TypeScript, FastAPI, PostgreSQL, Three.js' }, // PRJ-BEB
-  { type: 'bullet', runs: ['Designing and building a mobile app and API in which rule-based engines calculate every training and nutrition target and explain each recommendation; no language model is used.'] },
+  { type: 'bullet', runs: [B('My contribution: '), 'behavioural features, XGBoost tuning with a precision-first threshold, SHAP analysis and a Gradio demo. Team evaluation on a 166,716-transaction hold-out set: the tuned model detected 496 of 644 fraudulent transactions (baseline: 59), with 11 false positives.'] }, // FR-CONTRIB, FR-COUNTS
+  { type: 'entry', title: 'BeBeyond: fitness and nutrition app', right: '', sub: 'Personal product, in development  ·  React Native, TypeScript, FastAPI, PostgreSQL, Three.js' }, // PRJ-BEB
+  { type: 'bullet', runs: ['Designing and building a mobile app and API in which rule-based engines calculate every training and nutrition target and explain each recommendation.'] },
   { type: 'entry', title: 'Swarm Drone Coordination System', right: '2018 – 2020', sub: 'BEng final-year team project  ·  Arduino, GPS, gyroscope, RF modules' }, // PRJ-SWARM
   { type: 'bullet', runs: ['Two-drone disaster-response prototype; my part was the lightweight wooden frame and contributions to the remote-controller design. The concept qualified in the DST & Texas Instruments India Innovation Challenge Design Contest 2018.'] },
+  { type: 'entry', title: 'Sales Demand Forecasting: ARIMA vs Prophet', right: '', sub: 'Individual MSc project  ·  R, forecast, prophet, dplyr, ggplot2' }, // PRJ-SALES
+  { type: 'bullet', runs: ['Compared Auto ARIMA and Prophet with stationarity testing and rolling-window validation on RMSE, MAE and MAPE. Prophet performed better on strongly seasonal series with holiday effects; ARIMA on stationary, trend-driven series.'] },
 
   { type: 'heading', text: 'Skills' },
   { type: 'labelled', label: 'Engineering (professional)', text: 'hardware testing and validation, schematic-led diagnostics, board-level fault investigation, component reliability, BOM and engineering change control, bench instruments, technical documentation' },
-  { type: 'labelled', label: 'Analytics and reporting (professional)', text: 'Excel (PivotTables, XLOOKUP, SUMIFS, Power Query, dashboards), Power BI (modelling, dashboards, KPI cards), defect and KPI reporting, data quality' },
+  { type: 'labelled', label: 'Analytics and reporting (professional)', text: 'Excel (PivotTables, XLOOKUP, SUMIFS, Power Query, dashboards), Power BI (defect dashboards, KPI cards), defect and KPI reporting, data quality' }, // SK-POWERBI, SK-POWERQUERY
   { type: 'labelled', label: 'Data and modelling (projects)', text: 'Python, R, SQL, Tableau, time-series forecasting (ARIMA, Prophet), machine learning (XGBoost, SHAP)' },
   { type: 'labelled', label: 'Software and coordination', text: 'React Native, TypeScript, FastAPI, PostgreSQL, Git; Jira, workflow tracking, design reviews, project management' },
 

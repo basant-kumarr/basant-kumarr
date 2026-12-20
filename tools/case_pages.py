@@ -19,7 +19,7 @@ TEMPLATE = (ROOT / 'swarm-drone-coordination.html').read_text()
 
 # shell: sprite, sky, skip link and header, taken from the Swarm page
 SHELL = TEMPLATE[TEMPLATE.index('<svg width="0"'):TEMPLATE.index('</header>') + len('</header>')]
-FOOT = ('<footer class="wrap foot"><span>© 2026 Basant Kumar · Ireland</span>'
+FOOT = ('<footer class="wrap foot"><span>© 2026 Basant Kumar · Open to engineering, analytics, business intelligence, technology, research, operations and project coordination roles across Ireland</span>'
         '<a href="index.html">Back to portfolio ↑</a></footer>')
 
 ARROW = '<svg><use href="#i-arrow"/></svg>'
@@ -48,6 +48,9 @@ def head(slug, title, desc, og_desc):
 <meta property="og:description" content="{og_desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Basant Kumar, Engineering &amp; Analytics: electronics R&amp;D at Bajaj Electricals, MSc Business Analytics from Maynooth University (2:1) and a Bachelor of Engineering in Electronics &amp; Telecommunication.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -138,7 +141,7 @@ def threshold_schematic():
     return f'''<figure class="panel pd-panel cs-thr">
           <svg viewBox="0 0 620 230" role="img" aria-labelledby="thr-t thr-d">
             <title id="thr-t">Schematic of a decision threshold</title>
-            <desc id="thr-d">Two illustrative score curves: legitimate transactions cluster at low scores, frauds at high scores. Transactions scoring above the threshold line are alerted. Frauds below it are missed; legitimate transactions above it are false alerts.</desc>
+            <desc id="thr-d">Two illustrative score curves: legitimate transactions cluster at low scores, frauds at high scores. Transactions scoring above the threshold line are alerted. Frauds below it are missed (false negatives); legitimate transactions above it are false positives.</desc>
             <path class="thr-legit" d="{area(legit, 0, 1)}"/>
             <path class="thr-fa" d="{area(legit, 0.7, 1)}"/>
             <path class="thr-miss" d="{area(fraud, 0, 0.7)}"/>
@@ -151,7 +154,7 @@ def threshold_schematic():
             <text class="thr-k" x="{X(0.12) + 46:.1f}" y="70">Legitimate</text>
             <text class="thr-k" x="{X(0.83) - 24:.1f}" y="66">Fraud</text>
             <text class="thr-s thr-s-miss" x="{X(0.47):.1f}" y="166">missed</text>
-            <text class="thr-s thr-s-hit" x="{X(0.86) - 10:.1f}" y="140">caught</text>
+            <text class="thr-s thr-s-hit" x="{X(0.86) - 10:.1f}" y="140">detected</text>
             <text class="thr-ax" x="40" y="198">score 0</text><text class="thr-ax" x="584" y="198" text-anchor="end">score 1</text>
             <text class="thr-ax" x="312" y="220" text-anchor="middle">Model score: how likely the model thinks a transaction is fraud</text>
           </svg>
@@ -312,7 +315,7 @@ AFI = page(
     + section('Quality checks', 'How the numbers were <b>checked</b>', '<div class="panel pd-panel">' + bullets([
         '349,155 is CSO\'s published Census 2022 count of people with difficulty in basic physical activities, and the six age-and-sex counts used here sum to it exactly (151,487 male, 197,668 female).',
         'The household shares are modelled, not observed: the Census counts people, not households with an affected member. The team converted person-level prevalence to households using the 2022 household-size distribution; their calculation workbook was not available for this review.',
-        'As an independent check, I reconstructed the conversion: the chance that a household contains at least one affected person, weighted by a household-size mix fitted to the 2022 share alone. It reproduces the published 2030, 2040 and 2050 shares to within 0.01 percentage points. That is consistent with the team\'s method, but it is a reconstruction, not their original calculation.',
+        'For this portfolio, the conversion was re-derived in a retrospective, AI-assisted review: the chance that a household contains at least one affected person, weighted by a household-size mix fitted to the 2022 share alone. It reproduces the published 2030, 2040 and 2050 shares to within 0.01 percentage points. That supports the team\'s published method, but it is a later check, not the team\'s original calculation and not part of my submitted coursework.',
         'This kind of conversion assumes every person is equally likely to be affected. In practice older people, who account for most of the difficulty, tend to live in smaller households, so the household figures are scenario estimates rather than precise counts.',
         'The 2022 rate divides the Census count by 5,183,966, the projection series\' 2022 population, rather than the Census total of 5,149,139. Using the Census total would move the 2022 household share by about 0.1 percentage points.',
         'Projected counts of people (2030 to 2050) are not published here until they are reconciled with the original coursework data; the household shares above are the team\'s published result.']) + '</div>')
@@ -346,11 +349,11 @@ AFI = page(
 # ============================================================ FRAUD
 FRAUD = page(
     'fraud-detection.html', 'Explainable fraud detection with XGBoost',
-    'MSc team project by Basant Kumar: an explainable XGBoost classifier that caught 496 of 644 test-set frauds against 59 for a logistic regression baseline, with 11 false alerts across 166,072 legitimate transactions.',
-    'Catching the fraud a baseline misses, and showing an analyst why each transaction was flagged.',
+    'MSc team project by Basant Kumar: an explainable XGBoost classifier that detected 496 of 644 fraudulent test transactions against 59 for a logistic regression baseline, with 11 false positives across 166,072 legitimate transactions.',
+    'Detecting fraud a baseline misses, and explaining to an analyst why each transaction was flagged.',
     hero('MSc Business Analytics · Module MI6228 · Team project',
          'Fraud <b>detection</b>', 'Explainable XGBoost on imbalanced data',
-         'Fraud is rare, 0.4% of transactions here, so a model can look accurate while missing most of it, or catch more by burying investigators in false alerts. The aim was a model that catches more fraud, keeps alerts precise and can explain each decision.',
+         'Fraud is rare, 0.4% of transactions here, so a model can look accurate while missing most of it, or flag more of it at the cost of overwhelming investigators with false positives. The aim was a model that detects more fraud, keeps alerts precise and can explain each decision.',
          ['Python', 'XGBoost', 'GridSearchCV', 'SHAP', 'Gradio'],
          art('assets/img/fraud-core.webp', 818, 472,
              'Concept render of an XGBoost model above a payment card, sorting transactions into legitimate and fraudulent streams.',
@@ -371,7 +374,7 @@ FRAUD = page(
         ['Data cleaning and imputation.', 'The logistic regression baseline.', 'Evaluation and the submitted report.']))
     + section('Method decisions', 'Choices that shaped <b>the model</b>', decisions([
         ('Why behavioural features?', 'Features such as "how far is this from the cardholder\'s normal spend" describe behaviour an analyst recognises, so the model stays explainable rather than a black box.'),
-        ('Why a 0.7 threshold?', 'Every false alert costs an investigator time and can block a genuine customer. A higher threshold trades some recall for precise alerts.'),
+        ('Why a 0.7 threshold?', 'Every false positive costs an investigator time and can block a genuine customer. A higher threshold trades some recall for precise alerts.'),
         ('Why a logistic regression baseline?', 'It is a standard, interpretable benchmark. XGBoost had to clearly beat it to justify its complexity.'),
         ('Why SHAP?', 'To show which features push a given prediction towards fraud, so a flag can be explained to the person reviewing it.')]))
     + section('How it works', 'From raw transactions to <b>an explained flag</b>', steps([
@@ -380,29 +383,29 @@ FRAUD = page(
         ('Model', 'Logistic regression baseline, then XGBoost tuned with GridSearchCV.'),
         ('Evaluate', 'Hold-out test set of 166,716 transactions, 644 of them fraud.'),
         ('Explain', 'SHAP ranks the features behind each prediction; Gradio serves a demo.')]))
-    + section('Results', 'Eight times as many frauds <b>caught</b>', '''<div class="cs-two">
+    + section('Results', 'Eight times as many fraud cases <b>detected</b>', '''<div class="cs-two">
         <div class="panel pd-panel cs-grid-wrap">
           <div class="f-inset fg cs-inline" data-scene-host data-mode="base">
             <div class="in-head">
               <p class="in-title">644 fraud cases in the test set</p>
-              <div class="fg-toggle" role="group" aria-label="Show cases caught by">
+              <div class="fg-toggle" role="group" aria-label="Show cases detected by">
                 <button type="button" data-mode="base" aria-pressed="true">Baseline</button>
                 <button type="button" data-mode="xgb" aria-pressed="false">Tuned XGBoost</button>
               </div>
             </div>
             <canvas data-scene="fraudgrid" data-dpr="2" aria-hidden="true"></canvas>
-            <p class="fg-read" aria-hidden="true"><span><i class="sw sw-hit"></i><b data-fg-count>0</b> caught</span><span><i class="sw sw-miss"></i><b data-fg-missed>644</b> missed</span></p>
+            <p class="fg-read" aria-hidden="true"><span><i class="sw sw-hit"></i><b data-fg-count>0</b> detected</span><span><i class="sw sw-miss"></i><b data-fg-missed>644</b> missed</span></p>
             <p class="in-note">One square per case; the order of squares is illustrative.</p>
           </div>
-          <p class="cs-nojs">Of the 644 fraud cases in the test set, the tuned XGBoost model caught 496 and the logistic regression baseline caught 59.</p>
+          <p class="cs-nojs">Of the 644 fraud cases in the test set, the tuned XGBoost model detected 496 and the logistic regression baseline detected 59.</p>
         </div>
         <div class="panel pd-panel">
           <table class="cs-table cs-cm"><caption>Hold-out results (n = 166,716)</caption>
             <thead><tr><th scope="col"></th><th scope="col">Baseline</th><th scope="col">Tuned XGBoost</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Frauds caught (of 644)</th><td>59</td><td><b>496</b></td></tr>
-              <tr><th scope="row">Frauds missed</th><td>585</td><td>148</td></tr>
-              <tr><th scope="row">False alerts (of 166,072 legitimate)</th><td>not published</td><td><b>11</b></td></tr>
+              <tr><th scope="row">Fraud detected (true positives, of 644)</th><td>59</td><td><b>496</b></td></tr>
+              <tr><th scope="row">Fraud missed (false negatives)</th><td>585</td><td>148</td></tr>
+              <tr><th scope="row">False positives (of 166,072 legitimate)</th><td>not published</td><td><b>11</b></td></tr>
               <tr><th scope="row">Legitimate correctly passed</th><td>not published</td><td>166,061</td></tr>
             </tbody></table>
           <p class="pd-note">These are the confusion-matrix counts from the team\'s evaluation, and they are internally consistent: 496 + 148 + 11 + 166,061 = 166,716. The team also reported an AUC-ROC of 0.999. Its precision, recall and F1 tables do not reconcile with these counts, and the original evaluation run has not been recovered, so no percentage metrics are published here.</p>
@@ -415,12 +418,12 @@ FRAUD = page(
               <tr><th scope="row">Alerts raised</th><td><b>507</b></td></tr>
               <tr><th scope="row">Alerts that were fraud</th><td>496</td></tr>
               <tr><th scope="row">Alerts that were legitimate</th><td>11</td></tr>
-              <tr><th scope="row">Frauds not alerted</th><td>148</td></tr>
+              <tr><th scope="row">Fraud not alerted (false negatives)</th><td>148</td></tr>
             </tbody></table>
           <ul class="cs-list">
             <li>Every transaction gets a score. Above the threshold it is sent to an investigator; below it, it passes.</li>
-            <li>Lowering the threshold would catch some of the 148 missed frauds, but send more legitimate customers to review. Raising it does the reverse.</li>
-            <li>A fraud operations team sets the line by weighing two costs: a missed fraud, and an investigator's time plus a blocked genuine customer. At 0.7, 11 of 507 alerts were false.</li>
+            <li>Lowering the threshold would detect some of the 148 missed fraud cases, but send more legitimate customers to review. Raising it does the reverse.</li>
+            <li>A fraud operations team sets the line by weighing two costs: a missed fraud, and an investigator's time plus a blocked genuine customer. At 0.7, 11 of 507 alerts were false positives.</li>
           </ul>
           <p class="pd-note">Only the counts at 0.7 were published, so the size of the trade at other thresholds is not estimated here.</p>
         </div>
@@ -441,7 +444,7 @@ FRAUD = page(
     + section('Evidence', 'Inspect the <b>work</b>', evidence([
         ('Project write-up', 'https://github.com/basant-kumarr/fraud-detections-xgboost', 'Pipeline, results, explainability and limitations')],
         'The training notebook and the Gradio app are not published.'))
-    + end('sales-demand-forecasting.html', 'Sales demand forecasting'),
+    + end('bebeyond.html', 'BeBeyond'),
     ['engine.js', 'scenes-projects.js', 'main.js'])
 
 # ============================================================ SALES
@@ -493,7 +496,7 @@ SALES = page(
       </div>''', sid='findings')
     + section('Evidence', 'Inspect the <b>work</b>', evidence([
         ('Project write-up', 'https://github.com/basant-kumarr/sales-demand-forecasting', 'Problem, method, findings and limitations')]))
-    + end('bebeyond.html', 'BeBeyond'),
+    + end('age-friendly-ireland.html', 'Age Friendly Ireland'),
     ['main.js', 'case.js'])
 SALES = SALES.replace('<script src="assets/js/main.js" defer></script>\n<script src="assets/js/case.js" defer></script>',
                       '<script src="assets/js/engine.js" defer></script>\n<script src="assets/js/case.js" defer></script>\n<script src="assets/js/main.js" defer></script>')

@@ -13,6 +13,9 @@
 <meta property="og:url" content="https://basant-kumar.netlify.app/">
 <meta property="og:site_name" content="Basant Kumar">
 <meta property="og:image" content="https://basant-kumar.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Basant Kumar, Engineering &amp; Analytics: electronics R&amp;D at Bajaj Electricals, MSc Business Analytics from Maynooth University (2:1) and a Bachelor of Engineering in Electronics &amp; Telecommunication.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -148,26 +151,6 @@
     <div class="sec-head"><div><p class="kicker">Projects</p><h2 id="projects-title" class="big-title">Featured <b>projects</b></h2></div><a class="sec-link" href="https://github.com/basant-kumarr?tab=repositories" target="_blank" rel="noopener">View All Projects <svg><use href="#i-arrow"/></svg></a></div>
     <div class="features">
 
-      <article class="panel feature f-sales" aria-labelledby="f-sd">
-        <div class="f-copy">
-          <p class="f-kicker">Featured project · Forecasting</p>
-          <h3 id="f-sd" class="f-title">Sales Demand <b>Forecasting</b></h3>
-          <p class="f-kind">Business Analytics</p>
-          <p class="f-desc">Forecasting built around a planning decision: too much stock ties up capital, too little loses sales.</p>
-          <ul class="f-chips" role="list"><li><svg class="c-r"><use href="#i-r"/></svg>R</li><li><svg><use href="#i-trend"/></svg>ARIMA</li><li><svg><use href="#i-wave"/></svg>Prophet</li><li><svg><use href="#i-bars"/></svg>ggplot2</li></ul>
-          <p class="f-label">Intended use</p>
-          <ul class="f-goals" role="list" aria-label="Intended use"><li>Forecast demand</li><li>Plan inventory</li><li>Reduce stockouts</li><li>Avoid overstock</li></ul>
-          <div class="f-actions"><a class="btn primary" href="sales-demand-forecasting.html">Case study <svg><use href="#i-arrow"/></svg></a><a class="btn ghost" href="https://github.com/basant-kumarr/sales-demand-forecasting" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg> Repository</a></div>
-        </div>
-        <figure class="f-visual f-sales-visual">
-          <div class="fc-stage" aria-hidden="true"><canvas id="cvForecast"></canvas><span class="fc-tag">Forecast</span>
-            <ul class="fc-legend"><li><i class="l1"></i>Demand</li><li><i class="l2"></i>Inventory</li><li><i class="l3"></i>Forecast</li></ul></div>
-          <img src="assets/img/sales-logistics.webp" width="1263" height="228" alt="Concept render of a miniature logistics network: warehouses, trucks and containers linked by glowing routes, with a tablet listing forecast demand, optimise inventory, reduce stockouts and drive business growth." loading="lazy" decoding="async">
-          <figcaption>Concept render and illustrative chart, not project output.</figcaption>
-        </figure>
-        <dl class="f-case" aria-label="Case study"><div><dt>Problem</dt><dd>Inaccurate demand forecasts lead to excess inventory or stockouts. Which model gives planners a forecast they can order against?</dd></div><div><dt>Approach</dt><dd>Trend decomposition and ADF stationarity tests, then Auto ARIMA and Prophet in R, evaluated with rolling-window validation on RMSE, MAE and MAPE.</dd></div><div><dt>Finding</dt><dd>Prophet did better on strongly seasonal series with holiday effects; ARIMA on stationary, trend-driven series.</dd></div></dl>
-      </article>
-
       <article class="panel feature f-age" aria-labelledby="f-af">
         <div class="f-copy">
           <p class="f-kicker">Featured project · Client consultancy · Team project</p>
@@ -205,11 +188,11 @@
           <p class="f-kicker">Featured project · Machine learning · Team project</p>
           <h3 id="f-fr" class="f-title">Fraud <b>Detection</b></h3>
           <p class="f-kind">Machine Learning</p>
-          <p class="f-desc">An explainable model that catches the fraud a standard baseline misses, framed for a fraud operations team rather than a leaderboard.</p>
+          <p class="f-desc">An explainable model that detects fraud a standard baseline misses, framed for a fraud operations team rather than a leaderboard.</p>
           <ul class="f-stats" role="list">
-            <li><svg><use href="#i-target"/></svg><b>59</b><span>Frauds caught by the logistic regression baseline, of the same 644</span></li>
-            <li><svg><use href="#i-shield"/></svg><b>11</b><span>False alerts across 166,072 legitimate test transactions</span></li>
-            <li><svg><use href="#i-trend"/></svg><b>496</b><span>Of 644 test-set frauds caught, 437 more than the baseline</span></li>
+            <li><svg><use href="#i-target"/></svg><b>59</b><span>Fraudulent transactions detected by the logistic regression baseline, of the same 644</span></li>
+            <li><svg><use href="#i-shield"/></svg><b>11</b><span>False positives across 166,072 legitimate test transactions</span></li>
+            <li><svg><use href="#i-trend"/></svg><b>496</b><span>Of 644 fraudulent test transactions detected, 437 more than the baseline</span></li>
             <li><svg><use href="#i-db"/></svg><b>166,716</b><span>Hold-out test transactions: 644 fraud, 166,072 legitimate</span></li>
           </ul>
           <p class="f-note">Results from the team's published hold-out evaluation (166,716 test transactions). Public synthetic Kaggle data, not real card-network data, so it is cleaner than production; the useful part is the explainable behavioural features, not the headline score. The team also reported an AUC-ROC of 0.999; its precision and recall tables do not reconcile with these counts, so only the counts are shown.</p>
@@ -221,19 +204,19 @@
           <div class="f-inset fg" data-scene-host data-mode="base">
             <div class="in-head">
               <p class="in-title">644 fraud cases in the test set</p>
-              <div class="fg-toggle" role="group" aria-label="Show cases caught by">
+              <div class="fg-toggle" role="group" aria-label="Show cases detected by">
                 <button type="button" data-mode="base" aria-pressed="true">Baseline</button>
                 <button type="button" data-mode="xgb" aria-pressed="false">Tuned XGBoost</button>
               </div>
             </div>
             <canvas data-scene="fraudgrid" data-dpr="2" aria-hidden="true"></canvas>
-            <p class="fg-read" aria-hidden="true"><span><i class="sw sw-hit"></i><b data-fg-count>0</b> caught</span><span><i class="sw sw-miss"></i><b data-fg-missed>644</b> missed</span></p>
-            <p class="sr-only">Of the 644 fraud cases in the hold-out test set, the tuned XGBoost model caught 496 and the logistic regression baseline caught 59.</p>
+            <p class="fg-read" aria-hidden="true"><span><i class="sw sw-hit"></i><b data-fg-count>0</b> detected</span><span><i class="sw sw-miss"></i><b data-fg-missed>644</b> missed</span></p>
+            <p class="sr-only">Of the 644 fraud cases in the hold-out test set, the tuned XGBoost model detected 496 and the logistic regression baseline detected 59.</p>
             <p class="in-note">One square per case. Counts from the team's published confusion matrix; the order of squares is illustrative.</p>
           </div>
           <figcaption>Concept render.</figcaption>
         </figure>
-        <dl class="f-case" aria-label="Case study"><div><dt>Problem</dt><dd>A logistic regression baseline caught only 59 of 644 fraudulent transactions in the test set. Can a model do better, and explain why it flags what it flags?</dd></div><div><dt>Approach</dt><dd>Behavioural features (spending deviation from the cardholder average, distance to merchant, card-not-present proxy), then tuned XGBoost with a precision-first threshold, explained with SHAP.</dd></div><div><dt>My role</dt><dd>MSc team coursework (MI6228, Maynooth University). My contribution: feature engineering, XGBoost tuning, SHAP analysis and Gradio deployment.</dd></div></dl>
+        <dl class="f-case" aria-label="Case study"><div><dt>Problem</dt><dd>A logistic regression baseline detected only 59 of 644 fraudulent transactions in the test set. Can a model do better, and explain why it flags what it flags?</dd></div><div><dt>Approach</dt><dd>Behavioural features (spending deviation from the cardholder average, distance to merchant, card-not-present proxy), then tuned XGBoost with a precision-first threshold, explained with SHAP.</dd></div><div><dt>My role</dt><dd>MSc team coursework (MI6228, Maynooth University). My contribution: feature engineering, XGBoost tuning, SHAP analysis and Gradio deployment.</dd></div></dl>
       </article>
 
       <article class="panel feature" aria-labelledby="f-bb">
@@ -264,7 +247,7 @@
           <p class="f-kicker">Bachelor's team project · Engineering · Embedded systems</p>
           <h3 id="f-sw" class="f-title">Swarm Drone <b>Coordination</b></h3>
           <p class="f-kind">Multi-drone system for disaster response</p>
-          <p class="f-desc">A Bachelor's engineering project, developed over about two years, exploring multi-drone coordination for disaster response through centralised control, navigation, monitoring and safety-oriented system design. My part in the team: the lightweight wooden frame and the remote-controller design.</p>
+          <p class="f-desc">A Bachelor's engineering project, developed over about two years, exploring multi-drone coordination for disaster response through centralised control, navigation, monitoring and safety-oriented system design. My part in the team: the lightweight wooden frame and contributions to the remote-controller design.</p>
           <p class="f-award"><svg><use href="#i-trophy"/></svg><span><b>India Innovation Challenge 2018</b>Qualifying round · DST &amp; Texas Instruments, anchored by IIM Bangalore</span></p>
           <ul class="f-chips" role="list"><li><svg><use href="#i-chip"/></svg>Electronics</li><li><svg><use href="#i-pin"/></svg>GPS</li><li><svg><use href="#i-target"/></svg>Gyroscope</li><li><svg><use href="#i-wave"/></svg>RF modules</li><li><svg><use href="#i-bolt"/></svg>Battery monitoring</li></ul>
           <div class="f-actions"><a class="btn primary" href="swarm-drone-coordination.html">Case study <svg><use href="#i-arrow"/></svg></a><span class="f-tech">2018 – 2020 · Final-year team project 2019 – 2020</span></div>
@@ -283,6 +266,26 @@
           <figcaption>Concept render of the wooden-frame prototype.</figcaption>
         </figure>
         <dl class="f-case" aria-label="Case study"><div><dt>Problem</dt><dd>Disaster zones can be hard to reach. Could several drones, run from one control system, help deliver supplies and support search and rescue?</dd></div><div><dt>Approach</dt><dd>Two wooden-frame drones with Arduino-based control hardware, GPS, gyroscope and RF modules, a centralised remote-control concept, and return-to-origin as a safety objective.</dd></div><div><dt>Recognition</dt><dd>Qualifier in the DST &amp; Texas Instruments India Innovation Challenge Design Contest 2018; development continued as the final-year team project in 2019 – 2020. <a class="text-link" href="swarm-drone-coordination.html#certificate">See the certificate <svg><use href="#i-arrow"/></svg></a></dd></div></dl>
+      </article>
+
+      <article class="panel feature f-sales" aria-labelledby="f-sd">
+        <div class="f-copy">
+          <p class="f-kicker">Featured project · Forecasting</p>
+          <h3 id="f-sd" class="f-title">Sales Demand <b>Forecasting</b></h3>
+          <p class="f-kind">Business Analytics</p>
+          <p class="f-desc">Forecasting built around a planning decision: too much stock ties up capital, too little loses sales.</p>
+          <ul class="f-chips" role="list"><li><svg class="c-r"><use href="#i-r"/></svg>R</li><li><svg><use href="#i-trend"/></svg>ARIMA</li><li><svg><use href="#i-wave"/></svg>Prophet</li><li><svg><use href="#i-bars"/></svg>ggplot2</li></ul>
+          <p class="f-label">Intended use</p>
+          <ul class="f-goals" role="list" aria-label="Intended use"><li>Forecast demand</li><li>Plan inventory</li><li>Reduce stockouts</li><li>Avoid overstock</li></ul>
+          <div class="f-actions"><a class="btn primary" href="sales-demand-forecasting.html">Case study <svg><use href="#i-arrow"/></svg></a><a class="btn ghost" href="https://github.com/basant-kumarr/sales-demand-forecasting" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg> Repository</a></div>
+        </div>
+        <figure class="f-visual f-sales-visual">
+          <div class="fc-stage" aria-hidden="true"><canvas id="cvForecast"></canvas><span class="fc-tag">Forecast</span>
+            <ul class="fc-legend"><li><i class="l1"></i>Demand</li><li><i class="l2"></i>Inventory</li><li><i class="l3"></i>Forecast</li></ul></div>
+          <img src="assets/img/sales-logistics.webp" width="1263" height="228" alt="Concept render of a miniature logistics network: warehouses, trucks and containers linked by glowing routes, with a tablet listing forecast demand, optimise inventory, reduce stockouts and drive business growth." loading="lazy" decoding="async">
+          <figcaption>Concept render and illustrative chart, not project output.</figcaption>
+        </figure>
+        <dl class="f-case" aria-label="Case study"><div><dt>Problem</dt><dd>Inaccurate demand forecasts lead to excess inventory or stockouts. Which model gives planners a forecast they can order against?</dd></div><div><dt>Approach</dt><dd>Trend decomposition and ADF stationarity tests, then Auto ARIMA and Prophet in R, evaluated with rolling-window validation on RMSE, MAE and MAPE.</dd></div><div><dt>Finding</dt><dd>Prophet did better on strongly seasonal series with holiday effects; ARIMA on stationary, trend-driven series.</dd></div></dl>
       </article>
     </div>
   </div>
@@ -484,7 +487,7 @@
       <div class="about-copy">
         <p class="kicker">About me</p>
         <h2 id="about-title" class="big-title">A curious <b>problem solver</b></h2>
-        <p class="about-text">I trained as an electronics and telecommunication engineer and spent two and a half years at Bajaj Electricals, first testing and validating hardware, then debugging prototypes and analysing field returns in R&amp;D. Turning test results into reports engineers could act on drew me towards data, so I completed an MSc in Business Analytics at Maynooth University, supported research there, and now build software of my own. I like to start from the decision someone has to make. For Age Friendly Ireland, that meant building a like-for-like comparison of Ireland with Australia, Sweden and Denmark, starting from what each country's data actually measures. For the fraud project, it meant tuning XGBoost with a precision-first threshold, so that investigators are not buried in false alerts.</p>
+        <p class="about-text">I trained as an electronics and telecommunication engineer and spent two and a half years at Bajaj Electricals, first testing and validating hardware, then debugging prototypes and analysing field returns in R&amp;D. Turning test results into reports engineers could act on drew me towards data, so I completed an MSc in Business Analytics at Maynooth University, supported research there, and now build software of my own. I like to start from the decision someone has to make. For Age Friendly Ireland, that meant building a like-for-like comparison of Ireland with Australia, Sweden and Denmark, starting from what each country's data actually measures. For the fraud project, it meant tuning XGBoost with a precision-first threshold, so that investigators are not overwhelmed by false positives.</p>
         <p class="about-more">Outside the classroom, I led the Electronics Engineering Association in my third year of engineering, and I keep learning through professional certificates in data analytics and project management.</p>
         <span class="rule" aria-hidden="true"></span>
       </div>
@@ -541,7 +544,7 @@
   <figure class="fin-art">
     <picture>
       <source media="(max-width:760px)" srcset="assets/img/meaningful-core.webp" width="940" height="413">
-      <img src="assets/img/meaningful.webp" srcset="assets/img/meaningful-1000.webp 1000w, assets/img/meaningful.webp 1983w" sizes="100vw" width="1983" height="793" loading="lazy" decoding="async" alt="Let's build something meaningful: turning data, AI and technology into real solutions for a better, healthier and more inclusive world. A glowing globe on a holographic platform sits between a darker industrial city and a riverside town at sunrise, linked to business intelligence, supply chain optimisation, fraud detection, data visualisation, an age-friendly society, AI fitness coaching, sustainable growth and real-world impact. Themes: smarter businesses, inclusive communities, healthier lives, safer digital ecosystems; values: data-driven impact, people first, sustainable growth, AI for good.">
+      <img src="assets/img/meaningful.webp" srcset="assets/img/meaningful-1000.webp 1000w, assets/img/meaningful.webp 1983w" sizes="100vw" width="1983" height="793" loading="lazy" decoding="async" alt="Let's build something meaningful: turning data, AI and technology into real solutions for a better, healthier and more inclusive world. A glowing globe on a holographic platform sits between a darker industrial city and a riverside town at sunrise, linked to business intelligence, supply chain optimisation, fraud detection, data visualisation, an age-friendly society, personalised coaching, sustainable growth and real-world impact. Themes: smarter businesses, inclusive communities, healthier lives, safer digital ecosystems; values: data-driven impact, people first, sustainable growth, AI for good.">
     </picture>
     <a class="fin-hotspot" href="mailto:basantsingh607@gmail.com?subject=Role%20enquiry%20for%20Basant%20Kumar" tabindex="-1" aria-label="Let's connect by email"></a>
   </figure>
@@ -549,18 +552,18 @@
     <ul class="fin-themes" role="list">
       <li><svg><use href="#i-trend"/></svg><div><h3>Smarter Businesses</h3><p>Reducing waste, predicting demand, optimising supply chains.</p></div></li>
       <li><svg><use href="#i-team"/></svg><div><h3>Inclusive Communities</h3><p>Data-driven insights for an age-friendly, healthier society.</p></div></li>
-      <li><svg><use href="#i-heart"/></svg><div><h3>Healthier Lives</h3><p>Personalised fitness, nutrition and AI coaching.</p></div></li>
+      <li><svg><use href="#i-heart"/></svg><div><h3>Healthier Lives</h3><p>Personalised fitness, nutrition and coaching.</p></div></li>
       <li><svg><use href="#i-shield"/></svg><div><h3>Safer Digital Ecosystems</h3><p>Detecting fraud and building trust online.</p></div></li>
     </ul>
     <div class="panel fin-panel">
       <div class="fin-story">
-        <p class="fin-lead">I have built across systems, business, data and AI. Now I want to use that combination to build something <b>meaningful</b>.</p>
-        <ol class="fin-path" aria-label="The journey so far"><li><span>Engineering</span></li><li><span>Systems</span></li><li><span>Business</span></li><li><span>Data</span></li><li><span>Analytics</span></li><li><span>AI</span></li><li><span>Intelligent Products</span></li><li class="now"><span>Real-world Impact</span></li></ol>
+        <p class="fin-lead">I have worked across electronics engineering, business analytics, research and software. Now I want to put that combination to work on something <b>meaningful</b>.</p>
+        <ol class="fin-path" aria-label="The journey so far"><li><span>Electronics</span></li><li><span>Hardware R&amp;D</span></li><li><span>Validation</span></li><li><span>Business</span></li><li><span>Data</span></li><li><span>Analytics</span></li><li><span>Software</span></li><li class="now"><span>Real-world Impact</span></li></ol>
       </div>
       <div class="fin-cta">
         <p class="fin-open"><i></i>Open to opportunities</p>
-        <p class="fin-roles">Business Analytics · Data · AI · Intelligent Products</p>
-        <p class="fin-detail">Business Analyst, AI Business Analyst and Data Analyst roles in Ireland.</p>
+        <p class="fin-roles">Engineering · Analytics · Business Intelligence · Technology</p>
+        <p class="fin-detail">Engineering, analytics, business intelligence, technology, research, operations and project coordination roles across Ireland.</p>
         <a class="btn connect" href="mailto:basantsingh607@gmail.com?subject=Role%20enquiry%20for%20Basant%20Kumar">Let's Connect <svg><use href="#i-arrow"/></svg></a>
         <div class="c-links">
           <a class="icon-btn round" href="https://www.linkedin.com/in/basantsingh-/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
@@ -574,7 +577,7 @@
 </section>
 </main>
 
-<footer class="wrap foot"><span>© 2026 Basant Kumar · Ireland</span><a href="#home">Back to top ↑</a></footer>
+<footer class="wrap foot"><span>© 2026 Basant Kumar · Open to engineering, analytics, business intelligence, technology, research, operations and project coordination roles across Ireland</span><a href="#home">Back to top ↑</a></footer>
 
 <script src="assets/js/engine.js" defer></script>
 <script src="assets/js/scenes-sections.js" defer></script>
