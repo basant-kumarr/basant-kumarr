@@ -13,9 +13,14 @@ Evidence classes used for published claims:
 - `candidate_confirmed`: recorded by the candidate in a contemporaneous record
   of the work itself, contradicted by nothing; published with "my
   contribution" framing.
+- `owner_confirmed`: confirmed by the candidate in the authoritative master
+  record; no third-party document held, so never described as independently
+  verified.
 - `team_reported`: from team materials; always attributed to the team.
-- `mathematically_reconstructed`: re-derived from published inputs; always
-  described as a reconstruction.
+- `mathematically_reconstructed`: re-derived from published inputs in the
+  AI-assisted review prepared for this portfolio; always described as a
+  reconstruction, never as the team's calculation or as the candidate's own
+  coursework.
 
 Claims awaiting confirmation, unresolved claims, corrected forms and withheld
 information are tracked in a private register outside this repository, with

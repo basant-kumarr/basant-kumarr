@@ -760,7 +760,7 @@ html:not(.js) .nav-progress{display:none}
   .f-has-inset .f-inset{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;margin:-6px 16px 6px}
   .f-has-inset figcaption{position:static;align-self:flex-end;margin:4px 16px 8px}
   .f-swarm .f-has-inset picture{order:0}
-  .afi-bars{height:108px}
+  .afi-bars{height:116px}
 }
 @media (prefers-reduced-motion:reduce){
   .js .feature[data-reveal] .f-stats li,.js .feature[data-reveal] .f-case>div{opacity:1;transform:none}

@@ -19,7 +19,7 @@ TEMPLATE = (ROOT / 'swarm-drone-coordination.html').read_text()
 
 # shell: sprite, sky, skip link and header, taken from the Swarm page
 SHELL = TEMPLATE[TEMPLATE.index('<svg width="0"'):TEMPLATE.index('</header>') + len('</header>')]
-FOOT = ('<footer class="wrap foot"><span>© 2026 Basant Kumar · Ireland</span>'
+FOOT = ('<footer class="wrap foot"><span>© 2026 Basant Kumar · Open to engineering, analytics, business intelligence, technology, research, operations and project coordination roles across Ireland</span>'
         '<a href="index.html">Back to portfolio ↑</a></footer>')
 
 ARROW = '<svg><use href="#i-arrow"/></svg>'
@@ -48,6 +48,9 @@ def head(slug, title, desc, og_desc):
 <meta property="og:description" content="{og_desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Basant Kumar, Engineering &amp; Analytics: electronics R&amp;D at Bajaj Electricals, MSc Business Analytics from Maynooth University (2:1) and a Bachelor of Engineering in Electronics &amp; Telecommunication.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -138,7 +141,7 @@ def threshold_schematic():
     return f'''<figure class="panel pd-panel cs-thr">
           <svg viewBox="0 0 620 230" role="img" aria-labelledby="thr-t thr-d">
             <title id="thr-t">Schematic of a decision threshold</title>
-            <desc id="thr-d">Two illustrative score curves: legitimate transactions cluster at low scores, frauds at high scores. Transactions scoring above the threshold line are alerted. Frauds below it are missed; legitimate transactions above it are false alerts.</desc>
+            <desc id="thr-d">Two illustrative score curves: legitimate transactions cluster at low scores, frauds at high scores. Transactions scoring above the threshold line are alerted. Frauds below it are missed (false negatives); legitimate transactions above it are false positives.</desc>
             <path class="thr-legit" d="{area(legit, 0, 1)}"/>
             <path class="thr-fa" d="{area(legit, 0.7, 1)}"/>
             <path class="thr-miss" d="{area(fraud, 0, 0.7)}"/>
@@ -151,7 +154,7 @@ def threshold_schematic():
             <text class="thr-k" x="{X(0.12) + 46:.1f}" y="70">Legitimate</text>
             <text class="thr-k" x="{X(0.83) - 24:.1f}" y="66">Fraud</text>
             <text class="thr-s thr-s-miss" x="{X(0.47):.1f}" y="166">missed</text>
-            <text class="thr-s thr-s-hit" x="{X(0.86) - 10:.1f}" y="140">caught</text>
+            <text class="thr-s thr-s-hit" x="{X(0.86) - 10:.1f}" y="140">detected</text>
             <text class="thr-ax" x="40" y="198">score 0</text><text class="thr-ax" x="584" y="198" text-anchor="end">score 1</text>
             <text class="thr-ax" x="312" y="220" text-anchor="middle">Model score: how likely the model thinks a transaction is fraud</text>
           </svg>
@@ -186,7 +189,7 @@ def end(next_slug, next_title):
     return f'''
     <section class="sec pd-sec" aria-label="Next steps">
       <div class="panel pd-panel cs-end">
-        <p class="cs-end-lead">Hiring for analytics, BI or applied AI in Ireland? I would be glad to walk through this work.</p>
+        <p class="cs-end-lead">Hiring for engineering, analytics or technology roles in Ireland? I would be glad to walk through this work.</p>
         <div class="actions">
           <a class="btn primary" href="mailto:basantsingh607@gmail.com?subject=Role%20enquiry%20for%20Basant%20Kumar"><svg><use href="#i-mail"/></svg> Email me</a>
           <a class="btn ghost" href="basant-kumar-cv.pdf" download><svg><use href="#i-doc"/></svg> Download CV</a>
@@ -220,58 +223,46 @@ AFI_DATA = {  # dashboard source: ireland-stair-accessibility-dashboard/index.ht
 
 
 def afi_projection():
+    """Household shares only. Projected counts of people are quarantined
+    (master record, 12 Dec 2026) until reconciled with the coursework data."""
     d = AFI_DATA
     rows = []
     for i, y in enumerate(d['years']):
         cls = ' class="obs"' if i == 0 else ''
         kind = '2022, households modelled from the Census count of people' if i == 0 else 'projected'
         rows.append(
-            f'<li{cls} style="--h:{d["households"][i] / 25:.4f};--p:{d["people"][i] / 600000:.4f}">'
+            f'<li{cls} style="--h:{d["households"][i] / 25:.4f}">'
             f'<span class="cs-bar" aria-hidden="true"></span>'
-            f'<b class="v-h">{d["households"][i]:.2f}%</b><b class="v-p">{d["people"][i]:,}</b>'
+            f'<b class="v-h">{d["households"][i]:.2f}%</b>'
             f'<span class="cs-yr">{y}<span class="sr-only">, {kind}</span></span></li>')
     return f'''<div class="panel pd-panel cs-chart" data-metric="h">
         <div class="cs-chart-head">
-          <h3 class="pd-h3" id="afi-proj-h">Projection, 2022 to 2050</h3>
-          <div class="cs-toggle" role="group" aria-label="Measure">
-            <button type="button" data-set="h" aria-pressed="true">Share of households</button>
-            <button type="button" data-set="p" aria-pressed="false">People affected</button>
-          </div>
+          <h3 class="pd-h3" id="afi-proj-h">Share of households, 2022 to 2050</h3>
         </div>
         <ol class="cs-bars" aria-labelledby="afi-proj-h">{"".join(rows)}</ol>
-        <p class="in-note n-h"><i class="sw sw-obs"></i>2022: modelled from Census 2022 counts <i class="sw sw-proj"></i>Projected: 2022 rates applied to CSO PEC19 (Method M2) population projections. Household shares are modelled estimates. Axis starts at zero.</p>
-        <p class="in-note n-p"><i class="sw sw-obs"></i>2022: Census count (observed) <i class="sw sw-proj"></i>Projected: 2022 rates applied to CSO PEC19 (Method M2) population projections. Axis starts at zero.</p>
+        <p class="in-note n-h"><i class="sw sw-obs"></i>2022: modelled from Census 2022 counts <i class="sw sw-proj"></i>Projected: 2022 rates applied to CSO PEC19 (Method M2) population projections. Household shares are the team's modelled estimates. Axis starts at zero.</p>
       </div>'''
 
 
 def afi_bands():
-    d = AFI_DATA
+    """Census 2022 counts only; projected age-band counts are quarantined."""
+    v = AFI_DATA['bands'][2022]
     bands = ['0–3', '4–64', '65+']
-    peak = max(max(v['male'] + v['female']) for v in d['bands'].values())
-    tabs = ''.join(
-        f'<button type="button" data-year="{y}" aria-pressed="{"true" if y == 2022 else "false"}">{y}</button>'
-        for y in d['years'])
-    panels = []
-    for y in d['years']:
-        v = d['bands'][y]
-        trs = ''.join(
-            f'<tr><th scope="row">{b}</th>'
-            f'<td><span class="cs-hbar m" style="--w:{v["male"][i] / peak:.4f}" aria-hidden="true"></span>{v["male"][i]:,}</td>'
-            f'<td><span class="cs-hbar f" style="--w:{v["female"][i] / peak:.4f}" aria-hidden="true"></span>{v["female"][i]:,}</td></tr>'
-            for i, b in enumerate(bands))
-        tot = sum(v['male']) + sum(v['female'])
-        label = 'Census 2022' if y == 2022 else 'projected'
-        panels.append(
-            f'<table class="cs-table" data-year="{y}"><caption>{y} ({label}): {tot:,} people</caption>'
-            f'<thead><tr><th scope="col">Age band</th><th scope="col">Male</th><th scope="col">Female</th></tr></thead>'
-            f'<tbody>{trs}</tbody></table>')
-    return f'''<div class="panel pd-panel cs-chart cs-years">
+    peak = max(v['male'] + v['female'])
+    trs = ''.join(
+        f'<tr><th scope="row">{b}</th>'
+        f'<td><span class="cs-hbar m" style="--w:{v["male"][i] / peak:.4f}" aria-hidden="true"></span>{v["male"][i]:,}</td>'
+        f'<td><span class="cs-hbar f" style="--w:{v["female"][i] / peak:.4f}" aria-hidden="true"></span>{v["female"][i]:,}</td></tr>'
+        for i, b in enumerate(bands))
+    tot = sum(v['male']) + sum(v['female'])
+    return f'''<div class="panel pd-panel cs-chart">
         <div class="cs-chart-head">
-          <h3 class="pd-h3">Who is affected, by age band and sex</h3>
-          <div class="cs-toggle" role="group" aria-label="Year">{tabs}</div>
+          <h3 class="pd-h3">Who reported the difficulty in Census 2022</h3>
         </div>
-        {"".join(panels)}
-        <p class="in-note">People reporting Census question Q15(c) difficulty. 2022 is the Census count; later years hold the 2022 rates fixed. The growth is almost entirely among adults aged 65 and over, and older women report higher prevalence than older men in every year.</p>
+        <table class="cs-table"><caption>Census 2022: {tot:,} people, by age band and sex</caption>
+          <thead><tr><th scope="col">Age band</th><th scope="col">Male</th><th scope="col">Female</th></tr></thead>
+          <tbody>{trs}</tbody></table>
+        <p class="in-note">People reporting Census question Q15(c) difficulty (CSO). Most are adults aged 65 and over, and older women report higher prevalence than older men. Projected counts of people for 2030 to 2050 are held back until they are reconciled with the original coursework data.</p>
       </div>'''
 
 
@@ -324,10 +315,10 @@ AFI = page(
     + section('Quality checks', 'How the numbers were <b>checked</b>', '<div class="panel pd-panel">' + bullets([
         '349,155 is CSO\'s published Census 2022 count of people with difficulty in basic physical activities, and the six age-and-sex counts used here sum to it exactly (151,487 male, 197,668 female).',
         'The household shares are modelled, not observed: the Census counts people, not households with an affected member. The team converted person-level prevalence to households using the 2022 household-size distribution; their calculation workbook was not available for this review.',
-        'As an independent check, I reconstructed the conversion: the chance that a household contains at least one affected person, weighted by a household-size mix fitted to the 2022 share alone. It reproduces the published 2030, 2040 and 2050 shares to within 0.01 percentage points. That is consistent with the team\'s method, but it is a reconstruction, not their original calculation.',
+        'For this portfolio, the conversion was re-derived in a retrospective, AI-assisted review: the chance that a household contains at least one affected person, weighted by a household-size mix fitted to the 2022 share alone. It reproduces the published 2030, 2040 and 2050 shares to within 0.01 percentage points. That supports the team\'s published method, but it is a later check, not the team\'s original calculation and not part of my submitted coursework.',
         'This kind of conversion assumes every person is equally likely to be affected. In practice older people, who account for most of the difficulty, tend to live in smaller households, so the household figures are scenario estimates rather than precise counts.',
         'The 2022 rate divides the Census count by 5,183,966, the projection series\' 2022 population, rather than the Census total of 5,149,139. Using the Census total would move the 2022 household share by about 0.1 percentage points.',
-        'People affected grow from 349,155 to 579,817, or 66%, while the projected population grows about 22%: the rise comes mainly from ageing.']) + '</div>')
+        'Projected counts of people (2030 to 2050) are not published here until they are reconciled with the original coursework data; the household shares above are the team\'s published result.']) + '</div>')
     + section('Policy', 'What the team <b>recommended</b>', '''<div class="cs-two">
         <div class="panel pd-panel"><h3 class="pd-h3">Benchmarking</h3><table class="cs-table cs-policy"><thead><tr><th scope="col">Country</th><th scope="col">Model</th><th scope="col">Key feature</th></tr></thead><tbody>
           <tr><th scope="row">Ireland</th><td>Minimum standards</td><td>Part M and Part K building regulations; means-tested adaptation grants</td></tr>
@@ -358,11 +349,11 @@ AFI = page(
 # ============================================================ FRAUD
 FRAUD = page(
     'fraud-detection.html', 'Explainable fraud detection with XGBoost',
-    'MSc team project by Basant Kumar: an explainable XGBoost classifier that caught 496 of 644 test-set frauds against 59 for a logistic regression baseline, with 11 false alerts across 166,072 legitimate transactions.',
-    'Catching the fraud a baseline misses, and showing an analyst why each transaction was flagged.',
+    'MSc team project by Basant Kumar: an explainable XGBoost classifier that detected 496 of 644 fraudulent test transactions against 59 for a logistic regression baseline, with 11 false positives across 166,072 legitimate transactions.',
+    'Detecting fraud a baseline misses, and explaining to an analyst why each transaction was flagged.',
     hero('MSc Business Analytics · Module MI6228 · Team project',
          'Fraud <b>detection</b>', 'Explainable XGBoost on imbalanced data',
-         'Fraud is rare, 0.4% of transactions here, so a model can look accurate while missing most of it, or catch more by burying investigators in false alerts. The aim was a model that catches more fraud, keeps alerts precise and can explain each decision.',
+         'Fraud is rare, 0.4% of transactions here, so a model can look accurate while missing most of it, or flag more of it at the cost of overwhelming investigators with false positives. The aim was a model that detects more fraud, keeps alerts precise and can explain each decision.',
          ['Python', 'XGBoost', 'GridSearchCV', 'SHAP', 'Gradio'],
          art('assets/img/fraud-core.webp', 818, 472,
              'Concept render of an XGBoost model above a payment card, sorting transactions into legitimate and fraudulent streams.',
@@ -383,7 +374,7 @@ FRAUD = page(
         ['Data cleaning and imputation.', 'The logistic regression baseline.', 'Evaluation and the submitted report.']))
     + section('Method decisions', 'Choices that shaped <b>the model</b>', decisions([
         ('Why behavioural features?', 'Features such as "how far is this from the cardholder\'s normal spend" describe behaviour an analyst recognises, so the model stays explainable rather than a black box.'),
-        ('Why a 0.7 threshold?', 'Every false alert costs an investigator time and can block a genuine customer. A higher threshold trades some recall for precise alerts.'),
+        ('Why a 0.7 threshold?', 'Every false positive costs an investigator time and can block a genuine customer. A higher threshold trades some recall for precise alerts.'),
         ('Why a logistic regression baseline?', 'It is a standard, interpretable benchmark. XGBoost had to clearly beat it to justify its complexity.'),
         ('Why SHAP?', 'To show which features push a given prediction towards fraud, so a flag can be explained to the person reviewing it.')]))
     + section('How it works', 'From raw transactions to <b>an explained flag</b>', steps([
@@ -392,29 +383,29 @@ FRAUD = page(
         ('Model', 'Logistic regression baseline, then XGBoost tuned with GridSearchCV.'),
         ('Evaluate', 'Hold-out test set of 166,716 transactions, 644 of them fraud.'),
         ('Explain', 'SHAP ranks the features behind each prediction; Gradio serves a demo.')]))
-    + section('Results', 'Eight times as many frauds <b>caught</b>', '''<div class="cs-two">
+    + section('Results', 'Eight times as many fraud cases <b>detected</b>', '''<div class="cs-two">
         <div class="panel pd-panel cs-grid-wrap">
           <div class="f-inset fg cs-inline" data-scene-host data-mode="base">
             <div class="in-head">
               <p class="in-title">644 fraud cases in the test set</p>
-              <div class="fg-toggle" role="group" aria-label="Show cases caught by">
+              <div class="fg-toggle" role="group" aria-label="Show cases detected by">
                 <button type="button" data-mode="base" aria-pressed="true">Baseline</button>
                 <button type="button" data-mode="xgb" aria-pressed="false">Tuned XGBoost</button>
               </div>
             </div>
             <canvas data-scene="fraudgrid" data-dpr="2" aria-hidden="true"></canvas>
-            <p class="fg-read" aria-hidden="true"><span><i class="sw sw-hit"></i><b data-fg-count>0</b> caught</span><span><i class="sw sw-miss"></i><b data-fg-missed>644</b> missed</span></p>
+            <p class="fg-read" aria-hidden="true"><span><i class="sw sw-hit"></i><b data-fg-count>0</b> detected</span><span><i class="sw sw-miss"></i><b data-fg-missed>644</b> missed</span></p>
             <p class="in-note">One square per case; the order of squares is illustrative.</p>
           </div>
-          <p class="cs-nojs">Of the 644 fraud cases in the test set, the tuned XGBoost model caught 496 and the logistic regression baseline caught 59.</p>
+          <p class="cs-nojs">Of the 644 fraud cases in the test set, the tuned XGBoost model detected 496 and the logistic regression baseline detected 59.</p>
         </div>
         <div class="panel pd-panel">
           <table class="cs-table cs-cm"><caption>Hold-out results (n = 166,716)</caption>
             <thead><tr><th scope="col"></th><th scope="col">Baseline</th><th scope="col">Tuned XGBoost</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Frauds caught (of 644)</th><td>59</td><td><b>496</b></td></tr>
-              <tr><th scope="row">Frauds missed</th><td>585</td><td>148</td></tr>
-              <tr><th scope="row">False alerts (of 166,072 legitimate)</th><td>not published</td><td><b>11</b></td></tr>
+              <tr><th scope="row">Fraud detected (true positives, of 644)</th><td>59</td><td><b>496</b></td></tr>
+              <tr><th scope="row">Fraud missed (false negatives)</th><td>585</td><td>148</td></tr>
+              <tr><th scope="row">False positives (of 166,072 legitimate)</th><td>not published</td><td><b>11</b></td></tr>
               <tr><th scope="row">Legitimate correctly passed</th><td>not published</td><td>166,061</td></tr>
             </tbody></table>
           <p class="pd-note">These are the confusion-matrix counts from the team\'s evaluation, and they are internally consistent: 496 + 148 + 11 + 166,061 = 166,716. The team also reported an AUC-ROC of 0.999. Its precision, recall and F1 tables do not reconcile with these counts, and the original evaluation run has not been recovered, so no percentage metrics are published here.</p>
@@ -427,12 +418,12 @@ FRAUD = page(
               <tr><th scope="row">Alerts raised</th><td><b>507</b></td></tr>
               <tr><th scope="row">Alerts that were fraud</th><td>496</td></tr>
               <tr><th scope="row">Alerts that were legitimate</th><td>11</td></tr>
-              <tr><th scope="row">Frauds not alerted</th><td>148</td></tr>
+              <tr><th scope="row">Fraud not alerted (false negatives)</th><td>148</td></tr>
             </tbody></table>
           <ul class="cs-list">
             <li>Every transaction gets a score. Above the threshold it is sent to an investigator; below it, it passes.</li>
-            <li>Lowering the threshold would catch some of the 148 missed frauds, but send more legitimate customers to review. Raising it does the reverse.</li>
-            <li>A fraud operations team sets the line by weighing two costs: a missed fraud, and an investigator's time plus a blocked genuine customer. At 0.7, 11 of 507 alerts were false.</li>
+            <li>Lowering the threshold would detect some of the 148 missed fraud cases, but send more legitimate customers to review. Raising it does the reverse.</li>
+            <li>A fraud operations team sets the line by weighing two costs: a missed fraud, and an investigator's time plus a blocked genuine customer. At 0.7, 11 of 507 alerts were false positives.</li>
           </ul>
           <p class="pd-note">Only the counts at 0.7 were published, so the size of the trade at other thresholds is not estimated here.</p>
         </div>
@@ -453,7 +444,7 @@ FRAUD = page(
     + section('Evidence', 'Inspect the <b>work</b>', evidence([
         ('Project write-up', 'https://github.com/basant-kumarr/fraud-detections-xgboost', 'Pipeline, results, explainability and limitations')],
         'The training notebook and the Gradio app are not published.'))
-    + end('sales-demand-forecasting.html', 'Sales demand forecasting'),
+    + end('bebeyond.html', 'BeBeyond'),
     ['engine.js', 'scenes-projects.js', 'main.js'])
 
 # ============================================================ SALES
@@ -505,41 +496,40 @@ SALES = page(
       </div>''', sid='findings')
     + section('Evidence', 'Inspect the <b>work</b>', evidence([
         ('Project write-up', 'https://github.com/basant-kumarr/sales-demand-forecasting', 'Problem, method, findings and limitations')]))
-    + end('bebeyond.html', 'BeBeyond'),
+    + end('age-friendly-ireland.html', 'Age Friendly Ireland'),
     ['main.js', 'case.js'])
 SALES = SALES.replace('<script src="assets/js/main.js" defer></script>\n<script src="assets/js/case.js" defer></script>',
                       '<script src="assets/js/engine.js" defer></script>\n<script src="assets/js/case.js" defer></script>\n<script src="assets/js/main.js" defer></script>')
 
 # ============================================================ BEBEYOND
 BEB = page(
-    'bebeyond.html', 'BeBeyond: AI fitness coach (in development)',
-    'BeBeyond, an AI fitness coach Basant Kumar is designing and building: deterministic engines for readiness, muscle load and nutrition, with an optional language model that only explains. Private build, in development.',
-    'Personalised training, nutrition and 3D exercise visualisation, with a coaching layer that explains each recommendation.',
+    'bebeyond.html', 'BeBeyond: fitness and nutrition app (in development)',
+    'BeBeyond, a fitness and nutrition app Basant Kumar is designing and building: rule-based engines for readiness, muscle load and nutrition, with no language model. Private build, in development.',
+    'Personalised training, nutrition and 3D exercise visualisation, with rule-based coaching that explains each recommendation.',
     hero('Independent product · In development',
-         'Be<b>Beyond</b>', 'AI fitness coach',
-         'How does personalised fitness guidance become an intelligent product rather than another workout tracker? BeBeyond is my answer in progress: engines that own every number, and a coaching layer that explains them.',
+         'Be<b>Beyond</b>', 'Fitness and nutrition app',
+         'How does personalised fitness guidance become a useful product rather than another workout tracker? BeBeyond is my answer in progress: rule-based engines that own every number, and a coaching layer that explains them.',
          ['React Native', 'Expo', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Three.js'],
          art('assets/img/bebeyond-app.webp', 1120, 941,
-             'Concept render of the BeBeyond app on a phone beside an anatomical muscle model, with panels for AI coaching, workout plans, nutrition, 3D exercise visualisation and muscle load.',
+             'Concept render of the BeBeyond app on a phone beside an anatomical muscle model, with panels for coaching, workout plans, nutrition, 3D exercise visualisation and muscle load.',
              'Concept render. Screen values are illustrative.',
              extra='<canvas class="sparks" data-scene="anatomy" data-dpr="1.5" data-anchor="0.631,0.486,0.1,0.388" data-points="0.631,0.309;0.567,0.279;0.697,0.279;0.631,0.422;0.593,0.603;0.671,0.603" aria-hidden="true"></canvas>\n        ',
              srcset='assets/img/bebeyond-app-700.webp 700w, assets/img/bebeyond-app.webp 1120w'))
     + facts([('My role', 'Designed and built end to end'),
               ('Status', 'Private build, in development; not released'),
-              ('Approach', 'Deterministic engines own the numbers; a language model may only explain'),
+              ('Approach', 'Rule-based engines own every number; no language model'),
               ('Stack', 'React Native, Expo, TypeScript, FastAPI, PostgreSQL, Three.js')])
     + guide([('At a glance', 'pd-title'), ('Status', 'h-status')],
             [('Design principle', 'h-design-principle'), ('Why it is here', 'h-why-it-is-here')],
             [('What is built, and what is not', 'h-status')])
     + section('Design principle', 'Engines own <b>every number</b>', prose(
-        'Fitness apps that let a language model generate training loads or calorie targets can produce confident numbers with nothing behind them. BeBeyond separates the two jobs.',
-        'Deterministic engines calculate readiness, muscle load and nutrition targets, with confidence tiers where the inputs are thin. An optional language model may explain a recommendation in plain words, but it never sets or changes a figure. When it is switched off, a rule-based coach answers instead.'))
+        'Fitness apps that let a language model generate training loads or calorie targets can produce confident numbers with nothing behind them. BeBeyond takes the opposite approach.',
+        'Rule-based engines calculate readiness, muscle load and nutrition targets, with confidence tiers where the inputs are thin, and a rule-based coach explains each recommendation from the same calculated values. No language model is used.'))
     + section('Status', 'What is built, and <b>what is not</b>', '''<div class="panel pd-panel">
         <dl class="cs-status">
           <div class="st-built"><dt>Built and tested</dt><dd>Exercise ontology; readiness and muscle load with confidence tiers; recommendation and nutrition engines; 3D exercise view.</dd></div>
           <div class="st-sim"><dt>Simulated</dt><dd>Camera form analysis runs on a scripted pose source, not live inference.</dd></div>
           <div class="st-scaf"><dt>Scaffolded</dt><dd>Wearable adapters exist; no live data flows yet.</dd></div>
-          <div class="st-off"><dt>Off by default</dt><dd>Language-model explanations are written but switched off; the rule-based coach answers without them.</dd></div>
         </dl>
         <p class="pd-note">The repository is private and the product is unreleased, so this page shows no screenshots, architecture or code. The render above is a concept, not the current app.</p>
       </div>''')

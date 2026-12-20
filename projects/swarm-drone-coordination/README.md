@@ -60,6 +60,7 @@ The 2018 recognition was at qualifying-round level. It is not a finalist or winn
 |---|---|
 | Project type | Student engineering prototype; Bachelor's final-year team project |
 | Drones | Two |
+| My part | The lightweight wooden frame and contributions to the remote-controller design |
 | Frame | Simple wooden frame |
 | Control | Centralised remote-control concept; Arduino-based control hardware |
 | Communication | RF modules |

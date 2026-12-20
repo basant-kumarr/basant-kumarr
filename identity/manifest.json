@@ -1,18 +1,19 @@
 {
  "manifest": "Basant Kumar: public claim manifest",
- "version": "2026-12-06 v3",
+ "version": "2026-12-20 v4",
  "scope": "Every claim published on the portfolio, case studies, CV, GitHub profile and LinkedIn copy. Claims not listed here are not published.",
  "rule": "A claim is published only if it is independently verified, recorded by the candidate in a contemporaneous record of the work, team-reported with attribution, or a stated reconstruction. Anything awaiting confirmation is not published. Private evidence (transcripts, letters, certificates, coursework, team materials) stays outside this repository; public_source names it without reproducing it.",
  "classes": {
   "independently_verified": "Supported by a primary document from an independent issuer (university, certificate issuer, faculty referee, statistics office) or by an independent reviewer's check of such records.",
   "candidate_confirmed": "Stated by the candidate in a contemporaneous record of the work itself (coursework submission, own slide in a team deck, own repository) and contradicted by nothing. Published with \"my contribution\" framing; never described as independently verified.",
   "team_reported": "Reported in team materials. Published only with team attribution.",
-  "mathematically_reconstructed": "Re-derived independently from published inputs; consistent with the source but not the original calculation. Published only with that caveat."
+  "mathematically_reconstructed": "Re-derived independently from published inputs; consistent with the source but not the original calculation. Published only with that caveat.",
+  "owner_confirmed": "Personally confirmed by the candidate in the authoritative master record; no third-party artefact held. Publishable; never described as independently verified."
  },
  "claims": [
   {
    "id": "ID-HEADLINE",
-   "approved_wording": "Business & Data Analytics | Engineering Background",
+   "approved_wording": "Engineering & Analytics | Electronics R&D · Business Analytics · Software",
    "classification": "candidate_confirmed",
    "public_source": "Positioning statement",
    "attribution": "individual",
@@ -25,11 +26,11 @@
     "github",
     "linkedin"
    ],
-   "last_verified": "2026-12-06"
+   "last_verified": "2026-12-20"
   },
   {
    "id": "ID-LINE",
-   "approved_wording": "I approach business problems through structured analytical thinking, defensible methodology, source-data validation and clear communication.",
+   "approved_wording": "From testing hardware in electronics R&D to business analytics and software, I work the same way: check the evidence before anyone acts on it.",
    "classification": "candidate_confirmed",
    "public_source": "Positioning statement",
    "attribution": "individual",
@@ -42,7 +43,7 @@
     "github",
     "linkedin"
    ],
-   "last_verified": "2026-12-06"
+   "last_verified": "2026-12-20"
   },
   {
    "id": "ID-LOCATION",
@@ -63,7 +64,7 @@
   },
   {
    "id": "EDU-MSC",
-   "approved_wording": "MSc Business Analytics, Maynooth University, 2024 – 2026; awarded 14 October 2026",
+   "approved_wording": "MSc Business Analytics, Maynooth University, 2024 – 2026; awarded 14 October 2026; Second Class Honours, Grade I (2:1), NFQ Level 9",
    "classification": "independently_verified",
    "public_source": "University record (private)",
    "attribution": "individual",
@@ -76,7 +77,24 @@
     "github",
     "linkedin"
    ],
-   "last_verified": "2026-12-06"
+   "last_verified": "2026-12-20"
+  },
+  {
+   "id": "EDU-MSC-GRADE",
+   "approved_wording": "Second Class Honours, Grade I (2:1), NFQ Level 9",
+   "classification": "independently_verified",
+   "public_source": "-",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-20"
   },
   {
    "id": "EDU-BENG",
@@ -113,7 +131,7 @@
   },
   {
    "id": "EXP-MU-GRA",
-   "approved_wording": "Graduate Research Assistant, Maynooth University (research support, during the MSc)",
+   "approved_wording": "Research Assistant (part-time), Maynooth University, Nov 2024 – Feb 2026 (active research work Nov 2024 – Sep 2025)",
    "classification": "independently_verified",
    "public_source": "University record (private)",
    "attribution": "individual",
@@ -130,9 +148,60 @@
   },
   {
    "id": "EXP-MU-QA",
-   "approved_wording": "Quality assurance of research interview transcripts: checked each transcript against its source for accuracy and completeness",
-   "classification": "independently_verified",
+   "approved_wording": "Verified research transcripts against the original recordings and corrected discrepancies; confidentiality and data quality; Tableau-based presentation; Jira task and workflow coordination",
+   "classification": "owner_confirmed",
    "public_source": "University record (private)",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "EXP-MU-DATES",
+   "approved_wording": "Research Assistant (part-time): Nov 2024 – Feb 2026; active research work Nov 2024 – Sep 2025; contract concluded Feb 2026",
+   "classification": "independently_verified",
+   "public_source": "University engagement terms (private)",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-20"
+  },
+  {
+   "id": "EXP-BAJAJ",
+   "approved_wording": "Junior Engineer (Jul 2021 – Oct 2022) and R&D Engineer (Oct 2022 – Dec 2023), Bajaj Electricals: hardware testing, validation, troubleshooting, BOM accuracy, engineering change tracking, Excel test logs, failure summaries; prototype debugging, board-level fault investigation, component reliability and cost trade-offs, DFM support, lab and field-return analysis, Excel and Power BI defect dashboards, design reviews",
+   "classification": "owner_confirmed",
+   "public_source": "-",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "EXP-RETAIL",
+   "approved_wording": "Deli Assistant & Retail Operations Support, Nally's SuperValu, Sep 2025 – present: stock availability, expiry monitoring, waste and discrepancy recording, hygiene and compliance, customer queries, daily task coordination",
+   "classification": "owner_confirmed",
+   "public_source": "-",
    "attribution": "individual",
    "publication": "publish",
    "limitations": "",
@@ -186,7 +255,7 @@
    "public_source": "https://github.com/basant-kumarr/ireland-stair-accessibility-dashboard",
    "attribution": "individual",
    "publication": "publish",
-   "limitations": "Live site still shows pre-correction labels until PR #3 is deployed; link withheld.",
+   "limitations": "Source repository is linked. The live dashboard URL stays withheld until the correction PR (ireland-stair-accessibility-dashboard #4, people projections quarantined) is merged and deployed.",
    "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
    "channels": [
     "portfolio",
@@ -194,7 +263,7 @@
     "github",
     "linkedin"
    ],
-   "last_verified": "2026-12-06"
+   "last_verified": "2026-12-20"
   },
   {
    "id": "AFI-METHOD",
@@ -249,24 +318,24 @@
   },
   {
    "id": "AFI-RECON",
-   "approved_wording": "An independent reconstruction (equal individual risk, fitted household-size mix) reproduces all four shares within 0.01 pp",
+   "approved_wording": "A retrospective, AI-assisted review prepared for this portfolio re-derived the household conversion (equal individual risk, fitted household-size mix); it reproduces the published 2030, 2040 and 2050 shares within 0.01 pp",
    "classification": "mathematically_reconstructed",
    "public_source": "Case study, quality checks",
-   "attribution": "reviewer",
+   "attribution": "portfolio review (AI-assisted)",
    "publication": "publish",
-   "limitations": "Reconstruction, not the team's original calculation (workbook not available).",
+   "limitations": "Not the team's original calculation and not part of the candidate's submitted coursework. Never present as independently completed personal work.",
    "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
    "channels": [
     "portfolio"
    ],
-   "last_verified": "2026-12-06"
+   "last_verified": "2026-12-20"
   },
   {
    "id": "AFI-DENOM",
    "approved_wording": "2022 rate uses the projection base 5,183,966, not the Census 5,149,139 (about 0.1 pp effect)",
    "classification": "mathematically_reconstructed",
    "public_source": "https://www.cso.ie/en/releasesandpublications/ep/p-cpsr/censusofpopulation2022-summaryresults/populationchanges/",
-   "attribution": "reviewer",
+   "attribution": "portfolio review (AI-assisted)",
    "publication": "publish",
    "limitations": "",
    "canonical_url": "https://basant-kumar.netlify.app/age-friendly-ireland.html",
@@ -274,7 +343,7 @@
     "portfolio",
     "github"
    ],
-   "last_verified": "2026-12-06"
+   "last_verified": "2026-12-20"
   },
   {
    "id": "AFI-100K",
@@ -326,7 +395,7 @@
   },
   {
    "id": "FR-COUNTS",
-   "approved_wording": "Hold-out 166,716 transactions: tuned XGBoost caught 496 of 644 frauds (148 missed, 11 false alerts, 166,061 true negatives); baseline caught 59",
+   "approved_wording": "Hold-out 166,716 transactions: tuned XGBoost detected 496 of 644 fraudulent transactions (148 false negatives, 11 false positives, 166,061 true negatives); baseline detected 59",
    "classification": "team_reported",
    "public_source": "Case study; repository README",
    "attribution": "team",
@@ -339,7 +408,7 @@
     "github",
     "linkedin"
    ],
-   "last_verified": "2026-12-06"
+   "last_verified": "2026-12-20"
   },
   {
    "id": "FR-AUC",
@@ -490,6 +559,119 @@
     "linkedin"
    ],
    "last_verified": "2026-12-06"
+  },
+  {
+   "id": "SK-POWERBI",
+   "approved_wording": "Power BI and advanced Excel used professionally at Bajaj (defect dashboards, test logs)",
+   "classification": "owner_confirmed",
+   "public_source": "-",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "SWARM-CONTRIB",
+   "approved_wording": "My part: the lightweight wooden frame and contributions to the remote-controller design",
+   "classification": "owner_confirmed",
+   "public_source": "Case study",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/swarm-drone-coordination.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "BEB-NOLLM",
+   "approved_wording": "BeBeyond is rule-based; no language model is used",
+   "classification": "owner_confirmed",
+   "public_source": "Case study",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/bebeyond.html",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "CERT-WHARTON-META",
+   "approved_wording": "Entrepreneurship 2: Launching your Start-Up, Wharton (Oct 2022); Social Media Management, Meta (Mar 2023)",
+   "classification": "independently_verified",
+   "public_source": "Issuer certificates",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio"
+   ],
+   "last_verified": "2026-12-06"
+  },
+  {
+   "id": "ID-PROFILE",
+   "approved_wording": "Electronics and telecommunication engineer with 2.5 years of experience in hardware testing, validation and R&D at Bajaj Electricals, complemented by an MSc in Business Analytics from Maynooth University and part-time academic research experience. Skilled in technical problem-solving, failure analysis, data validation, Excel, Power BI and analytical modelling, with hands-on software product development experience. Brings a structured, evidence-led approach to engineering, analytics and technology-driven business challenges.",
+   "classification": "owner_confirmed",
+   "public_source": "CV profile",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/basant-kumar-cv.pdf",
+   "channels": [
+    "cv"
+   ],
+   "last_verified": "2026-12-20"
+  },
+  {
+   "id": "ID-TARGET",
+   "approved_wording": "Open to engineering, analytics, business intelligence, technology, research, operations and project coordination roles across Ireland",
+   "classification": "owner_confirmed",
+   "public_source": "Portfolio contact section and footer",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-20"
+  },
+  {
+   "id": "SK-POWERQUERY",
+   "approved_wording": "Power Query, as part of advanced Excel",
+   "classification": "owner_confirmed",
+   "public_source": "Portfolio skills card; CV skills",
+   "attribution": "individual",
+   "publication": "publish",
+   "limitations": "",
+   "canonical_url": "https://basant-kumar.netlify.app/",
+   "channels": [
+    "portfolio",
+    "cv",
+    "github",
+    "linkedin"
+   ],
+   "last_verified": "2026-12-20"
   }
  ]
 }
