@@ -8,7 +8,8 @@
   permalink https://6b278647f6b7ad26364a04a2--basant-kumar.netlify.app/
 - Source: commit **`6bdeb69`** (`6bdeb69e078347a51f408263b90a1c61b08c644c`),
   folder `dashboard-site/` (tree `d9b03dd`, identical on `main`). Preserved as
-  branch `production/2026-12-20` and tag `portfolio-omega-2026-12-20`.
+  branch `production/2026-12-20`. Tag `portfolio-omega-2026-12-20` on the same
+  commit is created by the owner (the assistant's proxy refuses tag writes).
 - Release zip (52 files, `README.md` excluded):
   sha256 `a38f0f187a53c83f3dd2655c3bef82f407007a13c2e5d335be2ade37c569278c`
 - CV `basant-kumar-cv.pdf`: sha256 `abae9ce5b9ab1d243e10eb4e449af9c44e6b7cf5f907a35db62552f120a9d86f`
