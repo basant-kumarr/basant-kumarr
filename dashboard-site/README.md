@@ -19,12 +19,13 @@ tab of an existing Netlify site.
 - `assets/js/scenes-sections.js` glint overlay on the artwork
 - `assets/js/main.js` menu, active section, reveal, scene mounting
 - `assets/img/` artwork crops (WebP), with smaller variants for phones
-- `assets/fonts/` self-hosted fonts (SIL Open Font License)
+- `assets/fonts/` self-hosted fonts (SIL Open Font License; notices in `OFL.txt`)
 
 ## Content rules
 
-The artwork is visual storytelling only. Numbers and claims baked into the
-artwork are not facts; the HTML text is. Project facts follow each
+The artwork is visual storytelling. Text baked into it was checked against
+the evidence register (20 Dec 2026); screen values in concept renders are
+labelled illustrative, and the HTML text is the authoritative record. Project facts follow each
 repository's README (team/client context, contribution, metrics). Disputed
 recall/F1 figures and card-network branding are deliberately left out.
 
